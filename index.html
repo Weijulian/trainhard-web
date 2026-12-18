@@ -1,21 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TrainHard</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0f172a; color: #f8fafc; }
-  main { max-width: 22rem; padding: 2rem; text-align: center; }
-  h1 { font-size: 2rem; margin: 0 0 .5rem; color: #60a5fa; }
-  p { line-height: 1.5; color: #cbd5e1; }
-</style>
-</head>
-<body>
-<main>
-  <h1>TrainHard</h1>
-  <p>Die Seite ist eingerichtet. Die App selbst wird gerade fertiggestellt und erscheint bald hier.</p>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>TrainHard</title>
+    <meta name="description" content="Trainingstagebuch für Kraft und Ausdauer – offline nutzbar." />
+    <meta name="application-name" content="TrainHard" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TrainHard" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- react-native-web reset (as in Expo's default template) -->
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; margin: 0; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+    <!-- Home-screen app feel: no rubber band, no tap flash, no callout/selection outside inputs, no double-tap zoom.
+         Colors = splash backgrounds of app.json (light #F3F4F7, dark #09090C) until the app sets its own. -->
+    <style id="trainhard-web">
+      html { background-color: #F3F4F7; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+      html, body { overscroll-behavior: none; }
+      body { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+      input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+      #trainhard-splash { margin: auto; width: 96px; height: 96px; border-radius: 22px; background: #2563EB; display: flex; align-items: center; justify-content: center; }
+      @media (prefers-color-scheme: dark) { html { background-color: #09090C; } }
+    </style>
+    <link rel="manifest" href="/trainhard-web/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/trainhard-web/icons/apple-touch-icon.png">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F4F7">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090C">
+    <script>window.__TRAINHARD_BUILD__={"buildId":"20261218-101056","builtAt":1797588656184,"base":"/trainhard-web","scripts":["/trainhard-web/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/trainhard-web/_expo/static/js/web/__common-d8ae53b77ded8509af25bb983fb167f4.js","/trainhard-web/_expo/static/js/web/index-4472eacb3e4383559d98d163519b5ae3.js"]};</script>
+    <script>/* TrainHard boot loader (inlined into index.html/404.html by scripts/build-web.js).
+ * 1. Registers the service worker (scope = base path).
+ * 2. Cross-origin isolation without server headers: the service worker adds COOP/COEP to every
+ *    response. On the first visit the page is not controlled yet: wait until the worker claims
+ *    it, then reload ONCE. Loop guards: sessionStorage (one reload per session) and a
+ *    localStorage marker per user agent when a reload did not give isolation (then never again
+ *    for that browser version). The app works without isolation, so every failure just starts it.
+ * 3. Holds the app bundles until that decision, then injects them in order after DOMContentLoaded.
+ */
+(function () {
+  var B = window.__TRAINHARD_BUILD__;
+  var RELOAD_KEY = 'trainhard.coi-reload';
+  var FAILED_KEY = 'trainhard.coi-failed';
+  var started = false;
+  var failSafe = setTimeout(startApp, 6000);
+
+  function inject() {
+    for (var i = 0; i < B.scripts.length; i++) {
+      var s = document.createElement('script');
+      s.src = B.scripts[i];
+      s.async = false;
+      document.body.appendChild(s);
+    }
+  }
+  function startApp() {
+    if (started) return;
+    started = true;
+    clearTimeout(failSafe);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inject, { once: true });
+    else inject();
+  }
+  function get(storage, key) { try { return storage.getItem(key); } catch (e) { return null; } }
+  function set(storage, key, value) { try { storage.setItem(key, value); return true; } catch (e) { return false; } }
+  function del(storage, key) { try { storage.removeItem(key); } catch (e) { /* ignore */ } }
+
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) { startApp(); return; }
+  var registration = navigator.serviceWorker.register(B.base + '/sw.js', { scope: B.base + '/' });
+  window.__TRAINHARD_SW__ = registration.catch(function () { return null; });
+
+  if (window.crossOriginIsolated) {
+    del(sessionStorage, RELOAD_KEY);
+    del(localStorage, FAILED_KEY);
+    startApp();
+    return;
+  }
+  var ua = navigator.userAgent;
+  if (get(sessionStorage, RELOAD_KEY) === '1') {
+    // Reloaded for isolation and still not isolated: this browser ignores the worker's headers.
+    del(sessionStorage, RELOAD_KEY);
+    set(localStorage, FAILED_KEY, ua);
+    startApp();
+    return;
+  }
+  if (get(localStorage, FAILED_KEY) === ua) { startApp(); return; }
+
+  function reloadOnce() {
+    if (started || !set(sessionStorage, RELOAD_KEY, '1')) { startApp(); return; }
+    location.reload();
+  }
+  if (navigator.serviceWorker.controller) { reloadOnce(); return; }
+  navigator.serviceWorker.addEventListener('controllerchange', reloadOnce);
+  registration.catch(startApp);
+})();</script>
+<link rel="icon" href="/trainhard-web/favicon.ico"/></head>
+  <body>
+    <noscript>Bitte aktiviere JavaScript, um TrainHard zu nutzen.</noscript>
+    <div id="root"><div id="trainhard-splash" aria-hidden="true"><svg width="56" height="32" viewBox="0 0 56 32" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="14" width="52" height="4" rx="2" fill="#FF6B4A"/><rect x="6" y="8" width="5" height="16" rx="2.5" fill="#FFFFFF"/><rect x="12.5" y="3" width="7" height="26" rx="3.5" fill="#FFFFFF"/><rect x="36.5" y="3" width="7" height="26" rx="3.5" fill="#FFFFFF"/><rect x="45" y="8" width="5" height="16" rx="2.5" fill="#FFFFFF"/></svg></div></div>
+  </body>
 </html>
