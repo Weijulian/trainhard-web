@@ -1,0 +1,100 @@
+{
+  "version": "1.0",
+  "comment": "Contract vectors shared by the app (Jest) and the data pipeline (pytest, food-data/shared/test-vectors.json). Changes only through WP-I. All barcodes are fictitious or public examples.",
+  "norm": [
+    { "in": "Käse", "out": "kase" },
+    { "in": "Kaese", "out": "kase" },
+    { "in": "Bergkäse 45% F.i.T.", "out": "bergkase 45 f i t" },
+    { "in": "Grießnockerlsuppe", "out": "griessnockerlsuppe" },
+    { "in": "Erdäpfel", "out": "erdapfel" },
+    { "in": "Erdaepfel", "out": "erdapfel" },
+    { "in": "Müsli", "out": "musli" },
+    { "in": "Muesli", "out": "musli" },
+    { "in": "Crème fraîche", "out": "creme fraiche" },
+    { "in": "Paradeiser-Sauce", "out": "paradeiser sauce" },
+    { "in": "Joghurt 3,6 %", "out": "joghurt 3 6" },
+    { "in": "  Vollkorn-BROT ", "out": "vollkorn brot" },
+    { "in": "S-BUDGET", "out": "s budget" },
+    { "in": "Feuer", "out": "feur" },
+    { "in": "Topfen", "out": "topfen" },
+    { "in": "Faschiertes", "out": "faschiertes" },
+    { "in": "Schlagobers", "out": "schlagobers" },
+    { "in": "Marillenknödel", "out": "marillenknodel" },
+    { "in": "Eierschwammerl", "out": "eierschwammerl" },
+    { "in": "Würstel", "out": "wurstel" },
+    { "in": "Kürbiskernöl", "out": "kurbiskernol" },
+    { "in": "Bio-Vollmilch 3,5%", "out": "bio vollmilch 3 5" },
+    { "in": "ÖL", "out": "ol" },
+    { "in": "Äpfel", "out": "apfel" },
+    { "in": "STRAßE", "out": "strasse" },
+    { "in": "", "out": "" },
+    { "in": " – ", "out": "" }
+  ],
+  "gtin": [
+    { "in": "4006381333931", "cls": "normal", "gtin14": "04006381333931", "note": "EAN-13" },
+    { "in": "4006381333932", "cls": "invalid", "note": "EAN-13, wrong check digit" },
+    { "in": "9001234567896", "cls": "normal", "gtin14": "09001234567896", "note": "EAN-13, prefix 900 (AT)" },
+    { "in": "90123450", "cls": "normal", "gtin14": "00000090123450", "note": "EAN-8" },
+    { "in": "20123451", "cls": "normal", "gtin14": "00000020123451", "note": "EAN-8 2… (discounter own brand)" },
+    { "in": "20987657", "cls": "normal", "gtin14": "00000020987657", "note": "EAN-8 2… (discounter own brand)" },
+    { "in": "07123450", "cls": "normal", "gtin14": "00000007123450", "note": "EAN-8 0…" },
+    { "in": "036000291452", "cls": "normal", "gtin14": "00036000291452", "note": "UPC-A" },
+    { "in": "01234565", "format": "UPCE", "cls": "normal", "gtin14": "00012345000065", "note": "UPC-E → UPC-A 012345000065" },
+    { "in": "0012345000065", "format": "UPCE", "cls": "normal", "gtin14": "00012345000065", "note": "UPC-E as zxing's expanded text" },
+    { "in": "01234566", "format": "UPCE", "cls": "invalid", "note": "UPC-E, wrong check digit" },
+    { "in": "2001234567893", "cls": "restricted13", "gtin14": "02001234567893", "note": "EAN-13 prefix 200 (scale / in-store)" },
+    { "in": "0212345678909", "cls": "restricted13", "gtin14": "00212345678909", "note": "EAN-13 prefix 021 (UPC random weight)" },
+    { "in": "400123456782", "cls": "restricted13", "gtin14": "00400123456782", "note": "UPC-A number system 4 (in-store)" },
+    { "in": "9783161484100", "cls": "not_food", "gtin14": "09783161484100", "note": "ISBN-13" },
+    { "in": "9771234567003", "cls": "not_food", "gtin14": "09771234567003", "note": "ISSN-13" },
+    { "in": "991234567899", "cls": "normal", "gtin14": "00991234567899", "note": "UPC-A 9… (EAN-13 099…), a normal product code" },
+    { "in": "9912345678909", "cls": "not_food", "gtin14": "09912345678909", "note": "EAN-13 coupon 99…" },
+    { "in": "9812345678902", "cls": "not_food", "gtin14": "09812345678902", "note": "EAN-13 coupon 98…" },
+    { "in": "10012345678902", "cls": "normal", "gtin14": "10012345678902", "note": "GTIN-14 (case)" },
+    { "in": "4006 3813 3393 1", "cls": "normal", "gtin14": "04006381333931", "note": "typed with spaces" },
+    { "in": "", "cls": "invalid" },
+    { "in": "abc", "cls": "invalid" },
+    { "in": "123456789012345", "cls": "invalid", "note": "15 digits" },
+    { "in": "1234567", "cls": "invalid", "note": "7 digits" }
+  ],
+  "gtinCandidates": [
+    { "in": "01234565", "out": ["00000001234565", "00012345000065"], "note": "typed 8 digits: EAN-8 first, then UPC-E expanded (the 8-digit key equals the EAN-8 key)" },
+    { "in": "01234565", "format": "UPCE", "out": ["00012345000065", "00000001234565"] },
+    { "in": "0012345000065", "format": "UPCE", "out": ["00012345000065", "00000001234565"] },
+    { "in": "90123450", "out": ["00000090123450"] },
+    { "in": "4006381333931", "out": ["04006381333931"] },
+    { "in": "4006381333932", "out": [] }
+  ],
+  "day": {
+    "isDayKey": [
+      { "in": "2026-12-18", "out": true },
+      { "in": "2024-02-29", "out": true },
+      { "in": "2026-02-29", "out": false },
+      { "in": "2026-13-01", "out": false },
+      { "in": "2026-1-1", "out": false },
+      { "in": "18.12.2026", "out": false }
+    ],
+    "addDays": [
+      { "day": "2026-12-31", "n": 1, "out": "2027-01-01" },
+      { "day": "2026-03-01", "n": -1, "out": "2026-02-28" },
+      { "day": "2024-03-01", "n": -1, "out": "2024-02-29" },
+      { "day": "2026-03-28", "n": 2, "out": "2026-03-30", "note": "across the DST switch (29.3.2026)" },
+      { "day": "2026-10-24", "n": 2, "out": "2026-10-26", "note": "across the DST switch (25.10.2026)" }
+    ],
+    "weekdayIndex": [
+      { "day": "2026-12-14", "out": 0 },
+      { "day": "2026-12-18", "out": 4 },
+      { "day": "2026-12-20", "out": 6 }
+    ],
+    "weekStart": [
+      { "day": "2026-12-18", "out": "2026-12-14" },
+      { "day": "2026-12-14", "out": "2026-12-14" },
+      { "day": "2027-01-03", "out": "2026-12-28" }
+    ],
+    "daysBetween": [
+      { "a": "2026-12-14", "b": "2026-12-18", "out": 4 },
+      { "a": "2026-03-28", "b": "2026-03-30", "out": 2 },
+      { "a": "2026-12-18", "b": "2026-12-14", "out": -4 }
+    ]
+  }
+}

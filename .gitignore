@@ -1,0 +1,8 @@
+# build and publish working folders (never committed)
+/dist/
+/_site_main/
+/probe-out/
+/work/
+__pycache__/
+*.pyc
+.pytest_cache/

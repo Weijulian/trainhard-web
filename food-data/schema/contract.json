@@ -1,0 +1,23 @@
+{
+  "comment": "Constants of the app contract src/db/catalog/ddl.ts (TrainHard app repo, frozen after WP0; changes only through WP-I). basis.sql and off.sql in this folder are byte-identical copies of BASIS_DDL and OFF_DDL (= tests/fixtures/food/pack-schema/*.sql in the app repo).",
+  "schema_major": 1,
+  "search_rule": "substr-v1",
+  "required_meta_keys": [
+    "schema_version",
+    "pack_id",
+    "data_version",
+    "built_at",
+    "licence",
+    "licence_url",
+    "attribution_de",
+    "source",
+    "rows",
+    "search_rule",
+    "pack_kind"
+  ],
+  "pack_main_table": { "basis": "food", "off_at": "product" },
+  "pack_tables": {
+    "basis": ["meta", "source", "food", "alias", "synonym", "term_boost", "portion", "unit_default", "dish_component"],
+    "off_at": ["meta", "product", "product_stub"]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "rule": "substr-v1",
+  "comment": "Candidate rule of the portable search (PLAN-WEB 4.4). `rows[].search_text` is already normalised (norm()). Expected ids are in row order; ranking is not part of the rule. Shared with food-data/shared/search-vectors.json (pytest).",
+  "synonyms": [
+    ["topfen", "quark"],
+    ["erdapfel", "kartoffel"],
+    ["paradeiser", "tomate"]
+  ],
+  "rows": [
+    { "id": "o1", "search_text": "ja naturlich bio vollmilch 3 5 milch" },
+    { "id": "o2", "search_text": "clever vollkorn toastbrot brot" },
+    { "id": "o3", "search_text": "s budget eier freiland 10 stk ei" },
+    { "id": "o4", "search_text": "rapsol speiseol ol" },
+    { "id": "o5", "search_text": "kurbiskernol steirisch ol" },
+    { "id": "b1", "search_text": "topfen mager" },
+    { "id": "b2", "search_text": "erdapfel gekocht" },
+    { "id": "b3", "search_text": "paradeiser roh" },
+    { "id": "b4", "search_text": "eierschwammerl roh pilz" },
+    { "id": "b5", "search_text": "semmel weizen brotchen" }
+  ],
+  "cases": [
+    { "q": "Topfen", "ids": ["b1"] },
+    { "q": "Quark", "ids": ["b1"], "note": "synonym" },
+    { "q": "ei", "ids": ["o3"], "note": "short token: whole word only" },
+    { "q": "Eier", "ids": ["o3", "b4"] },
+    { "q": "Öl", "ids": ["o4", "o5"], "note": "short token: whole word only" },
+    { "q": "Kernöl", "ids": ["o5"] },
+    { "q": "Vollkorn Brot", "ids": ["o2"] },
+    { "q": "Brot", "ids": ["o2", "b5"] },
+    { "q": "Milch 3,5", "ids": ["o1"] },
+    { "q": "Tomate", "ids": ["b3"], "note": "synonym (paradeiser)" },
+    { "q": "Semmeln", "ids": ["b5"], "note": "stem semmel" },
+    { "q": "Erdäpfel", "ids": ["b2"] },
+    { "q": "Kartoffel", "ids": ["b2"], "note": "synonym" },
+    { "q": "Brot mit Butter", "ids": [], "note": "stop word „mit“ dropped, „butter“ matches nothing" },
+    { "q": "roh", "ids": ["b3", "b4"] },
+    { "q": "", "ids": [] }
+  ]
+}
