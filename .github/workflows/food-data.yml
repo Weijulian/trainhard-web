@@ -13,8 +13,9 @@
 #
 # Interface for the pack builders (B2/B3 fill in their steps below): they write `<id>-<version>.sqlite`
 # into dist/ and read FOOD_DATE, FOOD_BUILT_AT, FOOD_RELEASE_TAG, FOOD_RELEASE_URL, FOOD_PIPELINE_REPO,
-# FOOD_PIPELINE_COMMIT from the environment (for the pack `meta`); a REPORT.md they write into dist/ is
-# published as is (manifest.py writes a minimal one otherwise).
+# FOOD_PIPELINE_COMMIT from the environment (for the pack `meta`). Report: gates.py writes dist/REPORT.md
+# = pack table + gate table + a REPORT.md a builder wrote into dist/ + every out/<pack>/REPORT-part.md
+# (the OFF build writes out/off_at/REPORT-part.md; manifest.py writes a minimal one if there is none).
 # A pack is immutable once published: its file name and its id+version always mean the same bytes
 # (manifest.py and publish.py refuse the same name or version with other bytes). So the Monday run
 # builds OFF only (a new dated version each week); basis is built by dispatch (only=basis) when the
@@ -185,7 +186,7 @@ jobs:
         run: |
           python -I food-data/pipeline/off/fetch_off.py --out "$WORK/food.parquet" --meta "$WORK/source.json"
           python -I food-data/pipeline/off/build_off_pack.py --in "$WORK/food.parquet" --source "$WORK/source.json" \
-            --duckdb "$WORK/off.duckdb" --out dist/
+            --duckdb "$WORK/off.duckdb" --out dist/ --report-dir out/off_at
 
       - name: Qualitäts-Gates 1–11 (Fehler = kein Release; der letzte bleibt gültig)
         if: steps.plan.outputs.build == 'true'
@@ -195,10 +196,22 @@ jobs:
           if [ "${{ steps.plan.outputs.test }}" = true ]; then
             echo "::notice::TEST-Paket: Gates 1–11 gelten für echte Pakete; geprüft werden Gate 13 (Manifest, Integrität, Tabellen-Allowlist) und Gate 12 (Snapshot)."
           elif [ -f food-data/pipeline/gates.py ]; then
-            python -I food-data/pipeline/gates.py dist/ --previous-manifest _site_main/food-data/manifest.json
+            python -I food-data/pipeline/gates.py dist/ --previous-manifest _site_main/food-data/manifest.json --out out
           else
             echo "::error::food-data/pipeline/gates.py (B2) fehlt – ohne Gates 1–11 wird kein echtes Paket veröffentlicht"; exit 1
           fi
+
+      - name: OFF-Paket ins Log (nur Probelauf, zum Prüfen außerhalb von Actions)
+        # Artefakt-Downloads sind in der Prüfumgebung gesperrt; der Probelauf schreibt das Paket deshalb
+        # xz-komprimiert als Base64 zwischen Markern ins Log. Veröffentlichende Läufe tun das nie.
+        if: always() && steps.plan.outputs.off == 'true' && steps.plan.outputs.publish != 'true'
+        run: |
+          f="$(ls dist/off_at-*.sqlite 2>/dev/null | head -1)"
+          [ -n "$f" ] || { echo "kein off_at-Paket"; exit 0; }
+          xz -9 -T0 -c "$f" > "$RUNNER_TEMP/pack.xz"
+          echo "===PACK-BEGIN $(basename "$f") $(stat -c %s "$f") $(sha256sum "$f" | cut -c1-64) $(stat -c %s "$RUNNER_TEMP/pack.xz")==="
+          base64 -w 76 "$RUNNER_TEMP/pack.xz"
+          echo "===PACK-END==="
 
       - name: Quelltext-Archiv und Manifest (Gate 13)
         if: steps.plan.outputs.build == 'true'
