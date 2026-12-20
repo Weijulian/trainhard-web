@@ -1,0 +1,21 @@
+{
+  "manifest_version": 1,
+  "built_at": "2026-12-20T20:50:48Z",
+  "release_tag": "daten-2026-12-20-test6",
+  "release_url": "https://github.com/Weijulian/trainhard-web/releases/tag/daten-2026-12-20-test6",
+  "pipeline_commit": "67ba419cfc53f1f02e112cec8d79b5766bd59509",
+  "packs": [
+    {
+      "id": "basis",
+      "schema": "1.0",
+      "version": "0.0.1-test.20261220.6.1",
+      "file": "basis-0.0.1-test.20261220.6.1.sqlite",
+      "bytes": 57344,
+      "sha256": "b6583a8a704b0224917200c7ed44536dc26238b5c9dc9ec5c37bfb431a0ab766",
+      "rows": 3,
+      "licence": "CC-BY-4.0",
+      "kind": "fixture",
+      "pack_release_tag": "daten-2026-12-20-test6"
+    }
+  ]
+}
