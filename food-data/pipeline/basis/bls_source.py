@@ -31,7 +31,7 @@ DATA_MEMBER = "BLS_4_0_2025_DE/BLS_4_0_Daten_2025_DE.xlsx"
 COMPONENTS_MEMBER = "BLS_4_0_2025_DE/BLS_4_0_Components_DE_EN.xlsx"
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) TrainHard-food-data (https://github.com/Weijulian/trainhard-web/issues)"
 MAX_BYTES = 200 * 1024 * 1024
-LINK_RE = re.compile(r"""href\s*=\s*["']([^"']*BLS_4_0_2025_DE\.zip[^"']*)["']""", re.I)
+ATTR_RE = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.I)
 SHA_RE = re.compile(r"sha256[^0-9a-f]*`?([0-9a-f]{64})`?", re.I)
 
 
@@ -87,8 +87,9 @@ def page_summary(page: bytes) -> str:
     """Short description of a page without the expected link (title, size, zip/upload links)."""
     text = page.decode("utf-8", "replace")
     title = re.search(r"<title[^>]*>(.*?)</title>", text, re.I | re.S)
-    hrefs = [h for h in re.findall(r"""(?:href|src|action)\s*=\s*["']([^"']+)["']""", text, re.I) if re.search(r"zip|upload|download|token", h, re.I)]
-    return f"{len(page)} Bytes, Titel {title.group(1).strip()[:60] if title else None!r}, Links {hrefs[:8]}"
+    hrefs = [html.unescape(h) for h in ATTR_RE.findall(text)]
+    hrefs = [h for h in hrefs if re.search(r"zip|download", h, re.I)]
+    return f"{len(page)} Bytes, Titel {title.group(1).strip()[:60] if title else None!r}, Links {hrefs[:12]}"
 
 
 def download_page_links(page: bytes, base: str) -> list[str]:
@@ -103,10 +104,12 @@ def download_page_links(page: bytes, base: str) -> list[str]:
 
 
 def token_links(page: bytes, base: str) -> list[str]:
+    """Links to the zip. The site writes attribute values with HTML entities (`assets&#47;uploads…`),
+    so every href/src value is unescaped before it is compared (as probe P3 did)."""
     out: list[str] = []
-    for m in LINK_RE.finditer(page.decode("utf-8", "replace")):
-        u = urllib.parse.urljoin(base, html.unescape(m.group(1)))
-        if u.startswith("https://") and u not in out:
+    for raw in ATTR_RE.findall(page.decode("utf-8", "replace")):
+        u = urllib.parse.urljoin(base, html.unescape(raw))
+        if u.startswith("https://") and urllib.parse.urlparse(u).path.endswith("/" + ZIP_NAME) and u not in out:
             out.append(u)
     return out
 
