@@ -1,0 +1,26 @@
+# Errata zum BLS 4.0 (Stand 08/2026), angewendet vom Basis-Build (PLAN 5.7 Schritt 3).
+# Gilt nur für die Datei mit der sha256 in ../bls/SOURCE.md. Der Build prüft die erwarteten
+# Anzahlen: weicht eine ab (z. B. weil eine neue BLS-Datei den Fehler schon behoben hat), bricht er
+# ab, statt eine Korrektur doppelt oder falsch anzuwenden.
+
+id = "bls40-2026-08"
+source_sha256 = "12b7a6ba62807ec9b301eb276f897dc85f99b2292311618dec3749a12d984c91"
+
+# 1. Energie: Die Formel des BLS 4.0 zählt verfügbare Oligosaccharide (OLSAC) zweimal (einmal in
+#    CHO, einmal als „2*OLSAC“). Korrektur: kcal −= 2 × OLSAC, kJ −= 8 × OLSAC.
+[olsac_energy]
+kcal_per_g = 2.0
+kj_per_g = 8.0
+expected_foods = 411
+
+# 2. Sardellen: Fett, gesättigte Fettsäuren und Energie unvollständig → verworfen. Ohne Energie
+#    kann ein Lebensmittel nicht ins Paket (food.kcal ist Pflicht); der Bericht listet sie.
+#    Codes: die sechs Sardellen-Einträge (roh, gebraten Ofen/Pfanne, gegrillt, gesalzen, in Öl)
+#    und die Sardellenpaste.
+[[drop_values]]
+reason = "Werte unvollständig (Sardellen)"
+components = ["FAT", "FASAT", "ENERCC", "ENERCJ"]
+codes = ["T104100", "T104162", "T104172", "T104182", "T104400", "T104702", "T860100"]
+
+# 3. Zellwerte (im Leser bls_reader.py): „TR“ (Spuren) → 0; „-“, „<LOD“, „<LOQ“,
+#    „<LOD or <LOQ“ und leere Zellen → unbekannt (NULL, nie 0).

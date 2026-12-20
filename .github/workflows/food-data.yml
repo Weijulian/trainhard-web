@@ -15,7 +15,7 @@
 # into dist/ and read FOOD_DATE, FOOD_BUILT_AT, FOOD_RELEASE_TAG, FOOD_RELEASE_URL, FOOD_PIPELINE_REPO,
 # FOOD_PIPELINE_COMMIT from the environment (for the pack `meta`). Report: gates.py writes dist/REPORT.md
 # = pack table + gate table + a REPORT.md a builder wrote into dist/ + every out/<pack>/REPORT-part.md
-# (the OFF build writes out/off_at/REPORT-part.md; manifest.py writes a minimal one if there is none).
+# (the OFF build writes out/off_at/REPORT-part.md, the basis build out/basis/REPORT-part.md; manifest.py writes a minimal one if there is none).
 # A pack is immutable once published: its file name and its id+version always mean the same bytes
 # (manifest.py and publish.py refuse the same name or version with other bytes). So the Monday run
 # builds OFF only (a new dated version each week); basis is built by dispatch (only=basis) when the
@@ -177,7 +177,12 @@ jobs:
 
       - name: Basis-Paket bauen (B3)
         if: steps.plan.outputs.basis == 'true'
-        run: python -I food-data/pipeline/basis/build_basis.py --out dist/
+        # Probelauf: Prüfordner (Bericht, Stichprobe, Golden-Ergebnis, Paket) als base64-Archiv ins Log –
+        # Artefakt-Downloads sind in der Prüfumgebung gesperrt. Veröffentlichende Läufe tun das nie.
+        run: |
+          extra=""
+          [ "${{ steps.plan.outputs.publish }}" = true ] || extra="--inspect $RUNNER_TEMP/basis-inspect --print-inspect"
+          python -I food-data/pipeline/basis/build_basis.py --out dist/ --report-dir out/basis $extra
 
       - name: OFF-Paket bauen (B2)
         if: steps.plan.outputs.off == 'true'
