@@ -59,6 +59,19 @@ def nutr(kcal=250.0, fat=10.0, sat=4.0, carbs=30.0, sugars=10.0, protein=8.0, sa
     return out
 
 
+def nutr_new(**vals):
+    """Schema ≥ 1003 structs (aggregated_set: value NULL, as-sold per 100 g in `100g`, typed unit)."""
+    out = []
+    for name, v in vals.items():
+        name = name.replace("_", "-")
+        out.append({"name": name, "value": None, "100g": v, "serving": None, "unit": "kcal" if name == "energy-kcal" else "g",
+                    "prepared_value": None, "prepared_100g": None, "prepared_serving": None, "prepared_unit": None})
+    return out
+
+
+ESTIMATE = dict(energy_kcal=522.6782, fat=29.13355, saturated_fat=3.2, carbohydrates=57.51237, sugars=3.0, proteins=6.52845, salt=1.2)
+
+
 def product(code, name, countries=("en:austria",), brand="Testmarke", nutriments=None, **kw):
     row = {
         "code": code,
@@ -106,6 +119,12 @@ def base_rows() -> list[dict]:
         product(ean("400000000007"), "Sonnenblumenöl", countries=("en:germany",), brand="Irgendwer", stores=["Billa Plus"], scans=1),
         product(ean("400000000008"), "Nur in Deutschland", countries=("en:germany",), brand="Irgendwer"),
         product(ean("400000000009"), "Ohne Eiweiß", countries=("en:germany",), brand="Kelly's", nutriments=nutr(protein=None)),
+        # tier 3 never for own brands of chains without Austrian stores (even with an Austrian store tag),
+        # and never with estimate-style values; tier 1 keeps such values with the warning bit
+        product(ean("400000000020"), "REWE Beste Wahl Nudeln", countries=("en:germany",), brand="REWE Beste Wahl", stores=["Billa"]),
+        product(ean("400000000021"), "Kelly's Geschätzt", countries=("en:germany",), brand="Kelly's", schema_version=1004,
+                nutriments=nutr_new(**ESTIMATE)),
+        product(ean("900000000022"), "Mohnflesserl geschätzt", brand="Ölz", schema_version=1004, nutriments=nutr_new(**ESTIMATE)),
         # stubs: tier 1 without nutrients / with implausible nutrients / no_nutrition_data
         product(ean("900000000010"), "Frische Semmel", nutriments=[]),
         product(ean("900000000011"), "Kaputte Werte", nutriments=nutr(kcal=2000)),
@@ -229,7 +248,7 @@ def test_tiers_and_selection(built):
     assert by_gtin(built, int(ean("901000000001")))["tier"] == 2
     assert by_gtin(built, int(ean("400000000006")))["tier"] == 3  # brand of ≥ 3 tier-1/2 products
     assert by_gtin(built, int(ean("400000000007")))["tier"] == 3  # Austrian chain (Billa Plus)
-    for code in ("400000000008", "400000000009", "300000000014", "900000000015", "900000000013"):
+    for code in ("400000000008", "400000000009", "400000000020", "400000000021", "300000000014", "900000000015", "900000000013"):
         assert by_gtin(built, int(ean(code))) is None, code
     assert by_gtin(built, 4006381333932) is None and by_gtin(built, 9783161484100) is None
 
@@ -269,6 +288,17 @@ def test_values_flags_search_text_groups(built):
     g1, g2 = by_gtin(built, int(ean("900000000016"))), by_gtin(built, int(ean("900000000017")))
     assert g1["grp"] is not None and g1["grp"] == g2["grp"]
     assert m["grp"] is None
+    est = by_gtin(built, int(ean("900000000022")))
+    assert est["tier"] == 1 and est["flags"] & 16 and est["kcal_x10"] == 5227
+
+
+def test_foreign_retail_brands():
+    import rows as rowmod
+
+    for nb in ("edeka", "rewe beste wahl", "k classic", "ja", "gut gunstig", "migros bio", "coop naturaplan", "hacendado"):
+        assert rowmod.foreign_retail_brand(nb), nb
+    for nb in ("ja naturlich", "spar", "hofer", "milbona", "lidl", "dm bio", "penny", "jaffa", "realfood", "cooper", "", "rewel"):
+        assert not rowmod.foreign_retail_brand(nb), nb
 
 
 def test_build_is_deterministic(built, tmp_path, monkeypatch):
@@ -282,6 +312,9 @@ def test_report_files(built):
     assert "## off_at" in part and "UPC-E" in part and "Open Food Facts-Mitwirkende" in part
     info = json.loads((out / "build.json").read_text(encoding="utf-8"))
     assert info["dedup"]["upce_pairs"] == 1 and info["summary"]["ean8_2"] == 1
+    assert info["stage"]["drops"]["tier3_foreign_brand"] == 1 and info["stage"]["drops"]["tier3_estimate_like"] == 1
+    assert info["stage"]["foreign_brands_top"] == [["rewe beste wahl", 1]] and info["stage"]["estimate_like_by_tier"] == {"1": 1}
+    assert "Kette ohne Filialen in Österreich: rewe beste wahl (1)" in part
     assert (out / "sample.tsv").read_text(encoding="utf-8").startswith("gtin\tname")
     assert "units" in json.loads((out / "diagnostics.json").read_text(encoding="utf-8"))
 

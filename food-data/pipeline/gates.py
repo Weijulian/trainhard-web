@@ -58,9 +58,11 @@ EXPECTED_LICENCE = {"off_at": "ODbL-1.0", "basis": "CC-BY-4.0"}
 SMOKE = {"basis": ("semmel", "paradeiser", "topfen", "erdäpfel", "käse"), "off_at": ("milch", "joghurt", "manner")}
 REL_ROWS = (0.90, 1.50)
 REL_EAN8_2 = (0.70, 1.50)
-#: calibrated on the first full run (2026-12-20, see REPORT.md / B2-REPORT.md)
-MIN_TIER1 = 10_000
-MIN_BIG7_TIER1 = 0.50
+#: calibrated on the first full dry run (S6, run 50685748778, 2026-12-20): tier 1 had 18,945
+#: products with 78.0 % „big 7" complete; the floors sit about 20 % / 8 points below that
+#: (PLAN 5.10 started from 10,000 and 50 %)
+MIN_TIER1 = 15_000
+MIN_BIG7_TIER1 = 0.70
 MIN_BASIS = 1_000
 RECALL_MIN = 0.97
 KNOWN_MIN = 0.90

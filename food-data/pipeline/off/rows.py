@@ -7,6 +7,12 @@ Tiers (PLAN 5.5 as amended by PLAN-WEB 3.1 #6/6.3: no tier 4, no `off_de`):
   3 = `en:germany` and Austrian context – the normalised brand appears in ≥ 3 products of tiers
       1 ∪ 2, or stores_tags names a chain that sells in Austria (P1: stores filled in 68,447 of the
       AT/DE rows, top: Spar, Hofer, Billa, Lidl …) – and kcal, protein, carbohydrates and fat present.
+      Two refinements from the first full dry run (run 50685748778):
+      - own brands of chains without stores in Austria (`FOREIGN_RETAIL_BRANDS`: Edeka, Rewe, ja!,
+        K-Classic, Gut & Günstig, Migros, Coop …) never reach tier 3: a few mis-tagged Austrian
+        scans pulled their whole German range in (Edeka 3,510 tier-3 rows against 8 in tier 1/2);
+      - rows whose energy and macros carry estimate-style decimals (`estimate_like`, the HF export
+        has no per-nutrient source) are dropped from tier 3 and carry the warning bit in tier 1/2.
 Tier 1/2 rows with a name but no usable nutrients → `product_stub` (barcode lookup only).
 """
 from __future__ import annotations
@@ -30,9 +36,28 @@ AT_PREFIX = re.compile(r"(?:0?9[01][0-9]{11}|9[01][0-9]{6})")
 AT_CHAINS = (
     "spar", "eurospar", "interspar", "spar gourmet", "billa", "billa plus", "merkur", "hofer", "lidl",
     "penny", "mpreis", "unimarkt", "adeg", "nah frisch", "bipa", "dm", "muller", "maximarkt",
-    "sutterluty", "aldi sud", "aldi suisse", "denns", "denn s", "metro", "transgourmet", "t g",
+    "sutterluty", "aldi sud", "denns", "denn s", "metro", "transgourmet", "t g",
 )
 _CHAIN_KEYS = tuple(sorted(set(AT_CHAINS), key=len, reverse=True))
+
+#: Own brands of retail chains without stores in Austria, as normalised brands; a brand matches
+#: when it is the key or starts with the key and a space („rewe bio", „k classic", „coop
+#: naturaplan"). `FOREIGN_RETAIL_EXACT` matches whole brands only („ja" is REWE Germany's ja!,
+#: while „ja naturlich" is REWE Austria's organic brand and must stay).
+FOREIGN_RETAIL_BRANDS = (
+    # Germany
+    "edeka", "gut gunstig", "gut und gunstig", "rewe", "k classic", "k bio", "k take it veggie",
+    "k favourites", "k purland", "k to go", "k free", "kaufland", "naturgut", "netto", "norma",
+    "globus", "tegut", "marktkauf", "real quality", "real bio", "rossmann", "enerbio", "budni",
+    # Switzerland
+    "migros", "m classic", "m budget", "coop", "prix garantie", "naturaplan", "denner", "qualite prix",
+    # Benelux, France, Italy, Spain, United Kingdom
+    "albert heijn", "ah", "jumbo", "delhaize", "colruyt", "carrefour", "auchan", "leclerc",
+    "marque repere", "casino", "intermarche", "monoprix", "conad", "eurospin", "esselunga",
+    "hacendado", "mercadona", "tesco", "sainsbury s", "asda", "waitrose", "marks spencer",
+)
+FOREIGN_RETAIL_EXACT = ("ja", "real", "dia")
+_FOREIGN_KEYS = tuple(sorted(set(FOREIGN_RETAIL_BRANDS), key=len, reverse=True))
 
 _ML = re.compile(r"\d\s*(?:ml|cl|dl|l|liter|litre)\b", re.I)
 
@@ -46,6 +71,15 @@ def at_chain(stores) -> bool:
             if n == k or n.startswith(k + " "):
                 return True
     return False
+
+
+def foreign_retail_brand(nb: str) -> bool:
+    """True if the normalised brand is the own brand of a chain without Austrian stores."""
+    if not nb:
+        return False
+    if nb in FOREIGN_RETAIL_EXACT:
+        return True
+    return any(nb == k or nb.startswith(k + " ") for k in _FOREIGN_KEYS)
 
 
 def tier_base(code: str, c_at: bool | None) -> int | None:
@@ -184,6 +218,8 @@ def process(rec: dict, ctx: Context) -> tuple[Row | None, str]:
         if not rec.get("c_de"):
             return None, "not_selected"
         nb = norm(brand)
+        if foreign_retail_brand(nb):
+            return None, "tier3_foreign_brand"
         if not ((nb and ctx.tier12_brands.get(nb, 0) >= 3) or at_chain(rec.get("stores_tags"))):
             return None, "tier3_no_context"
     if rec.get("no_nutrition_data"):
@@ -199,6 +235,8 @@ def process(rec: dict, ctx: Context) -> tuple[Row | None, str]:
         return stub(reason)
     if tier == 3 and (not n.kcal_direct or any(v is None for v in (n.protein, n.carbs, n.fat))):
         return None, "tier3_incomplete"
+    if tier == 3 and n.estimate_like:
+        return None, "tier3_estimate_like"
     row = _base(key, code, "product", name, brand, quantity, tier, last_modified, rec, "")
     pq = to_float(rec.get("product_quantity"))
     unit = (rec.get("product_quantity_unit") or "").strip().lower()
@@ -216,7 +254,7 @@ def process(rec: dict, ctx: Context) -> tuple[Row | None, str]:
     row.protein_dg = to_int(n.protein, 10)
     row.salt_mg = to_int(n.salt, 1000)
     flags = n.flags
-    if warn:
+    if warn or n.estimate_like:
         flags |= BIT_WARNING
     german = lang == "de"
     if not german:

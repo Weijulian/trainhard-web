@@ -183,6 +183,7 @@ def stage(rows_path: Path, stage_path: Path, ctx: rowmod.Context) -> dict:
     nutri_sets: collections.Counter = collections.Counter()
     flags_c: collections.Counter = collections.Counter()
     estimate_like = collections.Counter()
+    foreign = collections.Counter()
     f = pq.ParquetFile(rows_path)
     marks = ", ".join("?" for _ in STAGE_COLUMNS)
     con.execute("BEGIN")
@@ -194,6 +195,8 @@ def stage(rows_path: Path, stage_path: Path, ctx: rowmod.Context) -> dict:
             row, why = rowmod.process(rec, ctx)
             if row is None:
                 drops[why] += 1
+                if why == "tier3_foreign_brand":
+                    foreign[norm(rowmod.first_brand(rec.get("brands")))] += 1
                 continue
             if row.kind == "stub":
                 drops[f"stub:{row.stub_reason}"] += 1
@@ -213,6 +216,7 @@ def stage(rows_path: Path, stage_path: Path, ctx: rowmod.Context) -> dict:
         "drops": dict(sorted(drops.items(), key=lambda kv: -kv[1])),
         "flags": dict(sorted(flags_c.items())),
         "estimate_like_by_tier": dict(sorted(estimate_like.items())),
+        "foreign_brands_top": foreign.most_common(25),
     }
 
 
@@ -295,6 +299,7 @@ def summarize(products: list[dict], stubs: list[dict]) -> dict:
     big7 = collections.Counter()
     rclass = collections.Counter()
     brands = collections.Counter()
+    brands3 = collections.Counter()
     qlow = ml = german = grouped = 0
     for p in products:
         if all(p[c] is not None for c in ("fat_dg", "sat_fat_dg", "carbs_dg", "sugars_dg", "protein_dg", "salt_mg")):
@@ -303,6 +308,8 @@ def summarize(products: list[dict], stubs: list[dict]) -> dict:
             rclass[f"{p['rclass']}|{p['tier']}"] += 1
         if p["brand"]:
             brands[p["brand"]] += 1
+            if p["tier"] == 3:
+                brands3[norm(p["brand"])] += 1
         qlow += p["q"] < 50
         ml += p["basis"] == 1
         german += p["name_lang"] == "de"
@@ -321,6 +328,7 @@ def summarize(products: list[dict], stubs: list[dict]) -> dict:
         "german_name": german,
         "rows_in_groups": grouped,
         "top_brands": brands.most_common(40),
+        "top_brands_tier3": brands3.most_common(30),
     }
 
 
@@ -385,12 +393,19 @@ def write_report(rep_dir: Path, info: dict) -> None:
         f"- q < 50 („Daten prüfen“): {s['q_below_50']:,} · je 100 ml: {s['basis_ml']:,} · deutscher Name: {s['german_name']:,}",
         "- Flags: " + ", ".join(f"{k} {v:,}" for k, v in info["stage"]["flags"].items())
         + " (bit0 kJ, bit1 Atwater, bit2 zubereitet, bit3 je Portion, bit4 Warnung, bit5 kJ als kcal, bit6 Name nicht deutsch)",
-        "- Werte mit Schätzungs-Nachkommastellen (Schema ≥ 1003, Quelle der Werte nicht im Export): "
-        + ", ".join(f"Stufe {k} {v:,}" for k, v in info["stage"]["estimate_like_by_tier"].items()),
+        "- Werte mit Schätzungs-Nachkommastellen (Schema ≥ 1003, Quelle der Werte nicht im Export; "
+        "Stufe 1/2 behalten mit Warnbit, Stufe 3 verworfen): "
+        + (", ".join(f"Stufe {k} {v:,}" for k, v in info["stage"]["estimate_like_by_tier"].items()) or "keine")
+        + f"; Stufe 3 verworfen {info['stage']['drops'].get('tier3_estimate_like', 0):,}",
         "",
         "### Häufigste Marken",
         "",
         ", ".join(f"{name} ({n})" for name, n in s["top_brands"][:25]),
+        "",
+        "Stufe 3 (normalisiert): " + ", ".join(f"{name} ({n})" for name, n in s["top_brands_tier3"][:25]),
+        "",
+        "Stufe 3 verworfen als Eigenmarke einer Kette ohne Filialen in Österreich: "
+        + (", ".join(f"{name} ({n})" for name, n in info["stage"]["foreign_brands_top"][:20]) or "keine"),
         "",
         "### Laufzeit",
         "",
