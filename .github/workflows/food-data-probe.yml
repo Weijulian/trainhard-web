@@ -12,14 +12,27 @@ on:
         required: true
         default: off-cors
         options: [token, off-schema, off-cors, bls, pages-headers, licences]
+  # Only so GitHub registers this workflow while `pipeline` is not yet the default branch
+  # (workflow_dispatch needs a registered workflow). A push runs nothing but the `registrieren` job.
+  push:
+    branches: [pipeline]
+    paths: ['.github/workflows/food-data-probe.yml']
 
 permissions:
   contents: read
 
 jobs:
+  registrieren:
+    name: Workflow registrieren (nur bei Push)
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Proben laufen nur über workflow_dispatch (Eingabe probe)."
+
   token:
     name: W7 Token-Probe (Snapshot von main mit GITHUB_TOKEN)
-    if: inputs.probe == 'token'
+    if: github.event_name == 'workflow_dispatch' && inputs.probe == 'token'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
