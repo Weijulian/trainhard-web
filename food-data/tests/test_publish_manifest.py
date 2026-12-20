@@ -76,7 +76,37 @@ def test_shared_vectors_are_the_app_contract():
     assert {"norm", "gtin"} <= set(tv)
 
 
+#: The app's copies of the same four files (TrainHard app repo). Its tests/food-catalog-contract.test.ts
+#: pins the same four sha256 values, so a contract change (WP-I) has to update both locks together.
+APP_CONTRACT_FILES = {
+    "schema/basis.sql": "tests/fixtures/food/pack-schema/basis.sql",
+    "schema/off.sql": "tests/fixtures/food/pack-schema/off.sql",
+    "shared/search-vectors.json": "tests/fixtures/food/search-vectors.json",
+    "shared/test-vectors.json": "tests/fixtures/food/shared-test-vectors.json",
+}
+
+
+def test_contract_copies_match_the_hash_lock():
+    """schema/CONTRACT.sha256 locks the verbatim app contracts (`cd food-data && sha256sum -c schema/CONTRACT.sha256`)."""
+    lock: dict[str, str] = {}
+    for line in (FOOD_DATA / "schema" / "CONTRACT.sha256").read_text(encoding="utf-8").splitlines():
+        mm = re.match(r"^([0-9a-f]{64})  (\S+)$", line)
+        assert mm, f"unlesbare Zeile in CONTRACT.sha256: {line!r}"
+        lock[mm.group(2)] = mm.group(1)
+    assert set(lock) == set(APP_CONTRACT_FILES)
+    for rel, sha in lock.items():
+        assert m.sha256_file(FOOD_DATA / rel) == sha, f"{rel} weicht vom App-Vertrag ab (CONTRACT.sha256) – nur über WP-I ändern"
+
+
 # ---------------------------------------------------------------------- test pack
+
+
+def test_testpack_serial_gives_every_run_its_own_file_and_version(tmp_path):
+    a = testpack.build(tmp_path / "a", "2026-12-20", "2026-12-20T19:00:00Z", url("daten-2026-12-20-test7"), REPO, "0" * 40, serial="7.1")
+    assert a.name == "basis-0.0.1-test.20261220.7.1.sqlite"
+    assert m.read_meta(a)["data_version"] == "0.0.1-test.20261220.7.1" and m.is_fixture(m.pack_entry(a))
+    with pytest.raises(ValueError, match="serial"):
+        testpack.build(tmp_path / "b", "2026-12-20", "2026-12-20T19:00:00Z", url("daten-2026-12-20-test7"), REPO, "0" * 40, serial="../x")
 
 
 def test_testpack_is_deterministic_and_valid(tmp_path):
@@ -172,6 +202,47 @@ def test_a_fixture_never_replaces_a_real_pack(tmp_path):
                                                     "bytes": 10, "sha256": "a" * 64, "rows": 1, "licence": "CC-BY-4.0", "kind": "release"}]}
     with pytest.raises(ValueError, match="echte Paket"):
         built(tmp_path, previous=real_prev)
+
+
+def release_pack(d: Path, built_at: str, tag: str, version: str = "1.0.0") -> Path:
+    """A 'real' basis pack like B3's builder makes it: built_at and release_url in meta."""
+    p = testpack.build(d, built_at[:10], built_at, url(tag), REPO, "0" * 40)
+    con = sqlite3.connect(p)
+    con.execute("UPDATE meta SET value = 'release' WHERE key = 'pack_kind'")
+    con.execute("UPDATE meta SET value = ? WHERE key = 'data_version'", (version,))
+    con.commit()
+    con.close()
+    return p.rename(p.with_name(f"basis-{version}.sqlite"))
+
+
+def test_a_published_pack_is_immutable(tmp_path):
+    """Same file name or same id+version with other bytes = refused (PLAN 5.8/5.11): the weekly rebuild
+    of an unchanged basis would otherwise overwrite basis-1.0.0.sqlite on main in place."""
+    w1 = tmp_path / "w1"
+    release_pack(w1, "2026-12-21T13:41:00Z", "daten-2026-12-21")
+    m1 = m.build_manifest(w1, None, None, "daten-2026-12-21", url("daten-2026-12-21"), "0" * 40, "2026-12-21T13:41:00Z")
+    # week 2: rebuilt with a new built_at/release_url -> new bytes under the same name and version
+    w2 = tmp_path / "w2"
+    release_pack(w2, "2026-12-28T13:41:00Z", "daten-2026-12-28")
+    with pytest.raises(ValueError, match="gleiche Datei/Version.*Version erhöhen oder Paket übernehmen"):
+        m.build_manifest(w2, m1, w1, "daten-2026-12-28", url("daten-2026-12-28"), "0" * 40, "2026-12-28T13:41:00Z")
+    # same id + version under another file name: refused as well
+    w3 = tmp_path / "w3"
+    other = release_pack(w3, "2026-12-28T13:41:00Z", "daten-2026-12-28")
+    other.rename(other.with_name("basis-1.0.0-neu.sqlite"))
+    with pytest.raises(ValueError, match="basis Version 1.0.0"):
+        m.build_manifest(w3, m1, w1, "daten-2026-12-28", url("daten-2026-12-28"), "0" * 40, "2026-12-28T13:41:00Z")
+    # the same bytes again (re-attached / deterministic rebuild) are fine, and so is a new version
+    w4 = tmp_path / "w4"
+    w4.mkdir()
+    shutil.copyfile(w1 / "basis-1.0.0.sqlite", w4 / "basis-1.0.0.sqlite")
+    again = m.build_manifest(w4, m1, w1, "daten-2026-12-28", url("daten-2026-12-28"), "0" * 40, "2026-12-28T13:41:00Z")
+    assert [p["file"] for p in again["packs"]] == ["basis-1.0.0.sqlite"]
+    w5 = tmp_path / "w5"
+    release_pack(w5, "2026-12-28T13:41:00Z", "daten-2026-12-28", version="1.0.1")
+    bumped = m.build_manifest(w5, m1, w1, "daten-2026-12-28", url("daten-2026-12-28"), "0" * 40, "2026-12-28T13:41:00Z")
+    assert [p["file"] for p in bumped["packs"]] == ["basis-1.0.1.sqlite"]
+    assert m.files_to_keep(bumped, m1) == {"basis-1.0.1.sqlite", "basis-1.0.0.sqlite"}  # previous version stays on main
 
 
 def test_carry_over_of_packs_that_were_not_rebuilt(tmp_path):

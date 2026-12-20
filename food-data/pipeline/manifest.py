@@ -11,6 +11,10 @@ Format (manifest_version 1; the app validates it with `parseManifest`, src/featu
                    "file": "off_at-2026-12-21.sqlite", "bytes": 0, "sha256": "…", "rows": 0,
                    "licence": "ODbL-1.0", "kind": "release" } ] }
 
+A pack is immutable once published: the same `file` or the same `id` + `version` always has the same
+bytes (sha256). `build` refuses a rebuild that keeps the name or version but changes the bytes
+(bump the version, or let the previous pack be carried over).
+
 `file` is relative to the manifest (`food-data/`); there are no absolute URLs. `kind` is the pack's
 `meta.pack_kind` ('release' | 'fixture') and `pack_release_tag` the release the pack file was built
 for (from `meta.release_url`); the app ignores both. The publisher uses `kind` so a fixture (test)
@@ -137,6 +141,28 @@ def utc_now() -> str:
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def immutability_problems(new_entries: list[dict], previous: dict | None) -> list[str]:
+    """A published pack is immutable: its file name and its id+version always mean the same bytes.
+    A rebuild that keeps the name or the version but changes the bytes (e.g. a new `built_at` in
+    `meta`) would overwrite the previous version on main in place, give releases different files
+    with the same name, and show the app the same version with a new sha256 (on the web the Cache
+    Storage key is the file URL). Identical bytes (same sha256) are fine."""
+    problems: list[str] = []
+    olds = [p for p in ((previous or {}).get("packs", []) if isinstance(previous, dict) else []) if isinstance(p, dict)]
+    for e in new_entries:
+        for old in olds:
+            same_file = old.get("file") == e["file"]
+            same_version = old.get("id") == e["id"] and old.get("version") == e["version"]
+            if (same_file or same_version) and old.get("sha256") != e["sha256"]:
+                what = f"Datei {e['file']}" if same_file else f"{e['id']} Version {e['version']}"
+                problems.append(
+                    f"{e['file']}: gleiche Datei/Version wie im bisherigen Manifest ({what}, bisher sha256 "
+                    f"{str(old.get('sha256'))[:12]}…), aber andere Bytes (sha256 {e['sha256'][:12]}…) – "
+                    "Version erhöhen oder Paket übernehmen"
+                )
+    return problems
+
+
 def build_manifest(
     dist: Path,
     previous: dict | None,
@@ -158,6 +184,9 @@ def build_manifest(
         if e["id"] in by_id:
             raise ValueError(f"zwei neue Pakete für {e['id']}: {by_id[e['id']]['file']}, {e['file']}")
         by_id[e["id"]] = e
+    problems = immutability_problems(new_entries, previous)
+    if problems:
+        raise ValueError("; ".join(problems))
     any_real = any(not is_fixture(e) for e in new_entries)
     for e in new_entries:
         if is_fixture(e):

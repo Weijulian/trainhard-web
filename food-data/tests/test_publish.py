@@ -283,6 +283,28 @@ def test_previous_pack_kept_and_fixture_dropped_for_a_real_pack(tmp_path):
     assert packs == ["food-data/basis-1.0.0.sqlite"]
 
 
+def test_publisher_never_overwrites_a_published_pack_with_other_bytes(tmp_path):
+    """Defence in depth behind manifest.immutability_problems: even with a manifest built without the
+    previous one, a pack file the live manifest lists is never replaced in place."""
+    origin = make_origin(tmp_path)
+    site = clone_site(tmp_path, origin)
+    dist1, _ = build_dist(tmp_path, site, date="2026-12-20", name="d1")
+    publish.snapshot(plan_for(site, dist1), do_push=True, log=lambda *_: None)
+    before = run(origin, "rev-parse", "main")
+    dist2 = tmp_path / "d2"
+    tag2 = "daten-2026-12-20-test2"
+    testpack.build(dist2, "2026-12-20", "2026-12-20T21:00:00Z", f"{REPO}/releases/tag/{tag2}", REPO, "0" * 40)  # same name, new bytes
+    m2 = manifest_mod.build_manifest(dist2, None, None, tag2, f"{REPO}/releases/tag/{tag2}", "0" * 40, "2026-12-20T21:00:00Z")
+    manifest_mod.write_outputs(dist2, m2)
+    with pytest.raises(publish.PublishError, match="schon veröffentlicht"):
+        publish.snapshot(plan_for(site, dist2), do_push=True, log=lambda *_: None)
+    assert run(origin, "rev-parse", "main") == before
+    # with the previous manifest the build itself refuses it already
+    prev = json.loads(remote_files(origin)["food-data/manifest.json"])
+    with pytest.raises(ValueError, match="gleiche Datei/Version"):
+        manifest_mod.build_manifest(dist2, prev, None, tag2, f"{REPO}/releases/tag/{tag2}", "0" * 40, "2026-12-20T21:00:00Z")
+
+
 def _commit_tree(tmp: Path, origin: Path, files: dict[str, bytes]) -> tuple[Path, str, str]:
     site = clone_site(tmp, origin, "g12")
     lease = run(site, "rev-parse", "HEAD")

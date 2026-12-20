@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """Tiny, clearly labelled TEST pack for checking the publishing path (PLAN-WEB 9.1 B1).
 
-Builds `basis-0.0.1-test.<YYYYMMDD>.sqlite` from the frozen contract `food-data/schema/basis.sql`
-with three invented rows („TEST …“, no real food, no BLS or Open Food Facts data), `meta.pack_kind =
+Builds `basis-0.0.1-test.<YYYYMMDD>[.<serial>].sqlite` from the frozen contract
+`food-data/schema/basis.sql` with three invented rows („TEST …“, no real food, no BLS or Open Food Facts data), `meta.pack_kind =
 'fixture'`, licence CC BY 4.0 (own invented content). Every app version that reads the manifest
 treats it like any schema-1.0 basis pack, so the real `basis` build (B3) replaces it: a release
 never carries a fixture pack along (manifest.py) and the publisher drops the previous fixture file
 as soon as a real pack of the same id is published.
 
 Build rules of the contract: rows in key order, page_size 4096, journal_mode DELETE, VACUUM,
-deterministic (same arguments -> byte-identical file).
+deterministic (same arguments -> byte-identical file). A published pack file is immutable (manifest.py
+refuses the same name or version with other bytes), so the workflow passes `--serial <run>.<attempt>`
+and every TEST publish gets its own file name and version.
 
     python -I food-data/pipeline/testpack.py --out dist/ --date 2026-12-20 \
         --built-at 2026-12-20T19:00:00Z --release-url https://github.com/<repo>/releases/tag/daten-2026-12-20-test1 \
-        --pipeline-repo https://github.com/<repo> --pipeline-commit <sha>
+        --pipeline-repo https://github.com/<repo> --pipeline-commit <sha> --serial 12.1
 """
 from __future__ import annotations
 
@@ -39,19 +41,24 @@ ROWS = (
 ATTRIBUTION = "TEST: erfundene Testdaten, keine echten Lebensmittel (CC BY 4.0)"
 LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+SERIAL_RE = re.compile(r"^[0-9A-Za-z]+(\.[0-9A-Za-z]+)*$")
 ISO_Z = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 
-def version_for(date: str) -> str:
-    return f"0.0.1-test.{date.replace('-', '')}"
+def version_for(date: str, serial: str | None = None) -> str:
+    return f"0.0.1-test.{date.replace('-', '')}" + (f".{serial}" if serial else "")
 
 
-def build(out: Path, date: str, built_at: str, release_url: str, pipeline_repo: str, pipeline_commit: str) -> Path:
+def build(
+    out: Path, date: str, built_at: str, release_url: str, pipeline_repo: str, pipeline_commit: str, serial: str | None = None
+) -> Path:
     if not DATE_RE.match(date) or not ISO_Z.match(built_at):
         raise ValueError("date YYYY-MM-DD und built_at YYYY-MM-DDTHH:MM:SSZ erwartet")
+    if serial is not None and not SERIAL_RE.match(serial):
+        raise ValueError("serial: nur Buchstaben, Ziffern und Punkte (z. B. 12.1)")
     contract = json.loads((SCHEMA_DIR / "contract.json").read_text(encoding="utf-8"))
     ddl = (SCHEMA_DIR / "basis.sql").read_text(encoding="utf-8")
-    version = version_for(date)
+    version = version_for(date, serial)
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"basis-{version}.sqlite"
     for p in (path, path.with_name(path.name + "-journal")):
@@ -112,8 +119,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--release-url", required=True)
     ap.add_argument("--pipeline-repo", required=True)
     ap.add_argument("--pipeline-commit", required=True)
+    ap.add_argument("--serial", help="eigene Kennung pro Lauf (z. B. <run>.<attempt>), damit jeder TEST-Stand eine neue Datei/Version hat")
     a = ap.parse_args(argv)
-    path = build(Path(a.out), a.date, a.built_at, a.release_url, a.pipeline_repo, a.pipeline_commit)
+    path = build(Path(a.out), a.date, a.built_at, a.release_url, a.pipeline_repo, a.pipeline_commit, a.serial)
     print(f"Testpaket {path} ({path.stat().st_size} Bytes, {len(ROWS)} Zeilen)")
     return 0
 

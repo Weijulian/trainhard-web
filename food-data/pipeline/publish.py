@@ -226,6 +226,13 @@ def apply_data(plan: SnapshotPlan) -> dict:
             except ValueError:
                 old_manifest = None  # broken old manifest: nothing of it is kept as "previous"
         keep = manifest_mod.files_to_keep(new_manifest, old_manifest)
+        # a published pack is immutable (manifest.immutability_problems): never overwrite a file the
+        # live manifest lists with other bytes, whatever the build in dist/ says
+        listed_now = manifest_mod.manifest_files(old_manifest)
+        for name in sorted(keep & listed_now):
+            src = plan.dist / name
+            if src.is_file() and (fd / name).is_file() and manifest_mod.sha256_file(fd / name) != manifest_mod.sha256_file(src):
+                raise PublishError(f"Paket {name} ist schon veröffentlicht und hätte jetzt andere Bytes – Version erhöhen oder Paket übernehmen")
         fd.mkdir(exist_ok=True)
         for p in sorted(fd.glob("*.sqlite")):
             if p.name not in keep:
