@@ -7,7 +7,7 @@ data publisher. Each one replaces only its own part and pushes with a lease:
 
   1. start from the current `origin/main` tree (fetch, remember its SHA `L`);
   2. replace only the data part: `food-data/{manifest.json,SHA256SUMS,REPORT.md,*.sqlite}`, the
-     licence files `food-data/{README.md,LICENSE,DATA-LICENSE.md,ODbL-1.0.txt,CC-BY-4.0.txt}` and
+     licence files `food-data/{README.md,LICENSE,DATA-LICENSE.md,ODbL-1.0.txt,DbCL-1.0.txt,CC-BY-4.0.txt}` and
      the repository description `README.md` (all from the `pipeline` branch); app files stay;
   3. gate 13 (manifest) and gate 12 (app files byte-identical to `L`, no `.github/`, no pipeline
      sources, `food-data/` <= 150 MB), then one orphan commit with the whole tree;
@@ -48,14 +48,14 @@ import manifest as manifest_mod  # noqa: E402  (explicit path above, python -I f
 #: App files a data publish must never change (gate 12), compared blob by blob with `L`.
 APP_SENTINELS = ("index.html", "sw.js", ".nojekyll")
 #: Licence and description files of the data part, copied from the pipeline's `food-data/`.
-LICENCE_FILES = ("README.md", "LICENSE", "DATA-LICENSE.md", "ODbL-1.0.txt", "CC-BY-4.0.txt")
+LICENCE_FILES = ("README.md", "LICENSE", "DATA-LICENSE.md", "ODbL-1.0.txt", "DbCL-1.0.txt", "CC-BY-4.0.txt")
 #: Generated files of the data part, copied from the build output (`dist/`).
 DATA_FILES = ("manifest.json", "SHA256SUMS", "REPORT.md")
 #: Paths a data snapshot may change compared with `L` (everything else must be byte-identical).
 ALLOWED_CHANGE = re.compile(
     r"^(README\.md"
     r"|food-data/(manifest\.json|SHA256SUMS|REPORT\.md|README\.md|LICENSE|DATA-LICENSE\.md"
-    r"|ODbL-1\.0\.txt|CC-BY-4\.0\.txt|[A-Za-z0-9][A-Za-z0-9._-]*\.sqlite))$"
+    r"|ODbL-1\.0\.txt|DbCL-1\.0\.txt|CC-BY-4\.0\.txt|[A-Za-z0-9][A-Za-z0-9._-]*\.sqlite))$"
 )
 #: Pipeline sources that must never reach `main` (they live on the `pipeline` branch).
 FORBIDDEN_PREFIXES = (

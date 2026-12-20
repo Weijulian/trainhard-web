@@ -12,8 +12,10 @@ Format (manifest_version 1; the app validates it with `parseManifest`, src/featu
                    "licence": "ODbL-1.0", "kind": "release" } ] }
 
 `file` is relative to the manifest (`food-data/`); there are no absolute URLs. `kind` is the pack's
-`meta.pack_kind` ('release' | 'fixture'); the app ignores it, the publisher uses it so a fixture
-(test) pack is never kept as the "previous version" of a real one.
+`meta.pack_kind` ('release' | 'fixture') and `pack_release_tag` the release the pack file was built
+for (from `meta.release_url`); the app ignores both. The publisher uses `kind` so a fixture (test)
+pack never replaces or outlives a real one, and `prune_releases.py` keeps every release a listed
+pack still points to.
 
 Subcommands:
   build   write dist/manifest.json, dist/SHA256SUMS (and a minimal dist/REPORT.md if the build
@@ -93,17 +95,23 @@ def is_fixture(entry: dict) -> bool:
 def files_to_keep(new_manifest: dict, old_manifest: dict | None) -> set[str]:
     """Pack files that stay in `food-data/` on main: every file of the new manifest plus the files of
     the previous manifest (= the previous version of each pack, for downloads that started before
-    the switch). A previous fixture (test) pack is dropped as soon as the new manifest has a real
-    pack of the same id."""
+    the switch). A previous fixture (test) pack stays only while the new manifest still offers a
+    fixture pack of the same id (test after test); otherwise it is removed."""
     keep = set(manifest_files(new_manifest))
-    real_ids = {p["id"] for p in new_manifest.get("packs", []) if not is_fixture(p)}
+    fixture_ids = {p.get("id") for p in new_manifest.get("packs", []) if isinstance(p, dict) and is_fixture(p)}
     for p in (old_manifest or {}).get("packs", []) if isinstance(old_manifest, dict) else []:
         if not isinstance(p, dict) or not isinstance(p.get("file"), str) or not FILE_RE.match(p["file"]):
             continue
-        if is_fixture(p) and p.get("id") in real_ids:
+        if is_fixture(p) and p.get("id") not in fixture_ids:
             continue
         keep.add(p["file"])
     return keep
+
+
+def release_tag_of(url: str | None) -> str | None:
+    """`daten-…` tag at the end of a GitHub release URL (`…/releases/tag/<tag>`), else None."""
+    m = re.search(r"/releases/tag/(daten-[A-Za-z0-9._-]+)$", url or "")
+    return m.group(1) if m else None
 
 
 def pack_entry(path: Path) -> dict:
@@ -121,6 +129,7 @@ def pack_entry(path: Path) -> dict:
         "rows": int(meta["rows"]),
         "licence": meta["licence"],
         "kind": meta["pack_kind"],
+        **({"pack_release_tag": tag} if (tag := release_tag_of(meta.get("release_url"))) else {}),
     }
 
 
@@ -150,6 +159,11 @@ def build_manifest(
             raise ValueError(f"zwei neue Pakete für {e['id']}: {by_id[e['id']]['file']}, {e['file']}")
         by_id[e["id"]] = e
     any_real = any(not is_fixture(e) for e in new_entries)
+    for e in new_entries:
+        if is_fixture(e):
+            for old in (previous or {}).get("packs", []) if isinstance(previous, dict) else []:
+                if isinstance(old, dict) and old.get("id") == e["id"] and not is_fixture(old):
+                    raise ValueError(f"Testpaket {e['file']} würde das echte Paket {old.get('file')} ersetzen – abgebrochen")
     packs = list(new_entries)
     now = dt.datetime.strptime(built_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
     for old in (previous or {}).get("packs", []) if isinstance(previous, dict) else []:
@@ -194,6 +208,14 @@ def default_report(manifest: dict) -> str:
         "",
         f"Erstellt: {manifest['built_at']} · Pipeline-Commit `{manifest.get('pipeline_commit', '')}`",
         "",
+    ]
+    if manifest["packs"] and all(is_fixture(p) for p in manifest["packs"]):
+        lines += [
+            "**TEST** – dieser Stand enthält nur Testpakete mit erfundenen Einträgen (`pack_kind = fixture`),",
+            "keine echten Lebensmitteldaten. Er prüft nur den Veröffentlichungsweg.",
+            "",
+        ]
+    lines += [
         "| Paket | Version | Datei | Größe | Zeilen | Lizenz | Art |",
         "|---|---|---|---:|---:|---|---|",
     ]
@@ -207,6 +229,8 @@ def write_outputs(dist: Path, manifest: dict) -> None:
         (dist / "REPORT.md").write_text(default_report(manifest), encoding="utf-8")
     (dist / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     names = sorted({p["file"] for p in manifest["packs"]}) + ["REPORT.md", "manifest.json"]
+    if (dist / "pipeline-source.tar.gz").is_file():
+        names.append("pipeline-source.tar.gz")  # release asset (ODbL §4.6); not copied to main
     (dist / "SHA256SUMS").write_text("".join(f"{sha256_file(dist / n)}  {n}\n" for n in names), encoding="utf-8")
 
 
@@ -266,6 +290,8 @@ def check_manifest_object(m: object) -> list[str]:
             p.append(f"{where}.sha256 ungültig")
         if not isinstance(e.get("rows"), int) or isinstance(e.get("rows"), bool) or e["rows"] < 0:
             p.append(f"{where}.rows ungültig")
+        if "pack_release_tag" in e and (not isinstance(e["pack_release_tag"], str) or not re.match(r"^daten-[A-Za-z0-9._-]+$", e["pack_release_tag"])):
+            p.append(f"{where}.pack_release_tag ungültig")
         if e.get("id") in EXPECTED_LICENCE and e.get("licence") != EXPECTED_LICENCE[e["id"]]:
             p.append(f"{where}.licence muss {EXPECTED_LICENCE[e['id']]} sein, nicht {e.get('licence')!r}")
         if e.get("id") in PACK_IDS and isinstance(e.get("schema"), str) and SCHEMA_RE.match(e["schema"]):
@@ -276,10 +302,56 @@ def check_manifest_object(m: object) -> list[str]:
     return p
 
 
+def pack_structure_problems(path: Path, pack_id: str, contract: dict) -> list[str]:
+    """Cheap structure checks of a pack file (defence in depth; the full gates 7/9 are gates.py):
+    `PRAGMA integrity_check`, only the contract's tables, no virtual (FTS) tables."""
+    problems: list[str] = []
+    con = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
+    try:
+        ic = [r[0] for r in con.execute("PRAGMA integrity_check")]
+        if ic != ["ok"]:
+            problems.append(f"{path.name}: integrity_check {ic[:3]}")
+        rows = con.execute("SELECT type, name, sql FROM sqlite_master").fetchall()
+    finally:
+        con.close()
+    allowed = set(contract["pack_tables"].get(pack_id, []))
+    for typ, name, sql in rows:
+        if typ == "table" and not name.startswith("sqlite_") and name not in allowed:
+            problems.append(f"{path.name}: Tabelle {name} steht nicht in der Allowlist für {pack_id}")
+        if sql and re.search(r"\bVIRTUAL\s+TABLE\b|\bfts[345]\b", sql, re.I):
+            problems.append(f"{path.name}: virtuelle/FTS-Tabelle {name}")
+    return problems
+
+
+def sha256sums_problems(directory: Path, manifest: dict) -> list[str]:
+    """`SHA256SUMS` (if present) lists every manifest pack, and every listed file that exists matches."""
+    f = directory / "SHA256SUMS"
+    if not f.is_file():
+        return []
+    listed: dict[str, str] = {}
+    problems: list[str] = []
+    for line in f.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^([0-9a-f]{64})  (\S+)$", line)
+        if not m:
+            problems.append(f"SHA256SUMS: unlesbare Zeile {line[:80]!r}")
+            continue
+        listed[m.group(2)] = m.group(1)
+    for e in manifest.get("packs", []):
+        if listed.get(e["file"]) != e["sha256"]:
+            problems.append(f"SHA256SUMS: {e['file']} fehlt oder hat eine andere Prüfsumme")
+    for name, sha in listed.items():
+        if "/" in name or name.startswith("."):
+            problems.append(f"SHA256SUMS: ungültiger Name {name}")
+        elif (directory / name).is_file() and sha256_file(directory / name) != sha:
+            problems.append(f"SHA256SUMS: {name} passt nicht")
+    return problems
+
+
 def check_dir(directory: Path) -> Gate13Result:
     """Gate 13 on a `food-data/` directory: manifest valid, every listed file exists with the listed
-    bytes and sha256, and its `meta` agrees with the entry (id, schema, version, rows, licence,
-    required keys, search rule, journal_mode delete)."""
+    bytes and sha256, its `meta` agrees with the entry (id, schema, version, rows, licence, required
+    keys, search rule, journal_mode delete), its structure is sound (integrity, table allowlist, no
+    FTS) and `SHA256SUMS` agrees."""
     mpath = directory / "manifest.json"
     if not mpath.is_file():
         return Gate13Result(False, [f"{mpath} fehlt"])
@@ -322,6 +394,8 @@ def check_dir(directory: Path) -> Gate13Result:
             problems.append(f"{e['file']}: journal_mode {jm} statt delete")
         if e.get("kind") is not None and meta.get("pack_kind") != e["kind"]:
             problems.append(f"{e['file']}: meta.pack_kind={meta.get('pack_kind')!r}, Manifest kind={e['kind']!r}")
+        problems += pack_structure_problems(f, e["id"], contract)
+    problems += sha256sums_problems(directory, m)
     return Gate13Result(not problems, problems, len(m["packs"]))
 
 

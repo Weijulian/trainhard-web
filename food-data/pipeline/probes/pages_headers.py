@@ -78,6 +78,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--strict", action="store_true", help="Exit-Code 1, wenn das Ergebnis nicht PASS ist (Live-Prüfung im Daten-Workflow)")
+    ap.add_argument("--expect-release-tag", help="das Live-Manifest muss diesen release_tag tragen")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -124,7 +126,10 @@ def main(argv: list[str] | None = None) -> int:
         "cache_control": sorted({str(r["headers"].get("cache-control")) for r in results if r["method"] == "GET"}),
         "acao": sorted({str(r["headers"].get("access-control-allow-origin")) for r in results if r["method"] == "GET"}),
     }
-    verdict["pass"] = verdict["manifest_200_json"] and verdict["packs_match_after_decoding"] and verdict["missing_is_404_html"]
+    if a.expect_release_tag:
+        verdict["release_tag_ok"] = (manifest or {}).get("release_tag") == a.expect_release_tag
+    verdict["pass"] = bool(verdict["manifest_200_json"] and verdict["packs_match_after_decoding"] and verdict["missing_is_404_html"]
+                           and verdict.get("release_tag_ok", True))
     (out / "w6-pages-headers.json").write_text(json.dumps({"verdict": verdict, "manifest": manifest, "requests": results}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     md = ["# W6 – Auslieferung durch GitHub Pages", "", f"Basis `{base}`", "", f"- **Ergebnis:** {'PASS' if verdict['pass'] else 'FAIL'}"]
     md += [f"- {k}: `{v}`" for k, v in verdict.items() if k != "pass"]
@@ -134,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
         md.append(f"| {r['label']} | {r['method']} | {r['accept_encoding'] or '-'} | {r['status']} | {h.get('content-type', '')} | {h.get('content-encoding', '')} | {h.get('content-length', '')} | {h.get('cache-control', '')} | {h.get('access-control-allow-origin', '')} | {r.get('matches_manifest', '')} |")
     (out / "w6-pages-headers.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(json.dumps(verdict, indent=2, ensure_ascii=False))
-    return 0
+    return 1 if a.strict and not verdict["pass"] else 0
 
 
 if __name__ == "__main__":

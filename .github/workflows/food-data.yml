@@ -1,0 +1,338 @@
+# Weekly build and snapshot publish of the TrainHard food data (PLAN-WEB 6.1–6.4, PLAN 5.4/5.10/5.11).
+#
+# build (basis: B3, OFF: B2, or the tiny TEST pack) -> gates -> manifest (gate 13) -> snapshot dry
+# run (gate 12) -> if publish: draft release -> snapshot of main (lease, one retry) -> release public
+# -> Pages build + live manifest + W6 live check -> release retention.
+# Any failure = nothing published; the previous release on main stays valid. `main` never gets
+# `.github/` or pipeline sources (gate 12), so the GITHUB_TOKEN may push it.
+#
+# Interface for the pack builders (B2/B3 fill in their steps below): they write `<id>-<version>.sqlite`
+# into dist/ and read FOOD_DATE, FOOD_BUILT_AT, FOOD_RELEASE_TAG, FOOD_RELEASE_URL, FOOD_PIPELINE_REPO,
+# FOOD_PIPELINE_COMMIT from the environment (for the pack `meta`); a REPORT.md they write into dist/ is
+# published as is (manifest.py writes a minimal one otherwise).
+name: Lebensmitteldaten bauen
+
+on:
+  schedule:
+    - cron: '41 13 * * 1'   # Monday, after OFF's daily export
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Pakete: all · basis · off · test (winziges TEST-Paket, nur zum Prüfen der Veröffentlichung)'
+        type: choice
+        required: true
+        default: all
+        options: [all, basis, off, test]
+      publish:
+        description: 'Veröffentlichen (Release + Snapshot von main). Aus = Probelauf bis nach den Gates.'
+        type: boolean
+        default: false
+  # Registration only, while `pipeline` is not yet the default branch (workflow_dispatch needs a
+  # registered workflow). A push runs nothing but the `registrieren` job; it never builds or publishes.
+  push:
+    branches: [pipeline]
+    paths: ['.github/workflows/food-data.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-snapshot
+  cancel-in-progress: false
+
+jobs:
+  registrieren:
+    name: Workflow registrieren (nur bei Push)
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Lebensmitteldaten werden nur montags oder über workflow_dispatch gebaut."
+
+  build:
+    name: Bauen, prüfen, veröffentlichen
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write   # release + snapshot push of main
+      pages: write      # pages/builds (read latest, request a build)
+      issues: write     # issue on failure
+    env:
+      ONLY: ${{ github.event_name == 'schedule' && 'all' || inputs.only }}
+      PUBLISH: ${{ github.event_name == 'schedule' && 'true' || inputs.publish }}
+      DUCK_THREADS: '4'
+      DUCK_MEM: '10GB'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: food-data/pipeline/requirements.txt
+
+      - name: Abhängigkeiten
+        run: pip install -r food-data/pipeline/requirements.txt
+
+      - name: Tests (pytest, Gate 10)
+        run: python -m pytest -q -p no:cacheprovider food-data/tests
+
+      - name: Plan (Pakete, Release-Tag, Zeitstempel)
+        id: plan
+        run: |
+          set -euo pipefail
+          date="$(date -u +%F)"; built_at="$(date -u +%FT%TZ)"
+          want_basis=false; want_off=false; want_test=false
+          case "$ONLY" in
+            all) want_basis=true; want_off=true ;;
+            basis) want_basis=true ;;
+            off) want_off=true ;;
+            test) want_test=true ;;
+            *) echo "::error::unbekannte Auswahl only=$ONLY"; exit 1 ;;
+          esac
+          have_basis=false; [ -f food-data/pipeline/basis/build_basis.py ] && have_basis=true
+          have_off=false; [ -f food-data/pipeline/off/build_off_pack.py ] && have_off=true
+          basis=false; off=false
+          if [ "$want_basis" = true ]; then
+            if [ "$have_basis" = true ]; then basis=true
+            elif [ "$ONLY" = basis ]; then echo "::error::Basis-Build (food-data/pipeline/basis/build_basis.py, B3) fehlt noch"; exit 1
+            else echo "::notice::Basis-Build fehlt noch (B3) – übersprungen"; fi
+          fi
+          if [ "$want_off" = true ]; then
+            if [ "$have_off" = true ]; then off=true
+            elif [ "$ONLY" = off ]; then echo "::error::OFF-Build (food-data/pipeline/off/build_off_pack.py, B2) fehlt noch"; exit 1
+            else echo "::notice::OFF-Build fehlt noch (B2) – übersprungen"; fi
+          fi
+          build=false
+          if [ "$basis" = true ] || [ "$off" = true ] || [ "$want_test" = true ]; then build=true; fi
+          if [ "$build" = false ]; then
+            echo "::notice::Noch kein Paket-Build vorhanden – nichts zu tun, nichts veröffentlicht."
+          fi
+          if [ "$want_test" = true ]; then
+            tag="daten-${date}-test${GITHUB_RUN_NUMBER}"
+            [ "${GITHUB_RUN_ATTEMPT:-1}" -gt 1 ] && tag="${tag}r${GITHUB_RUN_ATTEMPT}"
+            title="TEST – Lebensmitteldaten ${date} (kein echter Datenstand)"
+            message="Lebensmitteldaten TEST ${tag}"
+          else
+            tag="daten-${date}"; n=1
+            while gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --silent 2>/dev/null; do n=$((n + 1)); tag="daten-${date}-${n}"; done
+            title="Lebensmitteldaten ${date}"
+            message="Lebensmitteldaten ${date}"
+          fi
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          {
+            echo "date=$date"; echo "built_at=$built_at"; echo "tag=$tag"; echo "title=$title"; echo "message=$message"
+            echo "basis=$basis"; echo "off=$off"; echo "test=$want_test"; echo "build=$build"
+            echo "pages_base=https://${owner}.github.io/${GITHUB_REPOSITORY#*/}"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "FOOD_DATE=$date"; echo "FOOD_BUILT_AT=$built_at"; echo "FOOD_RELEASE_TAG=$tag"
+            echo "FOOD_RELEASE_URL=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${tag}"
+            echo "FOOD_PIPELINE_REPO=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"; echo "FOOD_PIPELINE_COMMIT=${GITHUB_SHA}"
+          } >> "$GITHUB_ENV"
+          echo "only=$ONLY publish=$PUBLISH basis=$basis off=$off test=$want_test tag=$tag"
+
+      - name: main auschecken (bisheriges Manifest und Pakete)
+        if: steps.plan.outputs.build == 'true'
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: _site_main
+          fetch-depth: 1
+
+      - name: Speicher freimachen, Arbeitsverzeichnis und Swap (nur OFF)
+        if: steps.plan.outputs.off == 'true'
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true
+          free_gb() { df --output=avail -BG "$1" 2>/dev/null | tail -1 | tr -dc 0-9; }
+          m=$(free_gb /mnt); m=${m:-0}; r=$(free_gb /); r=${r:-0}
+          if [ "$m" -ge "$r" ]; then WORK=/mnt/work; SWAPDIR=/; else WORK=$HOME/food-work; SWAPDIR=/mnt; fi
+          [ -d "$SWAPDIR" ] || SWAPDIR=/
+          sudo mkdir -p "$WORK" && sudo chown "$USER" "$WORK"
+          [ "$(free_gb "$WORK")" -ge 15 ] || { echo "Zu wenig Platz für $WORK: $(free_gb "$WORK") GB"; exit 1; }
+          SWAP="${SWAPDIR%/}/food-swapfile"
+          sudo fallocate -l 6G "$SWAP" && sudo chmod 600 "$SWAP" && sudo mkswap "$SWAP" && sudo swapon "$SWAP"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"; free -h; df -h / /mnt 2>/dev/null || df -h /
+
+      - name: TEST-Paket bauen
+        if: steps.plan.outputs.test == 'true'
+        run: |
+          python -I food-data/pipeline/testpack.py --out dist/ --date "$FOOD_DATE" --built-at "$FOOD_BUILT_AT" \
+            --release-url "$FOOD_RELEASE_URL" --pipeline-repo "$FOOD_PIPELINE_REPO" --pipeline-commit "$FOOD_PIPELINE_COMMIT"
+
+      - name: Basis-Paket bauen (B3)
+        if: steps.plan.outputs.basis == 'true'
+        run: python -I food-data/pipeline/basis/build_basis.py --out dist/
+
+      - name: OFF-Paket bauen (B2)
+        if: steps.plan.outputs.off == 'true'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python -I food-data/pipeline/off/fetch_off.py --out "$WORK/food.parquet" --meta "$WORK/source.json"
+          python -I food-data/pipeline/off/build_off_pack.py --in "$WORK/food.parquet" --source "$WORK/source.json" \
+            --duckdb "$WORK/off.duckdb" --out dist/
+
+      - name: Qualitäts-Gates 1–11 (Fehler = kein Release; der letzte bleibt gültig)
+        if: steps.plan.outputs.build == 'true'
+        env:
+          FOOD_KNOWN_CODES: ${{ secrets.FOOD_KNOWN_CODES }}   # never printed; only the coverage goes into REPORT.md
+        run: |
+          if [ "${{ steps.plan.outputs.test }}" = true ]; then
+            echo "::notice::TEST-Paket: Gates 1–11 gelten für echte Pakete; geprüft werden Gate 13 (Manifest, Integrität, Tabellen-Allowlist) und Gate 12 (Snapshot)."
+          elif [ -f food-data/pipeline/gates.py ]; then
+            python -I food-data/pipeline/gates.py dist/ --previous-manifest _site_main/food-data/manifest.json
+          else
+            echo "::error::food-data/pipeline/gates.py (B2) fehlt – ohne Gates 1–11 wird kein echtes Paket veröffentlicht"; exit 1
+          fi
+
+      - name: Quelltext-Archiv und Manifest (Gate 13)
+        if: steps.plan.outputs.build == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          [ -f _site_main/food-data/manifest.json ] && cp _site_main/food-data/manifest.json out/previous-manifest.json
+          git archive --format=tar.gz --prefix="trainhard-web-pipeline-${GITHUB_SHA::12}/" -o dist/pipeline-source.tar.gz HEAD
+          python -I food-data/pipeline/manifest.py build --dist dist --previous _site_main/food-data/manifest.json \
+            --carry-dir _site_main/food-data --release-tag "$FOOD_RELEASE_TAG" --release-url "$FOOD_RELEASE_URL" \
+            --pipeline-commit "$FOOD_PIPELINE_COMMIT" --built-at "$FOOD_BUILT_AT"
+          ls -la dist/
+          cat dist/SHA256SUMS
+
+      - name: Snapshot-Probelauf (Gate 12, kein Push)
+        if: steps.plan.outputs.build == 'true'
+        run: |
+          mkdir -p out
+          python -I food-data/pipeline/publish.py snapshot --site _site_main --dist dist --licence-dir food-data \
+            --readme README.md --message "${{ steps.plan.outputs.message }}" --result out/snapshot-dry-run.json
+          cat out/snapshot-dry-run.json
+
+      - name: Release als Entwurf anlegen
+        id: draft
+        if: steps.plan.outputs.build == 'true' && env.PUBLISH == 'true'
+        run: |
+          set -euo pipefail
+          notes=out/release-notes.md
+          {
+            if [ "${{ steps.plan.outputs.test }}" = true ]; then
+              echo '> **TEST** – nur ein winziges Testpaket mit erfundenen Einträgen. Kein echter Datenstand.'
+              echo
+            fi
+            cat dist/REPORT.md
+            echo
+            echo 'Produktdaten: © Open Food Facts-Mitwirkende · Lizenz: ODbL 1.0 (Inhalte DbCL 1.0) · Grundnahrungsmittel: BLS 4.0, © Max Rubner-Institut, CC BY 4.0. Details: food-data/DATA-LICENSE.md.'
+            echo "Quelltext und Parameter dieses Builds: pipeline-source.tar.gz (Commit ${GITHUB_SHA})."
+          } > "$notes"
+          extra=()
+          [ "${{ steps.plan.outputs.test }}" = true ] && extra+=(--prerelease)
+          gh release create "$FOOD_RELEASE_TAG" --draft --target "$GITHUB_SHA" --title "${{ steps.plan.outputs.title }}" \
+            --notes-file "$notes" "${extra[@]}" dist/*.sqlite dist/manifest.json dist/SHA256SUMS dist/REPORT.md dist/pipeline-source.tar.gz
+          echo "created=true" >> "$GITHUB_OUTPUT"
+
+      - name: Snapshot von main veröffentlichen (Lease, ein automatischer neuer Versuch)
+        id: snapshot
+        if: steps.plan.outputs.build == 'true' && env.PUBLISH == 'true'
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          set -euo pipefail
+          python -I food-data/pipeline/publish.py snapshot --site _site_main --dist dist --licence-dir food-data \
+            --readme README.md --message "${{ steps.plan.outputs.message }}" --push --retries 1 --result out/snapshot.json
+          cat out/snapshot.json
+          commit="$(python -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' out/snapshot.json)"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Release veröffentlichen
+        if: steps.plan.outputs.build == 'true' && env.PUBLISH == 'true'
+        run: |
+          set -euo pipefail
+          if [ "${{ steps.plan.outputs.test }}" = true ]; then
+            gh release edit "$FOOD_RELEASE_TAG" --draft=false --prerelease --latest=false
+          else
+            gh release edit "$FOOD_RELEASE_TAG" --draft=false
+          fi
+          gh release view "$FOOD_RELEASE_TAG" --json tagName,url,isDraft,isPrerelease,assets \
+            --jq '{tagName, url, isDraft, isPrerelease, assets: [.assets[].name]}' | tee out/release.json
+
+      - name: Pages-Build, Live-Manifest und Verlauf von main prüfen
+        if: steps.plan.outputs.build == 'true' && env.PUBLISH == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python -I food-data/pipeline/publish.py verify-pages --repo "$GITHUB_REPOSITORY" --commit "${{ steps.snapshot.outputs.commit }}" \
+            --manifest-url "${{ steps.plan.outputs.pages_base }}/food-data/manifest.json" \
+            --expect-release-tag "$FOOD_RELEASE_TAG" --expect-built-at "$FOOD_BUILT_AT" \
+            --timeout 600 --request-build-after 180 --expect-single-commit --result out/pages.json
+          cat out/pages.json
+
+      - name: Live-Prüfung der Auslieferung (W6, Pakete = Manifest)
+        if: steps.plan.outputs.build == 'true' && env.PUBLISH == 'true'
+        run: |
+          python -I food-data/pipeline/probes/pages_headers.py --base "${{ steps.plan.outputs.pages_base }}" --out out/w6 \
+            --strict --expect-release-tag "$FOOD_RELEASE_TAG"
+          for f in index.html sw.js .nojekyll; do
+            curl -fsS "${{ steps.plan.outputs.pages_base }}/$f?t=$(date +%s)" -o "out/live-$f" || { [ "$f" = .nojekyll ] && continue; exit 1; }
+            git -C _site_main cat-file -p "HEAD:$f" | cmp -s - "out/live-$f" && echo "$f: live = Snapshot" || { echo "$f: live weicht ab"; exit 1; }
+          done
+
+      - name: Alte Releases aufräumen (8 Wochen, Monatserste 24 Monate, 2 Tests)
+        if: steps.plan.outputs.build == 'true' && env.PUBLISH == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          args=(--repo "$GITHUB_REPOSITORY" --manifest dist/manifest.json --result out/prune.json --apply)
+          [ -f out/previous-manifest.json ] && args+=(--manifest out/previous-manifest.json)
+          python -I food-data/pipeline/prune_releases.py "${args[@]}"
+
+      - name: Entwurf nach Fehler entfernen (nichts veröffentlicht)
+        if: failure() && steps.draft.outputs.created == 'true' && steps.snapshot.outcome != 'success'
+        run: |
+          # only if main does not already point to this release (push done, a later command failed)
+          if git -C _site_main fetch --quiet --depth=1 origin main && git -C _site_main show FETCH_HEAD:food-data/manifest.json 2>/dev/null | grep -q "\"$FOOD_RELEASE_TAG\""; then
+            echo "main zeigt schon auf $FOOD_RELEASE_TAG – Entwurf bleibt (bitte von Hand veröffentlichen)."
+          else
+            gh release delete "$FOOD_RELEASE_TAG" --yes || true
+          fi
+
+      - name: Ergebnis
+        if: always() && steps.plan.outputs.build == 'true'
+        run: |
+          {
+            echo "## Lebensmitteldaten ${FOOD_RELEASE_TAG:-} (only=${ONLY}, publish=${PUBLISH})"
+            cat dist/REPORT.md 2>/dev/null || true
+            for f in out/*.json out/w6/w6-pages-headers.md; do
+              [ -f "$f" ] || continue
+              echo "### $f"; echo '```'; head -c 20000 "$f"; echo; echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p out/dist-meta
+          cp dist/manifest.json dist/SHA256SUMS dist/REPORT.md out/dist-meta/ 2>/dev/null || true
+          rm -rf out/w6/bodies
+          bash food-data/pipeline/probes/print_archive.sh out
+
+      - uses: actions/upload-artifact@v5
+        if: always() && steps.plan.outputs.build == 'true'
+        with:
+          name: food-data-${{ steps.plan.outputs.tag }}
+          path: |
+            dist/
+            out/
+          if-no-files-found: warn
+
+      - name: Bei Fehler ein Issue anlegen
+        if: failure() && (github.event_name == 'schedule' || (env.PUBLISH == 'true' && env.ONLY != 'test'))
+        run: |
+          title="Lebensmitteldaten-Build fehlgeschlagen $(date -u +%F)"
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number' | grep -q .; then
+            echo "Issue existiert schon."
+          else
+            gh issue create --title "$title" --body "Der Workflow \`Lebensmitteldaten bauen\` ist fehlgeschlagen: $run_url. Es wurde nichts veröffentlicht oder nur ein Teil (siehe Log); der vorige Datenstand bleibt gültig."
+          fi
