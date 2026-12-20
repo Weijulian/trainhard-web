@@ -30,6 +30,164 @@ jobs:
     steps:
       - run: echo "Proben laufen nur über workflow_dispatch (Eingabe probe)."
 
+  off-schema:
+    name: P1 OFF-Schema (S0, PLAN 5.4a)
+    if: github.event_name == 'workflow_dispatch' && inputs.probe == 'off-schema'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      DUCK_THREADS: '4'
+      DUCK_MEM: '10GB'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: food-data/pipeline/requirements.txt
+      - run: pip install -r food-data/pipeline/requirements.txt
+      - name: Speicher freimachen
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true; df -h / /mnt || df -h /
+      - name: Arbeitsverzeichnis und Swap (Laufwerk mit dem meisten Platz, früh abbrechen)
+        run: |
+          free_gb() { df --output=avail -BG "$1" 2>/dev/null | tail -1 | tr -dc 0-9; }
+          m=$(free_gb /mnt); m=${m:-0}; r=$(free_gb /); r=${r:-0}
+          if [ "$m" -ge "$r" ]; then WORK=/mnt/work; SWAPDIR=/; else WORK=$HOME/food-work; SWAPDIR=/mnt; fi
+          [ -d "$SWAPDIR" ] || SWAPDIR=/
+          sudo mkdir -p "$WORK" && sudo chown "$USER" "$WORK"
+          [ "$(free_gb "$WORK")" -ge 15 ] || { echo "Zu wenig Platz für $WORK: $(free_gb "$WORK") GB"; exit 1; }
+          SWAP="${SWAPDIR%/}/food-swapfile"
+          sudo fallocate -l 6G "$SWAP" && sudo chmod 600 "$SWAP" && sudo mkswap "$SWAP" && sudo swapon "$SWAP"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"; free -h; df -h / /mnt 2>/dev/null || df -h /; nproc
+      - name: OFF-Export laden und Schema-Abfragen (S0)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -I food-data/pipeline/probes/off_schema.py --work "$WORK" --out probe-out/p1
+      - name: Ergebnis ins Log
+        if: always()
+        run: |
+          df -h / "$WORK" 2>/dev/null || true
+          cat probe-out/p1/probe.md 2>/dev/null | head -400 || true
+          cat probe-out/p1/probe.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          bash food-data/pipeline/probes/print_archive.sh probe-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-p1-off-schema
+          path: probe-out/
+          if-no-files-found: warn
+
+  off-cors:
+    name: P2 OFF aus dem Browser (CORS, Fixtures)
+    if: github.event_name == 'workflow_dispatch' && inputs.probe == 'off-cors'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: OFF-Anfragen mit Origin https://weijulian.github.io (Abstand 5 s)
+        run: python -I food-data/pipeline/probes/off_cors.py --out probe-out/p2
+      - name: Ergebnis ins Log
+        if: always()
+        run: |
+          cat probe-out/p2/p2-off-cors.md 2>/dev/null || true
+          cat probe-out/p2/p2-off-cors.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          bash food-data/pipeline/probes/print_archive.sh probe-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-p2-off-cors
+          path: probe-out/
+          if-no-files-found: warn
+
+  bls:
+    name: P3 BLS-4.0-Download
+    if: github.event_name == 'workflow_dispatch' && inputs.probe == 'bls'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: food-data/pipeline/requirements.txt
+      - run: pip install -r food-data/pipeline/requirements.txt
+      - name: BLS von der offiziellen Quelle laden (DOI, blsdb.de)
+        run: python -I food-data/pipeline/probes/bls.py --out probe-out/p3 --keep-files
+      - name: Ergebnis ins Log
+        if: always()
+        run: |
+          cat probe-out/p3/bls-probe.md 2>/dev/null || true
+          cat probe-out/p3/bls-probe.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          ls -la probe-out/p3/files 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-p3-bls
+          path: probe-out/
+          if-no-files-found: warn
+
+  pages-headers:
+    name: W6 Pages-Auslieferung (Header, Bytes)
+    if: github.event_name == 'workflow_dispatch' && inputs.probe == 'pages-headers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Header und Bytes der Live-Seite
+        run: |
+          base="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          python -I food-data/pipeline/probes/pages_headers.py --base "$base" --out probe-out/w6
+      - name: Ergebnis ins Log
+        if: always()
+        run: |
+          cat probe-out/w6/w6-pages-headers.md 2>/dev/null || true
+          cat probe-out/w6/w6-pages-headers.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          bash food-data/pipeline/probes/print_archive.sh probe-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-w6-pages-headers
+          path: probe-out/
+          if-no-files-found: warn
+
+  licences:
+    name: Lizenztexte (ODbL 1.0, CC BY 4.0, DbCL 1.0) von den offiziellen Seiten
+    if: github.event_name == 'workflow_dispatch' && inputs.probe == 'licences'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -I food-data/pipeline/probes/licences.py --out probe-out/licences
+      - name: Ergebnis ins Log
+        if: always()
+        run: bash food-data/pipeline/probes/print_archive.sh probe-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-licences
+          path: probe-out/
+          if-no-files-found: warn
+
   token:
     name: W7 Token-Probe (Snapshot von main mit GITHUB_TOKEN)
     if: github.event_name == 'workflow_dispatch' && inputs.probe == 'token'
