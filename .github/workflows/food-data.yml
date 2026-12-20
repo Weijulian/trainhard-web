@@ -33,7 +33,7 @@ on:
         type: choice
         required: true
         default: all
-        options: [all, basis, off, test]
+        options: [all, basis, 'off', test]   # quoted: YAML 1.1 reads a bare off as false
       publish:
         description: 'Veröffentlichen (Release + Snapshot von main). Aus = Probelauf bis nach den Gates.'
         type: boolean
