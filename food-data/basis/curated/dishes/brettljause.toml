@@ -1,0 +1,19 @@
+name = "Brettljause"
+id = "eg:brettljause"
+rank = 45
+aliases = ["Jause", "Speckjause", "Kalte Platte"]
+terms = ["jause", "speck", "brot"]
+servings = 1
+yield_g = 360
+recipe_de = """Eine Jause für eine Person auf dem Holzbrett: zwei Scheiben Mischbrot mit etwas Butter, geräucherter Bauchspeck, Extrawurst und Bergkäse, dazu frisch geriebener Kren, Essiggurkerl und Paradeiserspalten. Mengen als typische Hüttenportion geschätzt."""
+portion = { label = "Brett für eine Person", grams = 360 }
+ingredients = [
+  { food = "B271000", grams = 100, note = "2 Scheiben Mischbrot" },
+  { food = "Q630000", grams = 10, note = "Butter" },
+  { food = "W411300", grams = 50, note = "Bauchspeck, geräuchert" },
+  { food = "W231100", grams = 50, note = "Extrawurst" },
+  { food = "M302600", grams = 50, note = "Bergkäse" },
+  { food = "G630100", grams = 10, note = "Kren" },
+  { food = "G520802", grams = 40, note = "Essiggurkerl" },
+  { food = "G561100", grams = 50, note = "Paradeiser" },
+]

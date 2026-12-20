@@ -1,0 +1,14 @@
+name = "Leberkässemmel"
+id = "eg:leberkaessemmel"
+rank = 60
+aliases = ["Leberkäsesemmel", "Leberkässemmel mit Senf", "Leberkäsbrötchen"]
+terms = ["leberkäse", "semmel", "jause"]
+servings = 1
+yield_g = 170
+recipe_de = """Eine Semmel aufschneiden und mit einer dicken Scheibe warmem Leberkäse (etwa 100 g) belegen, dazu ein Streifen Senf (10 g). Typische Jause aus Fleischhauerei oder Supermarkt."""
+portion = { label = "Stück", grams = 170 }
+ingredients = [
+  { food = "B511000", grams = 60, note = "Semmel" },
+  { food = "W256100", grams = 100, note = "Leberkäse" },
+  { food = "R132000", grams = 10, note = "Senf" },
+]

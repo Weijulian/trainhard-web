@@ -1,0 +1,18 @@
+name = "Kasnocken (Kasspatzln)"
+id = "eg:kasspatzln"
+rank = 40
+aliases = ["Käsespätzle", "Kasspatzln", "Kasnocken"]
+terms = ["nockerl", "käse", "spätzle"]
+servings = 4
+yield_g = 1150
+recipe_de = """Nockerlteig aus glattem Mehl, Eiern, Wasser und Salz schlagen, durch ein Nockerlsieb in Salzwasser streichen und abseihen. Abwechselnd mit geriebenem Bergkäse in eine Pfanne schichten, bis der Käse schmilzt. Mit in Butter goldbraun gerösteten Zwiebelringen und Schnittlauch servieren."""
+portion = { label = "Portion", grams = 290 }
+ingredients = [
+  { food = "C214100", grams = 300, note = "Weizenmehl glatt" },
+  { food = "E111100", grams = 220, note = "4 Eier" },
+  { food = "N110000", grams = 250, note = "Wasser im Teig und beim Kochen aufgenommen" },
+  { food = "M302600", grams = 200, note = "Bergkäse" },
+  { food = "G480100", grams = 150, note = "Zwiebel" },
+  { food = "Q630000", grams = 40, note = "Butter" },
+  { food = "R114000", grams = 5, note = "Salz" },
+]

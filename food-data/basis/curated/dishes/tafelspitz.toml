@@ -1,0 +1,17 @@
+name = "Tafelspitz mit Wurzelgemüse"
+id = "eg:tafelspitz"
+rank = 45
+aliases = ["Tafelspitz gekocht", "Gekochtes Rindfleisch"]
+terms = ["rind", "rindfleisch", "siedfleisch"]
+servings = 4
+yield_g = 1000
+recipe_de = """Tafelspitz (Hüfte vom Rind, 1 kg roh) in siedendes Salzwasser legen und mit Karotte, Sellerie, Lauch und einer halbierten Zwiebel knapp unter dem Siedepunkt etwa drei Stunden ziehen lassen. Fleisch in Scheiben schneiden und mit dem mitgegarten Wurzelgemüse anrichten; die Suppe wird nicht mitgerechnet. Gewichtsverlust des Fleisches beim Kochen rund 35 %."""
+portion = { label = "Portion", grams = 250 }
+ingredients = [
+  { food = "U185100", grams = 1000, note = "Rind, Kochfleisch (Hüfte), roh" },
+  { food = "G620100", grams = 150, note = "Karotte" },
+  { food = "G660100", grams = 100, note = "Knollensellerie" },
+  { food = "G470100", grams = 80, note = "Lauch" },
+  { food = "G480100", grams = 60, note = "Zwiebel" },
+  { food = "R114000", grams = 8, note = "Salz (Anteil, der im Gargut bleibt)" },
+]

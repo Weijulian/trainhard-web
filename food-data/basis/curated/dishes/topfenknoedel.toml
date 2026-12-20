@@ -1,0 +1,18 @@
+name = "Topfenknödel"
+id = "eg:topfenknoedel"
+rank = 40
+aliases = ["Quarkknödel"]
+terms = ["knödel", "mehlspeise"]
+servings = 4
+yield_g = 920
+recipe_de = """Weiche Butter mit Eiern schaumig rühren, Topfen (20 %), Grieß, etwas Zucker und eine Prise Salz untermengen und eine Stunde quellen lassen. Mit nassen Händen acht Knödel formen, in leicht wallendem Wasser etwa zwölf Minuten ziehen lassen und in Butterbröseln wälzen."""
+portion = { label = "Portion (2 Knödel)", grams = 230 }
+ingredients = [
+  { food = "M713300", grams = 500, note = "Topfen 20 %" },
+  { food = "E111100", grams = 110, note = "2 Eier" },
+  { food = "Q630000", grams = 90, note = "Butter (40 g Masse, 50 g Brösel)" },
+  { food = "C218000", grams = 100, note = "Weizengrieß" },
+  { food = "B821000", grams = 80, note = "Semmelbrösel" },
+  { food = "S111000", grams = 30, note = "Zucker" },
+  { food = "R114000", grams = 2, note = "Salz" },
+]

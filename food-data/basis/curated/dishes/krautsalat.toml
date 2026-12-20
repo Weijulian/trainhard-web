@@ -1,0 +1,17 @@
+name = "Krautsalat mit Kümmel"
+id = "eg:krautsalat"
+rank = 35
+grp = "G"
+aliases = ["Krautsalat", "Weißkrautsalat"]
+terms = ["salat", "kraut"]
+servings = 4
+yield_g = 560
+recipe_de = """Weißkraut fein hobeln, mit Salz durchkneten und ziehen lassen; das austretende Wasser abgießen. Mit heißem Weinessig, Rapsöl, etwas Zucker und Kümmel marinieren und einige Stunden durchziehen lassen."""
+portion = { label = "Beilage", grams = 140 }
+ingredients = [
+  { food = "G342100", grams = 500, note = "Weißkraut" },
+  { food = "R121000", grams = 40, note = "Weinessig" },
+  { food = "Q180000", grams = 30, note = "Rapsöl" },
+  { food = "S111000", grams = 10, note = "Zucker" },
+  { food = "R114000", grams = 5, note = "Salz" },
+]

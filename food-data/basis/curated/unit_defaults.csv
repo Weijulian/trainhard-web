@@ -1,0 +1,43 @@
+# Standardportion je BLS-Gruppe (längstes passendes Präfix gilt), wenn ein Lebensmittel keine eigene Portion hat – EatGood-Schätzung.
+# Getränke (N, P und Säfte/Milch laut liquids.csv) sind je 100 ml: dort ist qty in ml.
+code_prefix,label,qty,source
+B,Scheibe (50 g),50,eg
+B5,Stück (60 g),60,eg
+B6,Scheibe (10 g),10,eg
+B8,Esslöffel (8 g),8,eg
+C,Portion (50 g),50,eg
+D,Stück (70 g),70,eg
+D0,Stück (10 g),10,eg
+D6,Stück (8 g),8,eg
+E,Portion roh (100 g),100,eg
+F,Portion (125 g),125,eg
+G,Portion (150 g),150,eg
+H,Handvoll (25 g),25,eg
+H7,Portion roh (60 g),60,eg
+H8,Portion (100 g),100,eg
+K,Portion (200 g),200,eg
+K2,Handvoll (25 g),25,eg
+K7,Portion (100 g),100,eg
+M,Portion (150 g),150,eg
+M3,Scheibe (20 g),20,eg
+M4,Scheibe (20 g),20,eg
+M5,Scheibe (20 g),20,eg
+M6,Stück (30 g),30,eg
+M7,Esslöffel (30 g),30,eg
+N,Glas (250 ml),250,eg
+P,Glas (250 ml),250,eg
+P1,"Krügerl (0,5 l)",500,eg
+P2,Achtel (125 ml),125,eg
+P5,Stamperl (20 ml),20,eg
+P6,Stamperl (20 ml),20,eg
+P7,Stamperl (20 ml),20,eg
+Q,Esslöffel (10 g),10,eg
+R,Teelöffel (5 g),5,eg
+S,Portion (25 g),25,eg
+S2,Kugel (50 g),50,eg
+T,Portion (150 g),150,eg
+U,Portion (150 g),150,eg
+V,Portion (150 g),150,eg
+W,Portion (40 g),40,eg
+X,Portion (250 g),250,eg
+Y,Portion (250 g),250,eg

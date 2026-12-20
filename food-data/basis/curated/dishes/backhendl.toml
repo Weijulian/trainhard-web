@@ -1,0 +1,17 @@
+name = "Wiener Backhendl"
+id = "eg:backhendl"
+rank = 45
+aliases = ["Backhendl", "Backhuhn", "Gebackenes Hendl"]
+terms = ["hendl", "huhn", "paniert", "hähnchen"]
+servings = 4
+yield_g = 1150
+recipe_de = """Hendl in Teile zerlegen (mit Haut, ohne Knochen gerechnet), salzen, in Mehl, verquirltem Ei und Semmelbröseln panieren und in reichlich Öl bei etwa 160 °C goldbraun und durch backen. Auf Küchenpapier abtropfen lassen; aufgenommenes Öl rund 100 g, Garverlust des Fleisches etwa 20 %."""
+portion = { label = "Portion", grams = 290 }
+ingredients = [
+  { food = "V414100", grams = 1000, note = "Hendl ganz, entbeint, mit Haut" },
+  { food = "C214100", grams = 60, note = "Mehl" },
+  { food = "E111100", grams = 110, note = "2 Eier" },
+  { food = "B821000", grams = 150, note = "Semmelbrösel" },
+  { food = "Q180000", grams = 100, note = "Rapsöl (aufgenommen)" },
+  { food = "R114000", grams = 8, note = "Salz" },
+]

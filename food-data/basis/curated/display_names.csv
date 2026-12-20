@@ -1,0 +1,364 @@
+# Kurznamen und Rang (Priorität 1–100) für den Basis-Katalog – eigene Auswahl und Formulierung (EatGood).
+# Format: food-data/basis/curated/README.md. terms = zusätzliche Suchwörter (Leerzeichen-getrennt).
+id,name,rank,terms
+B101000,Vollkornbrot,80,
+B221000,Roggenbrot,70,schwarzbrot
+B251000,Weizenmischbrot,45,
+B271000,Mischbrot (Roggenmischbrot),95,schwarzbrot hausbrot
+B311000,Weißbrot,55,weissbrot
+B314000,Toastbrot,75,toast
+B411000,Vollkornweckerl,55,gebäck
+B511000,Semmel,100,gebäck
+B511100,Salzstangerl,70,gebäck
+B516300,Sesamweckerl,45,gebäck
+B516400,Mohnflesserl,55,gebäck
+B516700,Kürbiskernweckerl,50,gebäck
+B521000,Roggenweckerl,40,gebäck
+B6A2000,Knäckebrot,50,
+B710500,Dinkelbrot,50,
+B723100,"Laugengebäck (Brezel, Laugenstangerl)",55,brezel breze laugenstange
+B780500,Pumpernickel,25,
+B781200,Baguette,45,stangenbrot
+B782100,Fladenbrot,35,pita
+B821000,Brösel (Semmelbrösel),45,paniermehl
+C118000,Quinoa roh,35,
+C119100,Bulgur roh,30,
+C119200,Couscous roh,40,
+C133000,Haferflocken,90,porridge
+C214100,Weizenmehl glatt (Type 405),70,mehl glatt
+C214200,Weizenmehl griffig/universal (Type 550),55,mehl griffig universal
+C218000,Weizengrieß,45,griess
+C234000,Dinkelmehl (Type 630),40,mehl
+C332000,Hirse roh,25,
+C346000,"Maisgrieß (Polenta, roh)",35,polenta
+C351000,Naturreis roh,40,vollkornreis
+C351032,Naturreis gekocht,55,vollkornreis
+C352000,Reis roh,85,
+C352032,Reis gekocht,95,
+C512000,Müsli ungesüßt,60,musli
+C515000,Cornflakes,45,
+C518000,Popcorn,25,
+C532700,Reiswaffeln,40,
+C538000,"Müsli mit Früchten, gesüßt",55,musli
+C660000,Haferdrink,45,hafermilch
+D036000,Zwieback,25,
+D064000,Salzstangen (Knabbergebäck),35,
+D086000,Biskuitroulade,20,roulade
+D300200,Sachertorte,50,schokoladetorte
+D300500,Linzer Torte,30,
+D300600,Schwarzwälder Kirschtorte,20,torte
+D431100,Marmorkuchen,40,kuchen
+D461200,Topfenkuchen,35,käsekuchen
+D461400,Gugelhupf,45,gugelhupf
+D540200,Apfelstrudel,60,strudel
+D540400,Topfenstrudel,40,quarkstrudel
+D630400,Butterkekse,45,kekse
+D650600,Lebkuchen,25,
+D741400,Buchteln,30,wuchteln
+D753500,Vanillekipferl,30,kipferl
+D771600,Butterkipferl (Croissant),75,kipferl
+D7A6000,Krapfen,55,faschingskrapfen berliner
+E111100,Ei roh,95,hühnerei eier
+E111132,Ei gekocht,95,hühnerei eier hart
+E111182,Spiegelei ohne Fett,50,hühnerei eier
+E401000,"Nudeln roh (Hartweizen, eifrei)",85,spaghetti penne fusilli teigwaren pasta
+E401032,"Nudeln gekocht (Hartweizen, eifrei)",95,spaghetti penne fusilli teigwaren pasta
+E432000,Eiernudeln roh,70,nudeln teigwaren
+E432032,Eiernudeln gekocht,80,nudeln teigwaren
+E510000,Vollkornnudeln roh,50,spaghetti teigwaren pasta
+F081100,Rhabarber,20,
+F110100,Apfel,100,
+F110600,Apfelsaft,75,saft
+F130100,Birne,65,
+F201100,Marille,55,aprikose
+F201400,Marillen getrocknet,25,aprikose
+F202100,Nektarine,40,
+F203100,Pfirsich,50,
+F211100,Kirschen,55,kirsche
+F212100,Weichseln,30,sauerkirsche
+F220100,Pflaumen,30,
+F223100,Zwetschken,45,zwetschge pflaume
+F301100,Erdbeeren,75,
+F302100,Himbeeren,55,
+F303100,Brombeeren,30,
+F304100,Heidelbeeren,55,blaubeeren schwarzbeeren
+F305100,Stachelbeeren,15,agrasel
+F310100,Weintrauben,60,trauben weinbeeren
+F321100,Ribisel rot,30,johannisbeere
+F323100,Ribisel schwarz,20,johannisbeere
+F501100,Ananas,45,
+F502100,Avocado,55,
+F503100,Banane,95,
+F504400,Datteln getrocknet,30,
+F506100,Granatapfel,20,
+F514100,Kiwi,55,
+F516100,Mango,50,
+F533100,Honigmelone,30,melone
+F535100,Wassermelone,45,melone
+F601100,Zitrone,40,
+F603100,Orange,75,
+F603600,Orangensaft,70,saft
+F604100,Grapefruit,25,
+F606100,Mandarine,60,clementine
+G103100,Eisbergsalat,55,salat
+G104100,Vogerlsalat,55,feldsalat
+G105100,Häuptelsalat,65,kopfsalat blattsalat
+G130100,Rucola,45,rauke
+G211100,Spinat,60,blattspinat
+G220100,Stangensellerie,30,staudensellerie
+G311100,Karfiol,60,blumenkohl
+G312100,Brokkoli,70,broccoli
+G321100,Chinakohl,30,
+G331100,Kohlrabi,45,
+G332100,Kohlsprossen,40,rosenkohl
+G341100,Rotkraut,40,rotkohl blaukraut
+G342100,Weißkraut,45,weisskohl kraut
+G343100,Kohl (Wirsing),35,wirsing
+G345100,Sauerkraut,55,kraut
+G450100,Spargel,40,
+G470100,Lauch,45,porree
+G480100,Zwiebel,85,
+G490100,Knoblauch,60,
+G510100,Melanzani,50,aubergine
+G520100,Gurke,85,salatgurke
+G520802,Essiggurkerl,45,gurkerl
+G541100,Paprika grün,50,
+G542100,Paprika gelb,45,
+G543100,Paprika rot,75,
+G561100,Paradeiser,95,tomate
+G570100,Kukuruz (Zuckermais),50,mais
+G570902,Kukuruz aus der Dose,40,mais
+G581000,Kürbis,45,hokkaido
+G582100,Zucchini,70,
+G613100,Rote Rüben,40,rote bete
+G620100,Karotte,90,möhre
+G630100,Kren,35,meerrettich
+G660100,Sellerie (Knolle),40,
+G680100,Rettich,30,
+G691100,Radieschen,40,
+G710100,Fisolen,55,grüne bohnen
+G760100,Erbsen grün,55,erbse
+G760200,"Erbsen grün, TK",40,erbse
+G770400,Kichererbsen roh,40,
+H110600,Erdnüsse geröstet,45,nüsse
+H110800,Erdnussbutter,45,erdnussmus
+H120100,Walnüsse,55,nüsse
+H130100,Haselnüsse,50,nüsse
+H150400,Kokosraspel,20,
+H170100,Cashewnüsse,40,nüsse
+H210100,Mandeln,60,nüsse
+H250100,Pistazien,25,nüsse
+H310100,Kürbiskerne,45,
+H410100,Leinsamen,35,
+H420100,Sesam,20,
+H430100,Sonnenblumenkerne,35,
+H450100,Mohn,20,
+H480100,Chiasamen,35,chia
+H510802,Oliven grün,30,
+H720902,Kichererbsen aus der Dose,40,
+H725100,Linsen roh,40,
+H739400,Weiße Bohnen,30,
+H742100,Kidneybohnen,35,bohnen rot
+H841100,Sojadrink,40,sojamilch
+H861000,Tofu,50,
+H960000,Hummus,30,
+K110100,"Erdäpfel roh, geschält",85,kartoffeln
+K110132,"Erdäpfel gekocht, geschält",95,kartoffeln salzerdäpfel
+K120134,"Erdäpfel gekocht, mit Schale",70,kartoffeln pellkartoffeln
+K280100,Chips (Kartoffelchips),60,
+K420100,Süßkartoffel roh,40,batate
+K701100,Champignons,65,pilze schwammerl
+K713100,Eierschwammerl,40,pfifferling pilze schwammerl
+K718100,Steinpilze,25,pilze schwammerl
+M012200,Schafkäse (Feta),60,feta
+M032100,Mozzarella,70,kase
+M111200,"Milch 1,5 % (Leichtmilch)",85,milch leichtmilch
+M111300,"Vollmilch 3,5 %",95,milch
+M113300,"H-Milch 3,5 %",60,milch haltbarmilch
+M130300,Kefir,35,
+M141200,"Joghurt 1,5 %",75,jogurt
+M141300,"Joghurt 3,5 %",95,jogurt
+M150000,Buttermilch,45,
+M171500,Kaffeeobers,45,obers
+M172500,Sauerrahm,75,rahm
+M172700,Crème fraîche,35,
+M173800,Schlagobers 30 %,85,obers sahne schlagrahm
+M206300,Kakao (mit Milch),45,heiße schokolade
+M276300,Fruchtjoghurt,75,jogurt
+M302600,Bergkäse,70,kase
+M304600,Emmentaler,70,kase
+M306400,Parmesan,55,kase
+M401600,Edamer,50,kase
+M402600,Gouda,75,kase
+M403600,Tilsiter,40,kase
+M601600,Brie,35,kase
+M602600,Camembert,55,kase
+M710800,Frischkäse (Doppelrahm),65,
+M711100,Hüttenkäse,50,cottage
+M713100,Topfen mager,90,quark magertopfen
+M713300,Topfen 20 %,75,quark
+M713500,Topfen 40 %,60,quark
+M730100,Graukäse/Sauermilchkäse,20,graukase quargel
+M741600,Ricotta,25,
+M7A6800,Mascarpone,30,
+M810600,Schmelzkäse,30,
+N019000,Eistee,45,tee
+N110000,Wasser (Leitungswasser),90,trinkwasser
+N127000,Mineralwasser,80,sodawasser
+N330000,Cola,60,
+N331000,Cola light/zero,40,cola
+N410100,Kaffee (schwarz),90,verlängerter espresso
+N411100,Espresso,60,kaffee
+N414000,Melange (Cappuccino),65,cappuccino kaffee
+N418000,Milchkaffee,50,kaffee latte
+N610100,Grüntee,40,tee
+N630000,Schwarztee,55,tee
+N720100,Kräutertee,45,tee
+P161000,Bier,85,krügerl seidl
+P163100,Bier alkoholfrei,45,
+P192000,Radler,45,bier zitrone
+P210000,Weißwein,70,wein
+P285000,Spritzer (weiß),50,g'spritzter weinschorle
+P2A3000,Rotwein,65,wein
+P355000,Most (Apfelwein),25,cider
+P752100,Schnaps (Obstbrand),30,obstler
+Q120000,Olivenöl,85,ol
+Q160000,Leinöl,25,ol
+Q180000,Rapsöl,85,ol
+Q250000,Kürbiskernöl,75,ol kernöl
+Q320000,Sonnenblumenöl,80,ol
+Q4C4000,Margarine,55,
+Q630000,Butter,95,
+Q683000,Butterschmalz,40,
+Q860000,Schweineschmalz,30,schmalz
+Q991000,Mayonnaise,45,mayo
+R114000,Salz,60,kochsalz
+R121000,Essig,30,
+R132000,Senf,45,estragonsenf
+R141100,Ketchup,55,
+R143000,Sojasauce,30,
+R160000,Paradeismark,40,tomatenmark
+R161200,Paradeiser passiert/Dose,45,tomaten
+R211200,Ingwer,30,
+R421100,Backpulver,15,
+R459000,Germ (Backhefe),25,hefe
+R468000,Gelatine,10,
+S111000,Zucker,80,kristallzucker
+S111100,Staubzucker,30,puderzucker
+S114000,Vanillezucker,20,
+S120000,Honig,65,
+S132000,Marmelade,70,konfitüre
+S145000,Nuss-Nougat-Creme,60,
+S151100,Ahornsirup,20,sirup
+S161000,Powidl,25,pflaumenmus zwetschkenmus
+S241000,Vanilleeis,55,eis speiseeis eiscreme
+S361000,Gummibärchen,40,fruchtgummi
+S530000,Milchschokolade,70,schokolade
+S570000,Zartbitterschokolade,55,schokolade
+S582100,Schnitten (Waffeln gefüllt),50,waffeln haselnussschnitten
+S713000,Kakaopulver,30,kakao
+T020100,Tintenfisch roh,20,calamari
+T102100,Hering roh,15,
+T103100,Matjes,20,hering
+T107600,Makrele geräuchert,20,
+T121100,Thunfisch roh,30,
+T121702,Thunfisch in Öl (Dose),45,thunfisch
+T121902,Thunfisch aus der Dose (im eigenen Saft),75,thunfisch
+T204100,Kabeljau roh,40,dorsch
+T207100,Seelachs roh,35,köhler
+T213100,Alaska-Seelachs roh,40,pollack
+T403100,Saibling roh,20,
+T406100,Reinanke roh,15,felchen renke
+T410100,Lachs roh,75,
+T410600,Räucherlachs,60,lachs geräuchert
+T422100,Forelle roh,45,
+T422600,Räucherforelle,30,forelle geräuchert
+T501100,Karpfen roh,25,
+T603100,Zander roh,25,
+T753100,Garnelen roh,45,shrimps scampi crevetten
+T792100,Miesmuscheln roh,15,muscheln
+T930100,Fischstäbchen,50,
+U010100,Faschiertes vom Rind,75,hackfleisch rindfaschiertes
+U020100,Faschiertes vom Schwein,45,hackfleisch
+U040100,Faschiertes gemischt,85,hackfleisch gemischtes
+U131100,Rindersteak roh,45,rind steak
+U151100,Gulaschfleisch roh (Rind),45,rind gulasch
+U175100,Rostbraten roh (Rind),35,rind
+U185100,Tafelspitz roh (Rind),40,rind kochfleisch hüfte
+U211100,Rindslungenbraten roh,35,rind filet lende rinderfilet
+U221100,Beiried roh,40,rind roastbeef
+U342100,Kalbsschnitzel roh,60,kalb schnitzel
+U342172,Kalbsschnitzel gegrillt,25,kalb schnitzel
+U541082,"Schweinsschnitzel natur, gebraten",45,schwein schnitzel
+U541100,Schweinsschnitzel roh,75,schwein schnitzel schweineschnitzel
+U611100,Schweinslungenbraten roh,45,schwein filet lende schweinefilet
+U622100,Schweinskotelett roh,45,schwein karree kotelett
+U642100,Schweinsbauch roh,40,schwein bauchfleisch
+U665100,Schweinsschulter roh,35,schwein schopf bug
+U693100,Schweinsstelze roh,35,stelze schwein haxe
+U867100,Lammschulter roh,25,lamm
+V212100,Hirschfleisch roh,20,wild
+V414100,Hendl ganz roh,40,hähnchen brathendl huhn
+V416100,Hühnerbrustfilet roh,75,hähnchenbrust hendlbrust huhn
+V464100,Ente roh,25,ente
+V474100,Gans roh,20,gans martinigansl
+V486100,Putenbrust roh,65,truthahn pute
+V486182,Putenbrust gebraten,45,truthahn pute
+V4A5100,Hendlhaxerl roh,40,hähnchenschenkel huhn keule
+V4A6100,Hühnerbrust roh,85,hähnchenbrust hendlbrust huhn
+V4A6182,Hühnerbrust gebraten,70,hähnchenbrust hendlbrust huhn
+V533100,Schweinsleber roh,15,leber
+W121100,Teewurst,20,
+W140000,Salami,75,
+W211200,Frankfurter (Wiener Würstel),85,würstel wiener würstchen
+W213000,Schinkenwürstel,30,würstel
+W222100,Bratwurst,65,brat wurst
+W231100,Extrawurst (Lyoner),75,extra wurst lyoner
+W231200,Mortadella,40,
+W252100,Krakauer,40,
+W255300,Käsekrainer,60,krainer
+W256100,Leberkäse,85,fleischkäse leberkas
+W257000,Kabanos,30,cabanossi
+W327000,Leberwurst,45,leberstreichwurst
+W362000,Presswurst,20,sulz
+W415000,Speck (Frühstücksspeck),60,bacon
+W424000,Schinken (Kochschinken),90,beinschinken
+W442000,Rohschinken,50,prosciutto
+W520000,Corned Beef,20,
+W561000,Putenschinken,55,putenbrust aufschnitt
+X372012,Pesto,30,
+X416243,Gemüsesuppe klar (Brühe),40,bouillon suppe
+X416713,Gemüsesuppe,35,suppe
+X476512,Tzatziki,20,
+X634012,Erdäpfelpüree,75,kartoffelpüree erdäpfelpüree kartoffelpuree
+X651063,Bratkartoffeln (Röst-Erdäpfel),60,geröstete
+X651343,Bratkartoffeln mit Speck,20,
+X651823,Tiroler Gröstl,40,gröstl geröstel
+X654042,Pommes frites,85,pommes fritten
+X659012,Schupfnudeln,25,nudeln
+X730033,Lasagne,45,
+X810033,Milchreis,40,reis
+X912033,Pizza Margherita,60,pizza
+X951113,Grießkoch,30,griessbrei grießbrei
+X980112,Semmelknödel,65,knödel
+X981162,Serviettenknödel,30,knödel
+X981252,Speckknödel,45,knödel tiroler
+X985162,Germknödel,45,knödel
+X986143,Polenta gekocht,30,maisbrei sterz
+Y141123,Rindsgulasch ungarisch,40,gulasch
+Y183013,Rindsuppe klar,45,bouillon suppe
+Y1A1000,Gulasch,65,rindsgulasch saftgulasch
+Y231322,Wiener Schnitzel vom Kalb,80,schnitzel kalb paniert
+Y231632,Cordon bleu vom Kalb,30,cordon
+Y332132,Wiener Schnitzel vom Schwein,85,schnitzel schweinsschnitzel paniert
+Y332832,Cordon bleu vom Schwein,40,cordon
+Y591112,Hühnerschnitzel paniert,50,schnitzel hendl hähnchen huhn
+Y710142,Spiegelei gebraten,65,
+Y720163,Eierspeis (Rührei in Butter),75,rührei
+Y843143,Apfelmus,45,apfelmark
+Y890342,Kaiserschmarrn,75,kaiserschmarren schmarrn
+Y890463,Salzburger Nockerl,20,nockerl
+Y891062,Palatschinke (Pfannkuchen),55,palatschinken pfannkuchen
+Y8A4150,Vanillepudding,35,pudding
+Y911060,Hamburger,45,burger
+Y921162,Kebab/Gyros,40,kebap döner

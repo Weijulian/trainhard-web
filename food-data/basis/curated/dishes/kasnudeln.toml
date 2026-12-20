@@ -1,0 +1,20 @@
+name = "Kärntner Kasnudeln"
+id = "eg:kasnudeln"
+rank = 30
+aliases = ["Kasnudeln", "Käsenudeln (Kärnten)"]
+terms = ["nudeln", "topfen", "kärnten"]
+servings = 4
+yield_g = 1100
+recipe_de = """Nudelteig aus glattem Mehl, einem Ei, Wasser, etwas Öl und Salz kneten. Fülle aus Topfen, gekochten zerdrückten Erdäpfeln, in Butter angeschwitzter Zwiebel, Salz und Kräutern (Minze, Kerbel; mengenmäßig vernachlässigt) mischen. Teigtaschen formen, zukrendeln, in Salzwasser etwa zehn Minuten ziehen lassen und mit brauner Butter servieren."""
+portion = { label = "Portion", grams = 275 }
+ingredients = [
+  { food = "C214100", grams = 300, note = "Weizenmehl glatt" },
+  { food = "E111100", grams = 55, note = "1 Ei" },
+  { food = "N110000", grams = 110, note = "Wasser" },
+  { food = "Q180000", grams = 10, note = "Rapsöl" },
+  { food = "M713300", grams = 250, note = "Topfen 20 %" },
+  { food = "K110132", grams = 250, note = "Erdäpfel gekocht" },
+  { food = "G480100", grams = 60, note = "Zwiebel" },
+  { food = "Q630000", grams = 70, note = "Butter (Fülle und zum Servieren)" },
+  { food = "R114000", grams = 6, note = "Salz" },
+]

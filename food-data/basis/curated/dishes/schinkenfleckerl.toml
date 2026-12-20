@@ -1,0 +1,20 @@
+name = "Überbackene Schinkenfleckerl"
+id = "eg:schinkenfleckerl"
+rank = 35
+aliases = ["Schinkenfleckerl"]
+terms = ["fleckerl", "nudeln", "schinken", "auflauf"]
+servings = 4
+yield_g = 1150
+recipe_de = """Fleckerl bissfest kochen und abseihen. Zwiebel in Butter anschwitzen, würfelig geschnittenen Kochschinken kurz mitrösten. Eier mit Sauerrahm, Salz und Pfeffer verquirlen, alles vermischen, in eine befettete Form füllen, mit geriebenem Bergkäse bestreuen und bei 180 °C etwa 30 Minuten goldbraun backen."""
+portion = { label = "Portion", grams = 290 }
+ingredients = [
+  { food = "E432000", grams = 250, note = "Fleckerl (Eierteigwaren) roh" },
+  { food = "N110000", grams = 330, note = "vom Kochwasser aufgenommenes Wasser" },
+  { food = "W424000", grams = 200, note = "Kochschinken" },
+  { food = "E111100", grams = 165, note = "3 Eier" },
+  { food = "M172500", grams = 125, note = "Sauerrahm" },
+  { food = "Q630000", grams = 30, note = "Butter" },
+  { food = "G480100", grams = 50, note = "Zwiebel" },
+  { food = "M302600", grams = 40, note = "Bergkäse gerieben" },
+  { food = "R114000", grams = 5, note = "Salz" },
+]

@@ -1,0 +1,16 @@
+name = "Bosna"
+id = "eg:bosna"
+rank = 30
+aliases = ["Bosner"]
+terms = ["bratwurst", "würstelstand", "hotdog"]
+servings = 1
+yield_g = 230
+recipe_de = """Weißbrotweckerl (etwa 80 g) aufschneiden und kurz toasten, mit einer gebratenen Bratwurst (100 g), fein gehackter Zwiebel, Senf und Ketchup füllen und mit Curry bestreuen (Gewürz vernachlässigt). Klassiker vom Salzburger Würstelstand."""
+portion = { label = "Stück", grams = 230 }
+ingredients = [
+  { food = "B311000", grams = 80, note = "Weißbrot" },
+  { food = "W222100", grams = 115, note = "Bratwurst roh (gebraten ca. 100 g)" },
+  { food = "G480100", grams = 20, note = "Zwiebel" },
+  { food = "R132000", grams = 10, note = "Senf" },
+  { food = "R141100", grams = 15, note = "Ketchup" },
+]

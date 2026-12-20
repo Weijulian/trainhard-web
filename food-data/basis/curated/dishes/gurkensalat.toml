@@ -1,0 +1,17 @@
+name = "Gurkensalat mit Sauerrahm"
+id = "eg:gurkensalat"
+rank = 40
+grp = "G"
+aliases = ["Gurkensalat", "Rahmgurkensalat"]
+terms = ["salat", "gurke"]
+servings = 4
+yield_g = 560
+recipe_de = """Salatgurke schälen, fein hobeln, salzen und kurz ziehen lassen; das austretende Wasser (rund 10 %) abgießen. Mit Sauerrahm, etwas Weinessig, zerdrücktem Knoblauch, Pfeffer und Dille anmachen."""
+portion = { label = "Beilage", grams = 140 }
+ingredients = [
+  { food = "G520100", grams = 500, note = "Salatgurke" },
+  { food = "M172500", grams = 100, note = "Sauerrahm" },
+  { food = "R121000", grams = 15, note = "Weinessig" },
+  { food = "G490100", grams = 5, note = "Knoblauch" },
+  { food = "R114000", grams = 4, note = "Salz" },
+]

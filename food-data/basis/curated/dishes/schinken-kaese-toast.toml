@@ -1,0 +1,15 @@
+name = "Schinken-Käse-Toast"
+id = "eg:schinken-kaese-toast"
+rank = 55
+aliases = ["Toast mit Schinken und Käse", "Toast"]
+terms = ["toast", "schinken", "käse"]
+servings = 1
+yield_g = 110
+recipe_de = """Zwei Scheiben Toastbrot dünn mit Butter bestreichen, mit Kochschinken und Gouda belegen, zusammenklappen und im Toaster oder in der Pfanne goldbraun toasten (etwa 5 % Gewichtsverlust)."""
+portion = { label = "Stück", grams = 110 }
+ingredients = [
+  { food = "B314000", grams = 50, note = "2 Scheiben Toastbrot" },
+  { food = "W424000", grams = 30, note = "Kochschinken" },
+  { food = "M402600", grams = 30, note = "Gouda" },
+  { food = "Q630000", grams = 5, note = "Butter" },
+]

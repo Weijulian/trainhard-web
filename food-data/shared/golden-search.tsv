@@ -1,0 +1,359 @@
+# Golden-Set der Lebensmittelsuche (PLAN 5.14 Schritt 9, D3) – eigene Zusammenstellung (EatGood).
+# Eingefroren am 2026-12-20 (vor dem Feintuning der App-Suche F4). Änderungen danach: nur neue Zeilen mit neuen qids;
+# query, expected und split bestehender qids bleiben unverändert. Format: food-data/pipeline/basis/golden.py.
+# split: dev = darf zum Tunen verwendet werden; holdout = nur für das MRR@5-Gate der App (≥ 0,75).
+# Gate 6 (Pipeline): recall@300 mit Regel substr-v1 ≥ 97 %; off:-Zeilen gegen off_at, basis:-Zeilen gegen basis.
+qid	split	pack	query	expected	typed	note
+g001	dev	basis	paradeiser	basis:G561100		Pflichtabfrage PLAN 5.14: österreichischer Name der Tomate
+g002	holdout	basis	tomate	basis:G561100		deutscher Name findet denselben Eintrag
+g003	dev	basis	tomaten	basis:G561100		Plural über Synonymgruppe
+g004	holdout	basis	topfen	basis:M713100|basis:M713300|basis:M713500		Pflichtabfrage
+g005	dev	basis	topfen 20	basis:M713300	topfen 20 %	Mengen-/Fettangabe; Zahl als ganzes Wort
+g006	holdout	basis	magertopfen	basis:M713100		Kompositum
+g007	dev	basis	quark	basis:M713100|basis:M713300|basis:M713500		deutscher Name
+g008	holdout	basis	erdäpfel	basis:K110100|basis:K110132|basis:K120134		Pflichtabfrage
+g009	dev	basis	erdapfel	basis:K110100|basis:K110132|basis:K120134		ohne Umlaut
+g010	holdout	basis	kartoffeln	basis:K110100|basis:K110132|basis:K120134		deutscher Plural
+g011	dev	basis	erdäpfel gekocht	basis:K110132|basis:K120134		zwei Wörter
+g012	holdout	basis	semmel	basis:B511000		Pflichtabfrage
+g013	dev	basis	kaisersemmel	basis:B511000		Alias
+g014	holdout	basis	semmeln	basis:B511000		Plural
+g015	dev	basis	brötchen	basis:B511000		deutscher Name
+g016	holdout	basis	weckerl	basis:B511000|basis:B411000|basis:B521000		Synonym
+g017	dev	basis	salzstangerl	basis:B511100		Kurzname
+g018	holdout	basis	mohnflesserl	basis:B516400		Kurzname
+g019	dev	basis	käse	basis:M302600|basis:M304600|basis:M402600|basis:M401600|basis:M403600		Pflichtabfrage
+g020	holdout	basis	kaese	basis:M302600|basis:M304600|basis:M402600|basis:M401600|basis:M403600		Umschreibung ae
+g021	dev	basis	bergkäse	basis:M302600		Pflichtabfrage
+g022	holdout	basis	emmentaler	basis:M304600		Sorte
+g023	dev	basis	gouda	basis:M402600		Sorte
+g024	holdout	basis	mozzarella	basis:M032100		Sorte
+g025	dev	basis	feta	basis:M012200		Alias
+g026	holdout	basis	schafkäse	basis:M012200		Kurzname
+g027	dev	basis	parmesan	basis:M306400		Sorte
+g028	holdout	basis	camembert	basis:M602600		Sorte
+g029	dev	basis	frischkäse	basis:M710800		Alias
+g030	holdout	basis	hüttenkäse	basis:M711100		Kurzname
+g031	dev	basis	cottage cheese	basis:M711100		englischer Alias
+g032	holdout	basis	brot	basis:B271000|basis:B221000|basis:B101000|basis:B311000		Pflichtabfrage
+g033	dev	basis	vollkornbrot	basis:B101000		Pflichtabfrage
+g034	holdout	basis	schwarzbrot	basis:B271000|basis:B221000		Suchwort im Kurznamen
+g035	dev	basis	roggenbrot	basis:B221000		Sorte
+g036	holdout	basis	mischbrot	basis:B271000		Kurzname
+g037	dev	basis	toastbrot	basis:B314000		Sorte
+g038	holdout	basis	toast	basis:B314000|basis:eg:schinken-kaese-toast		kurz
+g039	dev	basis	knäckebrot	basis:B6A2000		Sorte
+g040	holdout	basis	dinkelbrot	basis:B710500		Sorte
+g041	dev	basis	kipferl	basis:D771600|basis:D753500		Synonym Hörnchen
+g042	holdout	basis	croissant	basis:D771600		Alias
+g043	dev	basis	brezel	basis:B723100		Alias
+g044	holdout	basis	joghurt	basis:M141300|basis:M141200		Pflichtabfrage
+g045	dev	basis	jogurt	basis:M141300|basis:M141200		österreichische Schreibweise
+g046	holdout	basis	fruchtjoghurt	basis:M276300		Kurzname
+g047	dev	basis	milch	basis:M111300|basis:M111200|basis:M113300		Pflichtabfrage
+g048	holdout	basis	vollmilch	basis:M111300		Sorte
+g049	dev	basis	h milch	basis:M113300		zwei Tokens, „h“ als ganzes Wort
+g050	holdout	basis	leichtmilch	basis:M111200		Kurzname
+g051	dev	basis	buttermilch	basis:M150000		Sorte
+g052	holdout	basis	obers	basis:M173800		Pflichtabfrage
+g053	dev	basis	schlagobers	basis:M173800		Kurzname
+g054	holdout	basis	sahne	basis:M173800		deutscher Name
+g055	dev	basis	schlagsahne	basis:M173800		deutscher Name
+g056	holdout	basis	sauerrahm	basis:M172500		Kurzname
+g057	dev	basis	saure sahne	basis:M172500		deutscher Name, zwei Wörter
+g058	holdout	basis	kaffeeobers	basis:M171500		Kurzname
+g059	dev	basis	butter	basis:Q630000		Grundnahrungsmittel
+g060	holdout	basis	margarine	basis:Q4C4000		Grundnahrungsmittel
+g061	dev	basis	faschiertes	basis:U040100|basis:U010100|basis:U020100		Pflichtabfrage
+g062	holdout	basis	hackfleisch	basis:U040100|basis:U010100|basis:U020100		deutscher Name
+g063	dev	basis	faschiertes rind	basis:U010100		zwei Wörter
+g064	holdout	basis	karfiol	basis:G311100		Pflichtabfrage
+g065	dev	basis	blumenkohl	basis:G311100		deutscher Name
+g066	holdout	basis	marillen	basis:F201100		Pflichtabfrage
+g067	dev	basis	marille	basis:F201100		Singular
+g068	holdout	basis	aprikose	basis:F201100		deutscher Name
+g069	dev	basis	melange	basis:N414000		Pflichtabfrage
+g070	holdout	basis	verlängerter	basis:N410100		Pflichtabfrage
+g071	dev	basis	kaffee	basis:N410100		Grundbegriff
+g072	holdout	basis	espresso	basis:N411100		Sorte
+g073	dev	basis	cappuccino	basis:N414000		Alias
+g074	holdout	basis	leberkässemmel	basis:eg:leberkaessemmel		Pflichtabfrage
+g075	dev	basis	leberkäse	basis:W256100		Kurzname
+g076	holdout	basis	leberkas	basis:W256100		Mundart
+g077	dev	basis	fleischkäse	basis:W256100		deutscher Name
+g078	holdout	basis	extrawurst	basis:W231100		Pflichtabfrage
+g079	dev	basis	extrawurstsemmel	basis:eg:wurstsemmel		Pflichtabfrage
+g080	holdout	basis	wurstsemmel	basis:eg:wurstsemmel		Alias
+g081	dev	basis	krapfen	basis:D7A6000		Pflichtabfrage
+g082	holdout	basis	faschingskrapfen	basis:D7A6000		Alias
+g083	dev	basis	berliner	basis:D7A6000		deutscher Name
+g084	holdout	basis	kaiserschmarrn	basis:Y890342		Pflichtabfrage
+g085	dev	basis	kaiserschmarren	basis:Y890342		deutsche Schreibweise
+g086	holdout	basis	kasnudeln	basis:eg:kasnudeln		Pflichtabfrage
+g087	dev	basis	jause	basis:eg:brettljause		Pflichtabfrage
+g088	holdout	basis	brettljause	basis:eg:brettljause		Pflichtabfrage
+g089	dev	basis	schnitzel	basis:Y332132|basis:Y231322		Pflichtabfrage
+g090	holdout	basis	wiener schnitzel	basis:Y231322|basis:Y332132		Pflichtabfrage
+g091	dev	basis	schweinsschnitzel	basis:Y332132|basis:U541100		österreichisches Fugen-s
+g092	holdout	basis	schweineschnitzel	basis:Y332132|basis:U541100		deutsches Fugen-e
+g093	dev	basis	kalbsschnitzel	basis:Y231322|basis:U342100		Kalb
+g094	holdout	basis	hühnerschnitzel	basis:Y591112		Kurzname
+g095	dev	basis	backhendl	basis:eg:backhendl		Pflichtabfrage
+g096	holdout	basis	gulasch	basis:Y1A1000		Pflichtabfrage
+g097	dev	basis	rindsgulasch	basis:Y1A1000		Alias
+g098	holdout	basis	saftgulasch	basis:Y1A1000		Alias
+g099	dev	basis	spritzer	basis:P285000		Pflichtabfrage
+g100	holdout	basis	gspritzter	basis:P285000		ohne Apostroph
+g101	dev	basis	weinschorle	basis:P285000		deutscher Name
+g102	holdout	basis	radler	basis:P192000		Pflichtabfrage
+g103	dev	basis	krügerl bier	basis:P161000		Gebinde + Getränk; „Krügerl“ als Synonym-Suchwort zu Bier nicht nötig, Portion im Ergebnis
+g104	holdout	basis	bier	basis:P161000		Grundbegriff
+g105	dev	basis	weißwein	basis:P210000		Sorte
+g106	holdout	basis	rotwein	basis:P2A3000		Sorte
+g107	dev	basis	ei	basis:E111100|basis:E111132		Pflichtabfrage, kurzes Wort (ganzes Wort)
+g108	holdout	basis	eier	basis:E111100|basis:E111132		Pflichtabfrage
+g109	dev	basis	hühnerei	basis:E111100		BLS-Name
+g110	holdout	basis	spiegelei	basis:E111182|basis:Y710142		Kompositum mit Kopf „ei“
+g111	dev	basis	eierspeis	basis:Y720163		österreichisch für Rührei
+g112	holdout	basis	rührei	basis:Y720163		deutscher Name
+g113	dev	basis	öl	basis:Q180000|basis:Q320000|basis:Q120000		Pflichtabfrage, kurzes Wort über Kopf „ol“
+g114	holdout	basis	rapsöl	basis:Q180000		Sorte
+g115	dev	basis	olivenöl	basis:Q120000		Sorte
+g116	holdout	basis	sonnenblumenöl	basis:Q320000		Sorte
+g117	dev	basis	kürbiskernöl	basis:Q250000		steirisch
+g118	holdout	basis	kernöl	basis:Q250000		Kurzform
+g119	dev	basis	tee	basis:N630000|basis:N610100|basis:N720100		Pflichtabfrage
+g120	holdout	basis	schwarztee	basis:N630000		Sorte
+g121	dev	basis	grüntee	basis:N610100		Sorte
+g122	holdout	basis	kräutertee	basis:N720100		Sorte
+g123	dev	basis	wasser	basis:N110000|basis:N127000		Grundbegriff
+g124	holdout	basis	mineralwasser	basis:N127000		Sorte
+g125	dev	basis	mineral	basis:N127000		österreichisch kurz
+g126	holdout	basis	apfelsaft	basis:F110600		Saft
+g127	dev	basis	orangensaft	basis:F603600		Saft
+g128	holdout	basis	cola	basis:N330000|basis:N331000		Getränk
+g129	dev	basis	apfel	basis:F110100		Obst
+g130	holdout	basis	äpfel	basis:F110100		Umlaut-Plural
+g131	dev	basis	banane	basis:F503100		Obst
+g132	holdout	basis	bananen	basis:F503100		Plural
+g133	dev	basis	birne	basis:F130100		Obst
+g134	holdout	basis	orange	basis:F603100		Obst
+g135	dev	basis	mandarine	basis:F606100		Obst
+g136	holdout	basis	erdbeeren	basis:F301100		Obst
+g137	dev	basis	himbeeren	basis:F302100		Obst
+g138	holdout	basis	heidelbeeren	basis:F304100		Obst
+g139	dev	basis	schwarzbeeren	basis:F304100		österreichisch
+g140	holdout	basis	kirschen	basis:F211100		Obst
+g141	dev	basis	weichseln	basis:F212100		österreichisch
+g142	holdout	basis	zwetschken	basis:F223100		österreichisch
+g143	dev	basis	zwetschge	basis:F223100		deutsch
+g144	holdout	basis	ribisel	basis:F321100|basis:F323100		österreichisch
+g145	dev	basis	johannisbeeren	basis:F321100|basis:F323100		deutsch
+g146	holdout	basis	weintrauben	basis:F310100		Obst
+g147	dev	basis	kiwi	basis:F514100		Obst
+g148	holdout	basis	ananas	basis:F501100		Obst
+g149	dev	basis	mango	basis:F516100		Obst
+g150	holdout	basis	pfirsich	basis:F203100		Obst
+g151	dev	basis	wassermelone	basis:F535100		Obst
+g152	holdout	basis	zitrone	basis:F601100		Obst
+g153	dev	basis	avocado	basis:F502100		Obst
+g154	holdout	basis	gurke	basis:G520100		Gemüse
+g155	dev	basis	gurkerl	basis:G520802		österreichisch
+g156	holdout	basis	essiggurken	basis:G520802		deutsch
+g157	dev	basis	paprika	basis:G543100|basis:G541100|basis:G542100		Gemüse
+g158	holdout	basis	zwiebel	basis:G480100		Gemüse
+g159	dev	basis	knoblauch	basis:G490100		Gemüse
+g160	holdout	basis	karotte	basis:G620100		Gemüse
+g161	dev	basis	karotten	basis:G620100		Plural
+g162	holdout	basis	möhren	basis:G620100		deutsch
+g163	dev	basis	zucchini	basis:G582100		Gemüse
+g164	holdout	basis	melanzani	basis:G510100		österreichisch
+g165	dev	basis	aubergine	basis:G510100		deutsch
+g166	holdout	basis	brokkoli	basis:G312100		Gemüse
+g167	dev	basis	broccoli	basis:G312100		andere Schreibweise
+g168	holdout	basis	kohlsprossen	basis:G332100		österreichisch
+g169	dev	basis	rosenkohl	basis:G332100		deutsch
+g170	holdout	basis	weißkraut	basis:G342100		österreichisch
+g171	dev	basis	sauerkraut	basis:G345100		Gemüse
+g172	holdout	basis	vogerlsalat	basis:G104100		österreichisch
+g173	dev	basis	feldsalat	basis:G104100		deutsch
+g174	holdout	basis	häuptelsalat	basis:G105100		österreichisch
+g175	dev	basis	kopfsalat	basis:G105100		deutsch
+g176	holdout	basis	eisbergsalat	basis:G103100		Salat
+g177	dev	basis	rucola	basis:G130100		Salat
+g178	holdout	basis	kren	basis:G630100		österreichisch
+g179	dev	basis	meerrettich	basis:G630100		deutsch
+g180	holdout	basis	rote rüben	basis:G613100		österreichisch, zwei Wörter
+g181	dev	basis	rote bete	basis:G613100		deutsch, zwei Wörter
+g182	holdout	basis	fisolen	basis:G710100		österreichisch
+g183	dev	basis	grüne bohnen	basis:G710100		deutsch, zwei Wörter
+g184	holdout	basis	erbsen	basis:G760100|basis:G760200		Gemüse
+g185	dev	basis	tk erbsen	basis:G760200		Kurzalias TK
+g186	holdout	basis	kukuruz	basis:G570100|basis:G570902		österreichisch
+g187	dev	basis	mais	basis:G570100|basis:G570902		deutsch
+g188	holdout	basis	spinat	basis:G211100		Gemüse
+g189	dev	basis	kürbis	basis:G581000		Gemüse
+g190	holdout	basis	champignons	basis:K701100		Pilze
+g191	dev	basis	schwammerl	basis:K701100|basis:K713100|basis:K718100		österreichisch
+g192	holdout	basis	eierschwammerl	basis:K713100		österreichisch
+g193	dev	basis	pfifferlinge	basis:K713100		deutsch
+g194	holdout	basis	steinpilze	basis:K718100		Pilze
+g195	dev	basis	linsen	basis:H725100		Hülsenfrüchte
+g196	holdout	basis	kichererbsen	basis:G770400|basis:H720902		Hülsenfrüchte
+g197	dev	basis	tofu	basis:H861000		Soja
+g198	holdout	basis	reis	basis:C352032|basis:C352000		Beilage
+g199	dev	basis	reis gekocht	basis:C352032		zwei Wörter
+g200	holdout	basis	naturreis	basis:C351032|basis:C351000		Sorte
+g201	dev	basis	nudeln	basis:E401032|basis:E401000|basis:E432032|basis:E432000		Beilage
+g202	holdout	basis	spaghetti	basis:E401032|basis:E401000		Synonym zu Teigwaren
+g203	dev	basis	pasta	basis:E401032|basis:E401000		Synonym
+g204	holdout	basis	haferflocken	basis:C133000		Frühstück
+g205	dev	basis	müsli	basis:C512000|basis:C538000		Frühstück
+g206	holdout	basis	mehl	basis:C214100|basis:C214200		Backen
+g207	dev	basis	mehl glatt	basis:C214100		österreichische Mehlsorte
+g208	holdout	basis	mehl griffig	basis:C214200		österreichische Mehlsorte
+g209	dev	basis	grieß	basis:C218000		Backen
+g210	holdout	basis	polenta	basis:X986143|basis:C346000		Beilage
+g211	dev	basis	germ	basis:R459000		österreichisch für Hefe
+g212	holdout	basis	hefe	basis:R459000		deutsch
+g213	dev	basis	zucker	basis:S111000		Backen
+g214	holdout	basis	staubzucker	basis:S111100		österreichisch
+g215	dev	basis	puderzucker	basis:S111100		deutsch
+g216	holdout	basis	honig	basis:S120000		Aufstrich
+g217	dev	basis	marmelade	basis:S132000		Aufstrich
+g218	holdout	basis	powidl	basis:S161000		österreichisch
+g219	dev	basis	pflaumenmus	basis:S161000		deutsch
+g220	holdout	basis	erdnussbutter	basis:H110800		Aufstrich
+g221	dev	basis	walnüsse	basis:H120100		Nüsse
+g222	holdout	basis	haselnüsse	basis:H130100		Nüsse
+g223	dev	basis	mandeln	basis:H210100		Nüsse
+g224	holdout	basis	kürbiskerne	basis:H310100		Kerne
+g225	dev	basis	leinsamen	basis:H410100		Samen
+g226	holdout	basis	chiasamen	basis:H480100		Samen
+g227	dev	basis	schokolade	basis:S530000|basis:S570000		Süßes
+g228	holdout	basis	milchschokolade	basis:S530000		Süßes
+g229	dev	basis	gummibärchen	basis:S361000		Süßes
+g230	holdout	basis	vanilleeis	basis:S241000		Eis
+g231	dev	basis	eis	basis:S241000		kurzes Wort (3 Zeichen)
+g232	holdout	basis	sachertorte	basis:D300200		Mehlspeise
+g233	dev	basis	linzer torte	basis:D300500		Mehlspeise
+g234	holdout	basis	apfelstrudel	basis:D540200		Mehlspeise
+g235	dev	basis	topfenstrudel	basis:D540400		Mehlspeise
+g236	holdout	basis	quarkstrudel	basis:D540400		deutsch
+g237	dev	basis	gugelhupf	basis:D461400		Mehlspeise
+g238	holdout	basis	buchteln	basis:D741400		Mehlspeise
+g239	dev	basis	vanillekipferl	basis:D753500		Weihnachtsgebäck
+g240	holdout	basis	germknödel	basis:X985162		Pflichtliste B4
+g241	dev	basis	semmelknödel	basis:X980112		Beilage
+g242	holdout	basis	knödel	basis:X980112		österreichisch
+g243	dev	basis	speckknödel	basis:X981252		Tirol
+g244	holdout	basis	kaspressknödel	basis:eg:kaspressknoedel		Gericht
+g245	dev	basis	marillenknödel	basis:eg:marillenknoedel		Gericht
+g246	holdout	basis	topfenknödel	basis:eg:topfenknoedel		Gericht
+g247	dev	basis	palatschinken	basis:Y891062|basis:eg:topfenpalatschinken		österreichisch
+g248	holdout	basis	pfannkuchen	basis:Y891062		deutsch
+g249	dev	basis	tafelspitz	basis:eg:tafelspitz|basis:U185100		Gericht
+g250	holdout	basis	liptauer	basis:eg:liptauer		Gericht
+g251	dev	basis	erdäpfelsalat	basis:eg:erdaepfelsalat		Gericht
+g252	holdout	basis	kartoffelsalat	basis:eg:erdaepfelsalat		deutsch
+g253	dev	basis	käsekrainer	basis:W255300		Wurst
+g254	holdout	basis	krainer	basis:W255300		Alias
+g255	dev	basis	frankfurter	basis:W211200		österreichisch für Wiener Würstchen
+g256	holdout	basis	würstel	basis:W211200|basis:W213000		österreichisch
+g257	dev	basis	wiener würstchen	basis:W211200		deutsch
+g258	holdout	basis	salami	basis:W140000		Wurst
+g259	dev	basis	schinken	basis:W424000		Aufschnitt
+g260	holdout	basis	kochschinken	basis:W424000		Aufschnitt
+g261	dev	basis	speck	basis:W415000		Aufschnitt
+g262	holdout	basis	bratwurst	basis:W222100		Wurst
+g263	dev	basis	leberwurst	basis:W327000		Wurst
+g264	holdout	basis	putenschinken	basis:W561000		Aufschnitt
+g265	dev	basis	lachs	basis:T410100|basis:T410600		Fisch
+g266	holdout	basis	räucherlachs	basis:T410600		Fisch
+g267	dev	basis	forelle	basis:T422100		Fisch
+g268	holdout	basis	thunfisch	basis:T121902|basis:T121702		Fisch
+g269	dev	basis	fischstäbchen	basis:T930100		Fisch
+g270	holdout	basis	garnelen	basis:T753100		Meeresfrüchte
+g271	dev	basis	hendl	basis:V414100		österreichisch
+g272	holdout	basis	hühnerbrust	basis:V4A6100|basis:V416100		Geflügel
+g273	dev	basis	hähnchenbrust	basis:V4A6100|basis:V416100		deutsch
+g274	holdout	basis	hendlbrust	basis:V4A6100|basis:V416100		österreichisch
+g275	dev	basis	putenbrust	basis:V486100		Geflügel
+g276	holdout	basis	truthahn	basis:V486100		österreichisch
+g277	dev	basis	stelze	basis:U693100		österreichisch
+g278	holdout	basis	schweinsbraten	basis:eg:schweinsbraten		Gericht
+g279	dev	basis	schweinebraten	basis:eg:schweinsbraten		deutsch
+g280	holdout	basis	lungenbraten	basis:U211100|basis:U611100		österreichisch
+g281	dev	basis	beiried	basis:U221100		österreichisch
+g282	holdout	basis	rostbraten	basis:U175100		österreichisch
+g283	dev	basis	cordon bleu	basis:Y332832|basis:Y231632		Gericht
+g284	holdout	basis	grießnockerlsuppe	basis:eg:griessnockerlsuppe		Suppe
+g285	dev	basis	frittatensuppe	basis:eg:frittatensuppe		Suppe
+g286	holdout	basis	leberknödelsuppe	basis:eg:leberknoedelsuppe		Suppe
+g287	dev	basis	rindsuppe	basis:Y183013		Suppe
+g288	holdout	basis	kürbiscremesuppe	basis:eg:kuerbiscremesuppe		Suppe
+g289	dev	basis	eiernockerl	basis:eg:eiernockerl		Gericht
+g290	holdout	basis	kasspatzln	basis:eg:kasspatzln		Gericht
+g291	dev	basis	käsespätzle	basis:eg:kasspatzln		deutsch
+g292	holdout	basis	krautfleckerl	basis:eg:krautfleckerl		Gericht
+g293	dev	basis	schinkenfleckerl	basis:eg:schinkenfleckerl		Gericht
+g294	holdout	basis	fleischlaibchen	basis:eg:fleischlaibchen		Gericht
+g295	dev	basis	frikadellen	basis:eg:fleischlaibchen		deutsch
+g296	holdout	basis	bosna	basis:eg:bosna		Würstelstand
+g297	dev	basis	gurkensalat	basis:eg:gurkensalat		Salat
+g298	holdout	basis	krautsalat	basis:eg:krautsalat		Salat
+g299	dev	basis	tomatensalat	basis:eg:paradeisersalat		deutsch
+g300	holdout	basis	pommes	basis:X654042		Beilage
+g301	dev	basis	pizza	basis:X912033		Fertiggericht
+g302	holdout	basis	kebap	basis:Y921162		österreichische Schreibweise
+g303	dev	basis	döner	basis:Y921162		Imbiss
+g304	holdout	basis	tiroler gröstl	basis:X651823		Gericht
+g305	dev	basis	salzburger nockerl	basis:Y890463		Mehlspeise
+g306	holdout	basis	ketchup	basis:R141100		Sauce
+g307	dev	basis	senf	basis:R132000		Sauce
+g308	holdout	basis	mayonnaise	basis:Q991000		Sauce
+g309	dev	basis	salz	basis:R114000		Würze
+g310	holdout	basis	essig	basis:R121000		Würze
+g311	dev	basis	tk	basis:G760200		Kurzalias „TK“ (tiefgefroren) als ganzes Wort
+g312	holdout	off_at	almdudler	off:90151620|off:9015160108450|off:90455407		Marke (österreichische Kräuterlimonade), Pflichtabfrage
+g313	dev	off_at	manner schnitten	off:9000331607993|off:9000331607948|off:9000331617022|off:9000331614700		Marke + Produkt
+g314	holdout	off_at	manner	off:9000331697048|off:9000331604275|off:9000331614700		Marke allein
+g315	dev	off_at	mannerschnitten	off:9000331614700|off:9000331628370		Marke als Kompositum
+g316	holdout	off_at	darbo	off:9001432048425|off:9001432038297|off:9001432047541		Marke allein
+g317	dev	off_at	felix ketchup	off:9000295870501|off:9000295870792		Marke + Produkt
+g318	holdout	off_at	mautner senf	off:9011900139616|off:9011900139623		Marke + Produkt
+g319	dev	off_at	recheis	off:9000452313513|off:9000452040662|off:9000452051002		Marke Teigwaren
+g320	holdout	off_at	kotanyi	off:9001414041147|off:9001414015391|off:9001414040119		Marke Gewürze, ohne Akzent
+g321	dev	off_at	pfanner	off:9006900014414|off:9006900014001|off:90426704		Marke Säfte
+g322	holdout	off_at	efko gurken	off:9000451003026|off:9000451003606		Marke + Produkt
+g323	dev	off_at	staud's powidl	off:9008400308000		Marke mit Apostroph + österreichisches Produkt
+g324	holdout	off_at	casali schokobanane	off:9000331972442|off:9000332812662		Marke + Produkt
+g325	dev	off_at	ottakringer	off:9007600306915|off:90076091|off:90076503		Marke Bier
+g326	holdout	off_at	gösser radler	off:90288104|off:90288470|off:9028800638644		Marke + Produkt
+g327	dev	off_at	stiegl	off:90459016|off:9003400390437|off:9003402293118		Marke Bier
+g328	holdout	off_at	zipfer	off:90031977|off:9028800159682|off:9028800602751		Marke Bier
+g329	dev	off_at	rauch eistee	off:9008700236584|off:9008700204279|off:9008700236508		Marke + Produkt
+g330	holdout	off_at	berglandmilch	off:9100000021003|off:40463254|off:9066001204701		Marke Molkerei
+g331	dev	off_at	spar natur pur	off:9100000829647|off:9100000705828|off:9100000139500		Handelsmarke, drei Wörter
+g332	holdout	off_at	clever joghurt	off:9010158016267		Handelsmarke + Produkt
+g333	dev	off_at	s budget haferflocken	off:9100000027203		Handelsmarke mit Einzelbuchstabe
+g334	holdout	off_at	iglo fischstäbchen	off:4250241203524		Marke + Produkt
+g335	dev	off_at	ölz sandwich	off:9005300019159|off:9005300019005		Marke mit Umlaut
+g336	holdout	off_at	red bull	off:9002490100070|off:90162800		Marke, zwei Wörter
+g337	dev	off_at	soletti	off:9000159161400|off:9000159198901		Marke Salzstangerl
+g338	holdout	off_at	kelly's chips	off:9000159198000		Marke mit Apostroph
+g339	dev	off_at	milka	off:3045140105502|off:7622202257124|off:7622300134532		Marke Schokolade
+g340	holdout	off_at	nöm kefir	off:9019100621108		Marke + Produkt
+g341	dev	off_at	schärdinger gouda	off:9066000285503		Marke + Produkt
+g342	holdout	off_at	inzersdorfer gulaschsuppe	off:9002600633139		Marke + Produkt
+g343	dev	off_at	tirol milch vollmilch	off:9006020001011		Marke + Produkt
+g344	holdout	off_at	zurück zum ursprung butter	off:4099200014067		Handelsmarke, Stoppwort-freie drei Wörter + Produkt
+g345	dev	off_at	wiener zucker staubzucker	off:9012501000053		Marke + österreichisches Produkt
+g346	holdout	off_at	haribo goldbären	off:9002975301558		Marke + Produkt
+g347	dev	off_at	nutella	off:80177173|off:3017620422003|off:3017620425035		Marke
+g348	holdout	off_at	alpro hafer	off:5411188115366		Marke + Produkt
+g349	dev	off_at	oatly barista	off:7394376623042|off:7394376616228|off:7394376616501		Marke + Produkt
+g350	holdout	off_at	mozartkugeln	off:9001508084722|off:4061458008488|off:4099200029535		Spezialität (Plural)
+g351	dev	off_at	happy cow	off:9066085216485|off:9066085112305|off:9066085411408		Marke Käse
+g352	holdout	off_at	landliebe butter	off:4067517000349|off:42022244		Marke + Produkt
+g353	dev	off_at	pago	off:9002515601018|off:9002515600530|off:9002515600653		Marke Säfte

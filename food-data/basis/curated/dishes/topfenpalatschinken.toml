@@ -1,0 +1,18 @@
+name = "Topfenpalatschinken"
+id = "eg:topfenpalatschinken"
+rank = 35
+aliases = ["Palatschinken mit Topfenfülle", "Quarkpfannkuchen"]
+terms = ["palatschinken", "topfen", "mehlspeise"]
+servings = 4
+yield_g = 900
+recipe_de = """Palatschinkenteig aus Mehl, Milch, Eiern und einer Prise Salz in Butter zu acht dünnen Palatschinken backen. Topfen mit Zucker, einem Ei und Vanillezucker verrühren, auf die Palatschinken streichen, einrollen, in eine Form legen und mit Milch-Ei-Guss bei 180 °C etwa 20 Minuten überbacken."""
+portion = { label = "Portion (2 Stück)", grams = 225 }
+ingredients = [
+  { food = "C214100", grams = 120, note = "Weizenmehl glatt" },
+  { food = "M111300", grams = 350, note = "Vollmilch (Teig und Guss)" },
+  { food = "E111100", grams = 220, note = "4 Eier" },
+  { food = "Q630000", grams = 30, note = "Butter" },
+  { food = "M713300", grams = 250, note = "Topfen 20 %" },
+  { food = "S111000", grams = 60, note = "Zucker" },
+  { food = "S114000", grams = 8, note = "Vanillezucker" },
+]

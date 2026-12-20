@@ -1,0 +1,16 @@
+name = "Schweinsbraten mit Saft"
+id = "eg:schweinsbraten"
+rank = 50
+aliases = ["Schweinsbraten", "Schweinebraten", "Krustenbraten"]
+terms = ["schwein", "braten"]
+servings = 6
+yield_g = 1250
+recipe_de = """Schweinsschulter mit Schwarte (1,5 kg) mit Salz, Kümmel und Knoblauch einreiben, mit der Schwarte nach unten in etwas Wasser kurz anbraten, dann umdrehen und mit Zwiebeln bei 170 °C etwa zwei Stunden braten, dabei immer wieder mit Bratensaft übergießen. Garverlust des Fleisches rund 30 %; der Saft (etwa 200 g) ist eingerechnet."""
+portion = { label = "Portion mit Saft", grams = 210 }
+ingredients = [
+  { food = "U664100", grams = 1500, note = "Schwein, dicker Bug mit Fett und Schwarte, roh" },
+  { food = "G480100", grams = 120, note = "Zwiebel" },
+  { food = "G490100", grams = 10, note = "Knoblauch" },
+  { food = "N110000", grams = 250, note = "Wasser zum Aufgießen" },
+  { food = "R114000", grams = 15, note = "Salz" },
+]

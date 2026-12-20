@@ -1,0 +1,19 @@
+name = "Liptauer"
+id = "eg:liptauer"
+rank = 40
+grp = "M"
+aliases = ["Liptauer Aufstrich", "Topfenaufstrich mit Paprika"]
+terms = ["aufstrich", "topfen"]
+servings = 8
+yield_g = 425
+recipe_de = """Topfen (20 %) mit weicher Butter und Sauerrahm glatt rühren. Fein gehackte Zwiebel und Essiggurkerl, Senf, Salz sowie Paprikapulver, Kümmel und Pfeffer nach Geschmack einrühren (die Gewürze sind mengenmäßig vernachlässigt). Kalt stellen und als Brotaufstrich servieren."""
+portion = { label = "Portion fürs Brot", grams = 40 }
+ingredients = [
+  { food = "M713300", grams = 250, note = "Topfen 20 %" },
+  { food = "Q630000", grams = 50, note = "Butter" },
+  { food = "M172500", grams = 50, note = "Sauerrahm" },
+  { food = "G480100", grams = 30, note = "Zwiebel" },
+  { food = "G520802", grams = 30, note = "Essiggurkerl" },
+  { food = "R132000", grams = 10, note = "Senf" },
+  { food = "R114000", grams = 3, note = "Salz" },
+]

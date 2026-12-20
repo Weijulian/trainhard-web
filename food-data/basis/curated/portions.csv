@@ -1,0 +1,311 @@
+# Portionen (EatGood-Schätzung, eigene Formulierung). qty in g – bei Getränken (je 100 ml) in ml. Label endet mit der Menge.
+# default = 1: Standardportion (höchstens eine je Lebensmittel). source: eg = eigene Schätzung.
+id,key,label,qty,default,source
+B511000,stueck,Stück (55 g),55,1,eg
+B511000,halbe,Hälfte (28 g),28,0,eg
+B511100,stueck,Stück (60 g),60,1,eg
+B516400,stueck,Stück (60 g),60,1,eg
+B516300,stueck,Stück (60 g),60,1,eg
+B516700,stueck,Stück (65 g),65,1,eg
+B411000,stueck,Stück (65 g),65,1,eg
+B521000,stueck,Stück (60 g),60,1,eg
+B271000,scheibe,Scheibe (50 g),50,1,eg
+B271000,scheibe_duenn,"Scheibe, dünn (30 g)",30,0,eg
+B221000,scheibe,Scheibe (50 g),50,1,eg
+B101000,scheibe,Scheibe (50 g),50,1,eg
+B251000,scheibe,Scheibe (45 g),45,1,eg
+B311000,scheibe,Scheibe (30 g),30,1,eg
+B314000,scheibe,Scheibe (25 g),25,1,eg
+B6A2000,scheibe,Scheibe (10 g),10,1,eg
+B780500,scheibe,Scheibe (40 g),40,1,eg
+B710500,scheibe,Scheibe (45 g),45,1,eg
+B723100,stueck,Brezel/Stangerl (80 g),80,1,eg
+B781200,stueck,"Stück, ein Drittel (80 g)",80,1,eg
+B782100,stueck,Viertel Fladenbrot (100 g),100,1,eg
+D771600,stueck,Stück (60 g),60,1,eg
+D036000,stueck,Scheibe (10 g),10,1,eg
+B821000,el,Esslöffel (8 g),8,1,eg
+C133000,el,Esslöffel (10 g),10,0,eg
+C133000,portion,Portion fürs Frühstück (50 g),50,1,eg
+C214100,el,Esslöffel (10 g),10,0,eg
+C214100,tasse,Tasse (120 g),120,0,eg
+C214200,el,Esslöffel (10 g),10,0,eg
+C218000,el,Esslöffel (12 g),12,1,eg
+C352000,portion,Portion roh (75 g),75,1,eg
+C352032,portion,Portion gekocht (180 g),180,1,eg
+C351032,portion,Portion gekocht (180 g),180,1,eg
+C351000,portion,Portion roh (75 g),75,1,eg
+E432000,portion,Portion roh (100 g),100,1,eg
+E432032,portion,Portion gekocht (220 g),220,1,eg
+E401000,portion,Portion roh (100 g),100,1,eg
+E401032,portion,Portion gekocht (220 g),220,1,eg
+E401032,teller,großer Teller (300 g),300,0,eg
+E510000,portion,Portion roh (100 g),100,1,eg
+C119200,portion,Portion roh (70 g),70,1,eg
+C512000,portion,Portion (50 g),50,1,eg
+C538000,portion,Portion (50 g),50,1,eg
+C515000,portion,Schüssel (30 g),30,1,eg
+C532700,stueck,Stück (8 g),8,1,eg
+K110100,stueck,"Stück, mittel (100 g)",100,1,eg
+K110132,stueck,"Stück, mittel (100 g)",100,0,eg
+K110132,portion,Portion (200 g),200,1,eg
+K120134,stueck,"Stück, mittel (100 g)",100,0,eg
+K120134,portion,Portion (200 g),200,1,eg
+X634012,portion,Portion (200 g),200,1,eg
+X654042,portion,Portion (150 g),150,1,eg
+X654042,klein,kleine Portion (100 g),100,0,eg
+X651063,portion,Portion (200 g),200,1,eg
+K280100,handvoll,Handvoll (25 g),25,0,eg
+K280100,pkg,Packung (150 g),150,0,eg
+K280100,portion,kleine Schüssel (50 g),50,1,eg
+K420100,stueck,"Stück, mittel (200 g)",200,1,eg
+E111100,stueck,"Stück, Gr. M (58 g)",58,1,eg
+E111100,stueck_l,"Stück, Gr. L (68 g)",68,0,eg
+E111132,stueck,"Stück, Gr. M (58 g)",58,1,eg
+E111182,stueck,Stück (55 g),55,1,eg
+Y720163,portion,Portion aus 2 Eiern (130 g),130,1,eg
+Y710142,stueck,Stück (60 g),60,1,eg
+M111300,glas,Glas (250 ml),250,1,eg
+M111300,schuss,Schuss (20 ml),20,0,eg
+M111300,tasse,Tasse (150 ml),150,0,eg
+M113300,glas,Glas (250 ml),250,1,eg
+M111200,glas,Glas (250 ml),250,1,eg
+M111200,schuss,Schuss (20 ml),20,0,eg
+M141300,becher,Becher (250 g),250,0,eg
+M141300,becher_klein,kleiner Becher (180 g),180,1,eg
+M141300,el,Esslöffel (15 g),15,0,eg
+M141200,becher,Becher (250 g),250,0,eg
+M141200,becher_klein,kleiner Becher (180 g),180,1,eg
+M276300,becher,Becher (150 g),150,1,eg
+M150000,glas,Glas (250 ml),250,1,eg
+M130300,glas,Glas (250 ml),250,1,eg
+M713100,becher,Becher (250 g),250,0,eg
+M713100,el,Esslöffel (30 g),30,1,eg
+M713300,becher,Becher (250 g),250,0,eg
+M713300,el,Esslöffel (30 g),30,1,eg
+M713500,el,Esslöffel (30 g),30,1,eg
+M172500,el,Esslöffel (20 g),20,1,eg
+M172500,becher,Becher (250 g),250,0,eg
+M173800,el,Esslöffel (15 g),15,1,eg
+M173800,becher,Becher (250 g),250,0,eg
+M173800,schuss,Schuss (20 g),20,0,eg
+M171500,portion,Kaffeeportion (10 g),10,1,eg
+M172700,el,Esslöffel (20 g),20,1,eg
+M710800,el,Esslöffel (20 g),20,1,eg
+M711100,becher,Becher (200 g),200,1,eg
+M302600,scheibe,Scheibe (20 g),20,1,eg
+M304600,scheibe,Scheibe (20 g),20,1,eg
+M402600,scheibe,Scheibe (20 g),20,1,eg
+M401600,scheibe,Scheibe (20 g),20,1,eg
+M403600,scheibe,Scheibe (20 g),20,1,eg
+M602600,stueck,Ecke (30 g),30,1,eg
+M601600,stueck,Ecke (30 g),30,1,eg
+M032100,stueck,Kugel (125 g),125,1,eg
+M012200,portion,Portion (50 g),50,1,eg
+M306400,el,Esslöffel gerieben (6 g),6,1,eg
+M810600,scheibe,Scheibe (20 g),20,1,eg
+Q630000,tl,Teelöffel (5 g),5,0,eg
+Q630000,portion,Portion fürs Brot (10 g),10,1,eg
+Q630000,el,Esslöffel (15 g),15,0,eg
+Q180000,el,Esslöffel (10 g),10,1,eg
+Q180000,tl,Teelöffel (4 g),4,0,eg
+Q120000,el,Esslöffel (10 g),10,1,eg
+Q120000,tl,Teelöffel (4 g),4,0,eg
+Q320000,el,Esslöffel (10 g),10,1,eg
+Q250000,el,Esslöffel (10 g),10,1,eg
+Q683000,el,Esslöffel (12 g),12,1,eg
+Q4C4000,portion,Portion fürs Brot (10 g),10,1,eg
+G561100,stueck,"Stück, mittel (100 g)",100,1,eg
+G561100,gross,"Stück, groß (180 g)",180,0,eg
+G520100,stueck,Stück (400 g),400,0,eg
+G520100,scheiben,Handvoll Scheiben (60 g),60,1,eg
+G543100,stueck,Stück (150 g),150,1,eg
+G541100,stueck,Stück (150 g),150,1,eg
+G542100,stueck,Stück (150 g),150,1,eg
+G480100,stueck,"Stück, mittel (80 g)",80,1,eg
+G490100,zehe,Zehe (4 g),4,1,eg
+G620100,stueck,"Stück, mittel (80 g)",80,1,eg
+G582100,stueck,Stück (250 g),250,1,eg
+G510100,stueck,Stück (300 g),300,1,eg
+G311100,portion,Portion (200 g),200,1,eg
+G312100,portion,Portion (200 g),200,1,eg
+G105100,portion,Portion Beilagensalat (50 g),50,1,eg
+G104100,portion,Portion Beilagensalat (40 g),40,1,eg
+G103100,portion,Portion Beilagensalat (60 g),60,1,eg
+G613100,stueck,Knolle (150 g),150,1,eg
+G710100,portion,Portion (150 g),150,1,eg
+G760100,portion,Portion (100 g),100,1,eg
+G570902,dose,Dose abgetropft (140 g),140,1,eg
+G211100,portion,Portion (150 g),150,1,eg
+F502100,stueck,Stück ohne Kern (150 g),150,1,eg
+K701100,portion,Portion (100 g),100,1,eg
+G520802,stueck,Stück (30 g),30,1,eg
+R160000,el,Esslöffel (20 g),20,1,eg
+F110100,stueck,"Stück, mittel (150 g)",150,1,eg
+F110100,klein,"Stück, klein (110 g)",110,0,eg
+F130100,stueck,"Stück, mittel (160 g)",160,1,eg
+F503100,stueck,"Stück, mittel ohne Schale (120 g)",120,1,eg
+F603100,stueck,Stück ohne Schale (150 g),150,1,eg
+F606100,stueck,Stück ohne Schale (60 g),60,1,eg
+F601100,saft,Saft einer halben Zitrone (20 g),20,1,eg
+F201100,stueck,Stück ohne Kern (40 g),40,1,eg
+F203100,stueck,Stück ohne Kern (130 g),130,1,eg
+F202100,stueck,Stück ohne Kern (130 g),130,1,eg
+F211100,handvoll,Handvoll (100 g),100,1,eg
+F223100,stueck,Stück ohne Kern (30 g),30,1,eg
+F310100,handvoll,Handvoll (100 g),100,1,eg
+F301100,schale,Schale (250 g),250,0,eg
+F301100,handvoll,Handvoll (100 g),100,1,eg
+F302100,handvoll,Handvoll (80 g),80,1,eg
+F304100,handvoll,Handvoll (80 g),80,1,eg
+F514100,stueck,Stück ohne Schale (75 g),75,1,eg
+F516100,stueck,Stück ohne Schale und Kern (300 g),300,0,eg
+F516100,portion,Portion (150 g),150,1,eg
+F535100,scheibe,Spalte (300 g),300,1,eg
+F504400,stueck,Stück (8 g),8,1,eg
+U010100,portion,Portion (125 g),125,1,eg
+U040100,portion,Portion (125 g),125,1,eg
+U342100,stueck,Schnitzel (120 g),120,1,eg
+U541100,stueck,Schnitzel (140 g),140,1,eg
+U622100,stueck,Kotelett (200 g),200,1,eg
+U131100,stueck,Steak (200 g),200,1,eg
+V4A6100,stueck,Brust (150 g),150,1,eg
+V416100,stueck,Filet (150 g),150,1,eg
+V4A6182,stueck,Brust gebraten (110 g),110,1,eg
+V4A5100,stueck,Haxerl (150 g),150,1,eg
+V486100,stueck,Schnitzel (150 g),150,1,eg
+W256100,scheibe,Scheibe dick (100 g),100,1,eg
+W256100,scheibe_duenn,Scheibe dünn (40 g),40,0,eg
+W255300,stueck,Stück (130 g),130,1,eg
+W211200,paar,Paar (100 g),100,1,eg
+W211200,stueck,Stück (50 g),50,0,eg
+W213000,paar,Paar (100 g),100,1,eg
+W231100,scheibe,Scheibe (15 g),15,1,eg
+W231100,portion,Portion fürs Brot (40 g),40,0,eg
+W140000,scheibe,Scheibe (5 g),5,0,eg
+W140000,portion,Portion fürs Brot (30 g),30,1,eg
+W424000,scheibe,Scheibe (20 g),20,1,eg
+W442000,scheibe,Scheibe (15 g),15,1,eg
+W415000,scheibe,Scheibe (10 g),10,1,eg
+W222100,stueck,Stück (120 g),120,1,eg
+W327000,portion,Portion fürs Brot (25 g),25,1,eg
+W561000,scheibe,Scheibe (15 g),15,1,eg
+T410100,stueck,Filet (125 g),125,1,eg
+T410600,scheibe,Scheibe (15 g),15,0,eg
+T410600,portion,Portion (50 g),50,1,eg
+T422100,stueck,Filet (100 g),100,1,eg
+T121902,dose,Dose abgetropft (130 g),130,1,eg
+T121702,dose,Dose abgetropft (130 g),130,1,eg
+T930100,stueck,Stück (30 g),30,1,eg
+H120100,handvoll,Handvoll (25 g),25,1,eg
+H130100,handvoll,Handvoll (25 g),25,1,eg
+H210100,handvoll,Handvoll (25 g),25,1,eg
+H110600,handvoll,Handvoll (25 g),25,1,eg
+H110800,el,Esslöffel (15 g),15,1,eg
+H170100,handvoll,Handvoll (25 g),25,1,eg
+H310100,el,Esslöffel (10 g),10,1,eg
+H410100,el,Esslöffel (10 g),10,1,eg
+H480100,el,Esslöffel (10 g),10,1,eg
+S111000,tl,Teelöffel (5 g),5,1,eg
+S111000,el,Esslöffel (15 g),15,0,eg
+S111000,stueck,Würfel (3 g),3,0,eg
+S120000,tl,Teelöffel (8 g),8,1,eg
+S120000,el,Esslöffel (20 g),20,0,eg
+S132000,portion,Portion fürs Brot (20 g),20,1,eg
+S161000,el,Esslöffel (20 g),20,1,eg
+S145000,portion,Portion fürs Brot (15 g),15,1,eg
+S530000,riegel,Rippe (5 g),5,0,eg
+S530000,tafel,Tafel (100 g),100,0,eg
+S530000,portion,Portion (25 g),25,1,eg
+S570000,riegel,Rippe (5 g),5,0,eg
+S570000,portion,Portion (25 g),25,1,eg
+S361000,handvoll,Handvoll (25 g),25,1,eg
+S241000,kugel,Kugel (50 g),50,1,eg
+D630400,stueck,Stück (6 g),6,1,eg
+S582100,stueck,Schnitte (9 g),9,1,eg
+S582100,pkg,Packung (75 g),75,0,eg
+D300200,stueck,Stück (100 g),100,1,eg
+D300500,stueck,Stück (80 g),80,1,eg
+D741400,stueck,Stück (60 g),60,1,eg
+D461400,stueck,Stück (70 g),70,1,eg
+D7A6000,stueck,Stück (70 g),70,1,eg
+D753500,stueck,Stück (8 g),8,1,eg
+D540400,stueck,Stück (150 g),150,1,eg
+D540200,stueck,Stück (150 g),150,1,eg
+D431100,stueck,Stück (70 g),70,1,eg
+D461200,stueck,Stück (120 g),120,1,eg
+Y890342,portion,Portion (300 g),300,1,eg
+Y231322,stueck,Schnitzel (160 g),160,1,eg
+Y332132,stueck,Schnitzel (180 g),180,1,eg
+Y591112,stueck,Schnitzel (160 g),160,1,eg
+Y1A1000,portion,Portion (300 g),300,1,eg
+X985162,stueck,Stück (220 g),220,1,eg
+X980112,stueck,Stück (90 g),90,1,eg
+X981252,stueck,Stück (100 g),100,1,eg
+Y891062,stueck,Stück (80 g),80,1,eg
+X912033,stueck,Pizza ganz (350 g),350,1,eg
+X912033,stueck_viertel,Viertel (90 g),90,0,eg
+Y921162,stueck,Stück (350 g),350,1,eg
+Y911060,stueck,Stück (220 g),220,1,eg
+N110000,glas,Glas (250 ml),250,1,eg
+N110000,flasche,Flasche (500 ml),500,0,eg
+N127000,glas,Glas (250 ml),250,1,eg
+N127000,flasche,Flasche (500 ml),500,0,eg
+N127000,flasche_gross,"Flasche (1,5 l)",1500,0,eg
+N410100,tasse,Tasse (150 ml),150,1,eg
+N410100,haferl,Häferl (250 ml),250,0,eg
+N411100,tasse,Tasse (30 ml),30,1,eg
+N414000,tasse,Tasse (250 ml),250,1,eg
+N418000,glas,Glas (300 ml),300,1,eg
+N630000,tasse,Tasse (250 ml),250,1,eg
+N610100,tasse,Tasse (250 ml),250,1,eg
+N720100,tasse,Tasse (250 ml),250,1,eg
+F110600,glas,Glas (250 ml),250,1,eg
+F110600,pfiff,Glas klein (200 ml),200,0,eg
+F603600,glas,Glas (250 ml),250,1,eg
+N330000,dose,Dose (330 ml),330,1,eg
+N330000,flasche,Flasche (500 ml),500,0,eg
+N330000,glas,Glas (250 ml),250,0,eg
+N331000,dose,Dose (330 ml),330,1,eg
+N331000,flasche,Flasche (500 ml),500,0,eg
+N019000,flasche,Flasche (500 ml),500,1,eg
+P161000,krugerl,"Krügerl (0,5 l)",500,1,eg
+P161000,seidl,Seidl (300 ml),300,0,eg
+P161000,pfiff,Pfiff (200 ml),200,0,eg
+P161000,dose,Dose (500 ml),500,0,eg
+P163100,krugerl,"Krügerl (0,5 l)",500,1,eg
+P163100,flasche,Flasche (330 ml),330,0,eg
+P192000,krugerl,"Krügerl (0,5 l)",500,1,eg
+P192000,seidl,Seidl (300 ml),300,0,eg
+P210000,achtel,Achtel (125 ml),125,1,eg
+P210000,viertel,Viertel (250 ml),250,0,eg
+P210000,flasche,Flasche (750 ml),750,0,eg
+P2A3000,achtel,Achtel (125 ml),125,1,eg
+P2A3000,viertel,Viertel (250 ml),250,0,eg
+P2A3000,flasche,Flasche (750 ml),750,0,eg
+P285000,viertel,Viertel (250 ml),250,1,eg
+P285000,halbe,"Halbe (0,5 l)",500,0,eg
+P752100,stamperl,Stamperl (20 ml),20,1,eg
+P355000,viertel,Viertel (250 ml),250,1,eg
+M206300,glas,Glas (250 ml),250,1,eg
+H841100,glas,Glas (250 ml),250,1,eg
+C660000,glas,Glas (250 ml),250,1,eg
+R114000,prise,Prise (1 g),1,0,eg
+R114000,tl,Teelöffel (5 g),5,1,eg
+R141100,el,Esslöffel (15 g),15,1,eg
+Q991000,el,Esslöffel (15 g),15,1,eg
+R132000,tl,Teelöffel (5 g),5,0,eg
+R132000,portion,Portion zur Wurst (15 g),15,1,eg
+Y183013,teller,Teller (250 g),250,1,eg
+X416243,teller,Teller (250 g),250,1,eg
+X416713,teller,Teller (300 g),300,1,eg
+R459000,wuerfel,Würfel (42 g),42,1,eg
+H861000,portion,Portion (100 g),100,1,eg
+Y8A4150,portion,Schale (150 g),150,1,eg
+X810033,portion,Portion (200 g),200,1,eg
+X951113,portion,Portion (200 g),200,1,eg
+N420900,tl,Teelöffel (2 g),2,1,eg
+N440900,tl,Teelöffel (2 g),2,1,eg
+N500900,tl,Teelöffel (2 g),2,1,eg
+N540900,tl,Teelöffel (2 g),2,1,eg
+N503900,portion,Portion für eine Tasse (15 g),15,1,eg

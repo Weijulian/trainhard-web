@@ -1,0 +1,12 @@
+# Kopfwörter deutscher Komposita für search_text (PLAN-WEB 4.4, Regel substr-v1) – eigene Liste (EatGood, D3).
+# Ein Wort, das auf einen Kopf endet und länger ist, bekommt den Kopf als eigenes Wort dazu („huhnerei“ → „ei“,
+# „rapsol“ → „ol“). Eine Zeile = ein Kopf (normalisiert; das erste Wort einer Zeile zählt, „#“ beginnt einen Kommentar).
+#
+# Warum so kurz: Unter substr-v1 trifft jedes Suchwort ab 3 Zeichen schon als Teilzeichenfolge („kase“ steckt in
+# „bergkase“). Die Treffermenge ändern deshalb nur Köpfe unter 3 Zeichen – Suchwörter unter 3 Zeichen müssen ein ganzes
+# Wort treffen. Längere Köpfe (die ≈ 300 Hauptwörter aus PLAN 5.x stammen aus der FTS-Zeit mit unicode61) würden
+# search_text nur verlängern: im off_at-Paket kostet jedes Byte unter dem 15-MB-Budget Produkte der Stufe 3.
+# Neue Köpfe nur mit Golden-Set-Beleg aufnehmen; falsche Köpfe vermeiden: „eis“ (reis), „wein“ (schwein), „apfel“ (erdapfel).
+# Bekannte Nebenwirkung von „ei“: „brei“, „bäckerei“ bekommen ebenfalls „ei“ (der Rang ordnet das echte Ei davor).
+ei
+ol

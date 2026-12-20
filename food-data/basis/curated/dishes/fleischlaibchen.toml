@@ -1,0 +1,20 @@
+name = "Faschierte Laibchen"
+id = "eg:fleischlaibchen"
+rank = 50
+aliases = ["Fleischlaibchen", "Fleischlaberl", "Frikadellen", "Faschierte Laberl"]
+terms = ["faschiertes", "laibchen"]
+servings = 4
+yield_g = 680
+recipe_de = """Eine Semmel in Milch einweichen und ausdrücken. Gemischtes Faschiertes mit der Semmel, einem Ei, fein gehackter Zwiebel, Senf, Salz, Pfeffer und Majoran verkneten. Acht Laibchen formen, in Bröseln wenden und in Öl auf beiden Seiten durchbraten; Bratverlust etwa 15 %, aufgenommenes Öl rund 40 g."""
+portion = { label = "Portion (2 Stück)", grams = 170 }
+ingredients = [
+  { food = "U040100", grams = 500, note = "Faschiertes gemischt" },
+  { food = "B511000", grams = 55, note = "1 Semmel" },
+  { food = "M111300", grams = 60, note = "Vollmilch (aufgesogen)" },
+  { food = "E111100", grams = 55, note = "1 Ei" },
+  { food = "G480100", grams = 60, note = "Zwiebel" },
+  { food = "R132000", grams = 10, note = "Senf" },
+  { food = "B821000", grams = 20, note = "Semmelbrösel" },
+  { food = "Q180000", grams = 40, note = "Rapsöl (aufgenommen beim Braten)" },
+  { food = "R114000", grams = 7, note = "Salz" },
+]

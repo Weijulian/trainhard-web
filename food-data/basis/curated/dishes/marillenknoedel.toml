@@ -1,0 +1,19 @@
+name = "Marillenknödel mit Butterbröseln"
+id = "eg:marillenknoedel"
+rank = 50
+aliases = ["Marillenknödel", "Aprikosenknödel"]
+terms = ["knödel", "topfenteig", "mehlspeise"]
+servings = 4
+yield_g = 1000
+recipe_de = """Topfenteig aus Topfen (20 %), weicher Butter, einem Ei, glattem Mehl und einer Prise Salz kneten und rasten lassen. Acht Marillen entkernen, je ein Stück Würfelzucker hineinstecken, mit Teig umhüllen und in leicht wallendem Salzwasser etwa zwölf Minuten ziehen lassen. In Butter gerösteten Bröseln wälzen und mit Staubzucker bestreuen."""
+portion = { label = "Portion (2 Knödel)", grams = 250 }
+ingredients = [
+  { food = "M713300", grams = 250, note = "Topfen 20 %" },
+  { food = "Q630000", grams = 110, note = "Butter (50 g Teig, 60 g für die Brösel)" },
+  { food = "E111100", grams = 55, note = "1 Ei" },
+  { food = "C214100", grams = 110, note = "Weizenmehl glatt" },
+  { food = "F201100", grams = 400, note = "8 Marillen, entkernt" },
+  { food = "S111000", grams = 25, note = "Würfelzucker" },
+  { food = "B821000", grams = 80, note = "Semmelbrösel" },
+  { food = "S111100", grams = 15, note = "Staubzucker" },
+]

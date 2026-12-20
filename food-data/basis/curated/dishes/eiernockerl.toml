@@ -1,0 +1,17 @@
+name = "Eiernockerl"
+id = "eg:eiernockerl"
+rank = 40
+aliases = ["Nockerl mit Ei"]
+terms = ["nockerl", "ei", "eier", "spätzle"]
+servings = 3
+yield_g = 840
+recipe_de = """Glattes Mehl, zwei Eier, Milch und Salz zu einem zähen Teig schlagen und durch ein Nockerlsieb in kochendes Salzwasser streichen; aufkochen lassen, abseihen (die Nockerl nehmen dabei Wasser auf). In Butter anschwenken, vier verquirlte Eier darübergießen und unter Rühren stocken lassen. Mit grünem Salat servieren."""
+portion = { label = "Portion", grams = 280 }
+ingredients = [
+  { food = "C214100", grams = 250, note = "Weizenmehl glatt" },
+  { food = "E111100", grams = 330, note = "6 Eier (2 im Teig, 4 zum Stocken)" },
+  { food = "M111300", grams = 125, note = "Vollmilch" },
+  { food = "N110000", grams = 120, note = "beim Kochen aufgenommenes Wasser" },
+  { food = "Q630000", grams = 30, note = "Butter" },
+  { food = "R114000", grams = 5, note = "Salz" },
+]

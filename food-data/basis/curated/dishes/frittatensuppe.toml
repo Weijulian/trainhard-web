@@ -1,0 +1,17 @@
+name = "Frittatensuppe"
+id = "eg:frittatensuppe"
+rank = 45
+aliases = ["Rindsuppe mit Frittaten", "Flädlesuppe"]
+terms = ["suppe", "rindsuppe", "frittaten"]
+servings = 4
+yield_g = 1220
+recipe_de = """Aus glattem Mehl, Milch, einem Ei und einer Prise Salz einen dünnen Palatschinkenteig rühren und in wenig Butter dünne Palatschinken backen. Auskühlen lassen, eng einrollen, in feine Streifen schneiden und mit heißer Rindsuppe und Schnittlauch anrichten."""
+portion = { label = "Teller", grams = 300 }
+ingredients = [
+  { food = "Y183013", grams = 1000, note = "Rindsuppe" },
+  { food = "C214100", grams = 60, note = "Weizenmehl glatt" },
+  { food = "M111300", grams = 125, note = "Vollmilch" },
+  { food = "E111100", grams = 55, note = "1 Ei" },
+  { food = "Q630000", grams = 10, note = "Butter zum Backen" },
+  { food = "R114000", grams = 1, note = "Salz" },
+]

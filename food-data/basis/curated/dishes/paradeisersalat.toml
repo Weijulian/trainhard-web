@@ -1,0 +1,17 @@
+name = "Paradeisersalat"
+id = "eg:paradeisersalat"
+rank = 40
+grp = "G"
+aliases = ["Tomatensalat", "Paradeissalat"]
+terms = ["salat", "tomate", "paradeiser"]
+servings = 4
+yield_g = 590
+recipe_de = """Paradeiser in Scheiben schneiden, mit fein geschnittener Zwiebel belegen und mit einer Marinade aus Weinessig, Rapsöl, Salz und Pfeffer beträufeln; mit Schnittlauch bestreuen."""
+portion = { label = "Beilage", grams = 150 }
+ingredients = [
+  { food = "G561100", grams = 500, note = "Paradeiser" },
+  { food = "G480100", grams = 50, note = "Zwiebel" },
+  { food = "R121000", grams = 20, note = "Weinessig" },
+  { food = "Q180000", grams = 20, note = "Rapsöl" },
+  { food = "R114000", grams = 3, note = "Salz" },
+]

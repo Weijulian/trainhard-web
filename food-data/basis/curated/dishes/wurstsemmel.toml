@@ -1,0 +1,14 @@
+name = "Extrawurstsemmel"
+id = "eg:wurstsemmel"
+rank = 45
+aliases = ["Wurstsemmel", "Extrawurstsemmel mit Gurkerl"]
+terms = ["extrawurst", "semmel", "jause"]
+servings = 1
+yield_g = 135
+recipe_de = """Eine Semmel aufschneiden, mit vier Blatt Extrawurst (etwa 60 g) und einem aufgeschnittenen Essiggurkerl belegen. Ohne Butter gerechnet."""
+portion = { label = "Stück", grams = 135 }
+ingredients = [
+  { food = "B511000", grams = 60, note = "Semmel" },
+  { food = "W231100", grams = 60, note = "Extrawurst (Lyoner)" },
+  { food = "G520802", grams = 15, note = "Essiggurkerl" },
+]

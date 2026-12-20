@@ -1,0 +1,16 @@
+name = "Grießnockerlsuppe"
+id = "eg:griessnockerlsuppe"
+rank = 45
+aliases = ["Rindsuppe mit Grießnockerl", "Grießnockerl"]
+terms = ["suppe", "rindsuppe", "nockerl"]
+servings = 4
+yield_g = 1150
+recipe_de = """Weiche Butter mit einem Ei schaumig rühren, Grieß und Salz untermischen und eine halbe Stunde quellen lassen. Mit zwei Löffeln Nockerl formen, in leicht wallender Rindsuppe etwa 20 Minuten zugedeckt ziehen lassen und mit Schnittlauch servieren."""
+portion = { label = "Teller", grams = 290 }
+ingredients = [
+  { food = "Y183013", grams = 1000, note = "Rindsuppe" },
+  { food = "Q630000", grams = 40, note = "Butter" },
+  { food = "E111100", grams = 55, note = "1 Ei" },
+  { food = "C218000", grams = 80, note = "Weizengrieß" },
+  { food = "R114000", grams = 2, note = "Salz" },
+]

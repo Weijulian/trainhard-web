@@ -1,0 +1,20 @@
+name = "Leberknödelsuppe"
+id = "eg:leberknoedelsuppe"
+rank = 40
+aliases = ["Rindsuppe mit Leberknödel", "Leberknödel"]
+terms = ["suppe", "rindsuppe", "knödel", "leber"]
+servings = 4
+yield_g = 1500
+recipe_de = """Rindsleber fein faschieren. Semmeln einweichen und ausdrücken, mit Leber, einem Ei, in Butter angeschwitzter Zwiebel, Bröseln, Salz, Majoran und Petersilie verkneten. Vier Knödel formen, in leicht wallendem Salzwasser etwa 15 Minuten ziehen lassen und in heißer Rindsuppe servieren."""
+portion = { label = "Teller", grams = 375 }
+ingredients = [
+  { food = "Y183013", grams = 1000, note = "Rindsuppe" },
+  { food = "V531100", grams = 150, note = "Rindsleber" },
+  { food = "B511000", grams = 110, note = "2 Semmeln" },
+  { food = "M111300", grams = 60, note = "Vollmilch zum Einweichen" },
+  { food = "E111100", grams = 55, note = "1 Ei" },
+  { food = "G480100", grams = 40, note = "Zwiebel" },
+  { food = "Q630000", grams = 20, note = "Butter" },
+  { food = "B821000", grams = 30, note = "Semmelbrösel" },
+  { food = "R114000", grams = 3, note = "Salz" },
+]

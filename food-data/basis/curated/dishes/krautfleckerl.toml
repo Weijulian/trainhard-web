@@ -1,0 +1,18 @@
+name = "Krautfleckerl"
+id = "eg:krautfleckerl"
+rank = 30
+aliases = ["Krautfleckerl mit Kümmel"]
+terms = ["fleckerl", "nudeln", "kraut"]
+servings = 4
+yield_g = 1150
+recipe_de = """Zucker in Öl hell karamellisieren, fein geschnittene Zwiebel und Weißkraut darin mit Kümmel, Salz und Pfeffer weich dünsten (das Kraut fällt um etwa ein Viertel zusammen). Fleckerl (Eierteigwaren) in Salzwasser bissfest kochen, abseihen und unter das Kraut mischen."""
+portion = { label = "Portion", grams = 290 }
+ingredients = [
+  { food = "E432000", grams = 250, note = "Fleckerl (Eierteigwaren) roh" },
+  { food = "G342100", grams = 600, note = "Weißkraut" },
+  { food = "G480100", grams = 100, note = "Zwiebel" },
+  { food = "Q180000", grams = 40, note = "Rapsöl" },
+  { food = "S111000", grams = 15, note = "Zucker" },
+  { food = "N110000", grams = 380, note = "vom Kochwasser aufgenommenes Wasser der Teigwaren" },
+  { food = "R114000", grams = 7, note = "Salz" },
+]

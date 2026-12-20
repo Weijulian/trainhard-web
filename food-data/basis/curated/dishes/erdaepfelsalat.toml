@@ -1,0 +1,19 @@
+name = "Erdäpfelsalat (Wiener Art)"
+id = "eg:erdaepfelsalat"
+rank = 65
+aliases = ["Kartoffelsalat mit Essig und Öl", "Erdäpfelsalat"]
+terms = ["kartoffelsalat", "salat"]
+servings = 6
+yield_g = 1330
+recipe_de = """Festkochende Erdäpfel in der Schale kochen, schälen und noch warm blättrig schneiden. Mit heißer Rindsuppe übergießen, fein gehackte Zwiebel, Weinessig, Rapsöl, etwas Senf, Zucker und Salz untermischen und mindestens eine halbe Stunde ziehen lassen. Ohne Mayonnaise; Mengen für etwa sechs Beilagenportionen."""
+portion = { label = "Beilage", grams = 200 }
+ingredients = [
+  { food = "K110132", grams = 1000, note = "Erdäpfel geschält, gekocht" },
+  { food = "Y183013", grams = 150, note = "Rindsuppe" },
+  { food = "G480100", grams = 80, note = "Zwiebel" },
+  { food = "R121000", grams = 40, note = "Weinessig" },
+  { food = "Q180000", grams = 40, note = "Rapsöl" },
+  { food = "R132000", grams = 10, note = "Senf" },
+  { food = "S111000", grams = 5, note = "Zucker" },
+  { food = "R114000", grams = 6, note = "Salz" },
+]

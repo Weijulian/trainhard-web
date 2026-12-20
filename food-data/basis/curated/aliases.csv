@@ -1,0 +1,264 @@
+# Weitere Namen eines Lebensmittels (österreichisch, deutsch, schweizerisch, Kurzformen) – eigene Zusammenstellung (EatGood).
+# region: AT, DE, CH oder ALL. Der Alias steht im search_text des Lebensmittels; „TK“ für tiefgefrorene Ware ergänzt der Build selbst.
+id,alias,region
+B511000,Kaisersemmel,AT
+B511000,Weckerl,AT
+B511000,Brötchen,DE
+B511000,Schrippe,DE
+B511000,Weggli,CH
+B511100,Kümmelweckerl,AT
+B516400,Mohnweckerl,AT
+B411000,Vollkornsemmel,AT
+B271000,Hausbrot,AT
+B271000,Bauernbrot,ALL
+B723100,Brezel,ALL
+B723100,Breze,DE
+B723100,Laugenstangerl,AT
+D771600,Kipferl,AT
+D771600,Croissant,ALL
+D771600,Hörnchen,DE
+B821000,Semmelbrösel,AT
+B821000,Paniermehl,DE
+C214100,Mehl glatt,AT
+C214200,Mehl griffig,AT
+C214200,Universalmehl,AT
+C218000,Grieß,ALL
+C346000,Polentagrieß,AT
+C133000,Porridge-Flocken,ALL
+K110100,Kartoffel,DE
+K110100,Erdapfel,AT
+K110132,Salzkartoffeln,DE
+K110132,Salzerdäpfel,AT
+K120134,Pellkartoffeln,DE
+K120134,Erdäpfel in der Schale,AT
+X634012,Kartoffelpüree,DE
+X634012,Püree,ALL
+X654042,Pommes,ALL
+X654042,Fritten,DE
+X651063,Geröstete Erdäpfel,AT
+X651063,Röstkartoffeln,DE
+E111100,Ei,ALL
+E111100,Eier,ALL
+E111100,Hühnerei,ALL
+E111132,Hartes Ei,ALL
+E111132,Frühstücksei,ALL
+Y720163,Rührei,DE
+Y720163,Eierspeise,AT
+M111300,Milch,ALL
+M111300,Frischmilch,ALL
+M111200,Fettarme Milch,DE
+M713100,Magertopfen,AT
+M713100,Magerquark,DE
+M713100,Quark,DE
+M713300,Quark 20 %,DE
+M713500,Quark 40 %,DE
+M172500,Saure Sahne,DE
+M172500,Rahm,AT
+M173800,Obers,AT
+M173800,Schlagrahm,CH
+M173800,Sahne,DE
+M173800,Schlagsahne,DE
+M171500,Kaffeesahne,DE
+M172700,Schmand,DE
+M711100,Cottage Cheese,ALL
+M711100,Körniger Frischkäse,DE
+M710800,Frischkäse,ALL
+M012200,Feta,ALL
+M730100,Steirerkas,AT
+M730100,Quargel,AT
+Q630000,Süßrahmbutter,ALL
+Q180000,Öl,ALL
+Q320000,Öl,ALL
+Q250000,Kernöl,AT
+Q250000,Steirisches Kürbiskernöl,AT
+Q860000,Schmalz,AT
+G561100,Tomate,DE
+G561100,Tomaten,DE
+R160000,Tomatenmark,DE
+R161200,Passata,ALL
+R161200,Tomaten passiert,DE
+G510100,Aubergine,DE
+G510100,Eierfrucht,DE
+G311100,Blumenkohl,DE
+G312100,Broccoli,ALL
+G332100,Rosenkohl,DE
+G342100,Weißkohl,DE
+G342100,Kraut,AT
+G341100,Rotkohl,DE
+G341100,Blaukraut,AT
+G343100,Wirsing,DE
+G343100,Kohl,AT
+G470100,Porree,DE
+G104100,Feldsalat,DE
+G104100,Rapunzel,DE
+G104100,Nüsslisalat,CH
+G105100,Kopfsalat,DE
+G105100,Häuptlsalat,AT
+G105100,Grüner Salat,ALL
+G130100,Rauke,DE
+G630100,Meerrettich,DE
+G613100,Rote Bete,DE
+G613100,Rote Rübe,AT
+G613100,Randen,CH
+G710100,Grüne Bohnen,DE
+G710100,Brechbohnen,DE
+G570100,Mais,ALL
+G570902,Mais aus der Dose,ALL
+G620100,Möhre,DE
+G620100,Mohrrübe,DE
+G620100,Gelbe Rübe,DE
+G620100,Rüebli,CH
+G582100,Zucchetti,CH
+G520100,Salatgurke,ALL
+G520802,Gewürzgurke,DE
+G520802,Essiggurke,DE
+G520802,Gurkerl,AT
+K701100,Schwammerl,AT
+K701100,Pilze,ALL
+K713100,Pfifferling,DE
+K713100,Pfifferlinge,DE
+K718100,Herrenpilz,AT
+F201100,Aprikose,DE
+F201100,Aprikosen,DE
+F201400,Getrocknete Aprikosen,DE
+F212100,Sauerkirsche,DE
+F212100,Weichsel,AT
+F223100,Zwetschge,DE
+F223100,Zwetschke,AT
+F223100,Pflaume,DE
+F321100,Johannisbeere rot,DE
+F321100,Ribiseln,AT
+F323100,Johannisbeere schwarz,DE
+F305100,Agrasel,AT
+F304100,Blaubeeren,DE
+F304100,Schwarzbeeren,AT
+F310100,Trauben,ALL
+F606100,Clementine,ALL
+S161000,Pflaumenmus,DE
+S161000,Zwetschkenmus,AT
+R459000,Hefe,DE
+R459000,Germ,AT
+S111100,Puderzucker,DE
+S132000,Konfitüre,DE
+S132000,Marmelad,AT
+H110800,Erdnussmus,ALL
+H110800,Erdnusscreme,ALL
+U010100,Rinderhack,DE
+U010100,Hackfleisch Rind,DE
+U010100,Rindsfaschiertes,AT
+U040100,Hackfleisch gemischt,DE
+U040100,Gemischtes Faschiertes,AT
+U020100,Schweinehack,DE
+U693100,Stelze,AT
+U693100,Eisbein,DE
+U693100,Schweinshaxe,DE
+U622100,Schweinskarree,AT
+U611100,Schweinefilet,DE
+U611100,Schweinslende,AT
+U211100,Rinderfilet,DE
+U211100,Lungenbraten,AT
+U221100,Roastbeef,DE
+U221100,Rumpsteak,DE
+U185100,Tafelspitz,AT
+U151100,Rindsgulaschfleisch,AT
+V4A6100,Hähnchenbrust,DE
+V4A6100,Hendlbrust,AT
+V4A6100,Pouletbrust,CH
+V416100,Hähnchenbrustfilet,DE
+V4A5100,Hähnchenschenkel,DE
+V4A5100,Hühnerkeule,ALL
+V414100,Hendl,AT
+V414100,Brathendl,AT
+V414100,Hähnchen,DE
+V414100,Poulet,CH
+V486100,Truthahnbrust,AT
+V474100,Gansl,AT
+W256100,Fleischkäse,DE
+W256100,Leberkas,AT
+W255300,Käsewurst,ALL
+W255300,Krainer,AT
+W211200,Wiener Würstchen,DE
+W211200,Wienerle,DE
+W211200,Würstel,AT
+W231100,Lyoner,DE
+W424000,Kochschinken,DE
+W424000,Beinschinken,AT
+W424000,Schinken,ALL
+W442000,Rohschinken,ALL
+W415000,Frühstücksspeck,DE
+W415000,Bacon,ALL
+W327000,Leberstreichwurst,AT
+W561000,Putenbrust Aufschnitt,ALL
+W257000,Cabanossi,ALL
+T121902,Thunfisch,ALL
+T213100,Alaska-Pollack,ALL
+T753100,Garnelen,ALL
+T753100,Shrimps,ALL
+T753100,Scampi,AT
+T406100,Renke,DE
+T406100,Felchen,CH
+T020100,Calamari,ALL
+Y890342,Kaiserschmarren,DE
+Y890342,Schmarrn,AT
+Y231322,Kalbsschnitzel paniert,AT
+Y332132,Schnitzel,ALL
+Y332132,Schnitzel Wiener Art,ALL
+Y332132,Schweinsschnitzel paniert,AT
+Y591112,Hendlschnitzel,AT
+Y591112,Hähnchenschnitzel,DE
+Y1A1000,Rindsgulasch,AT
+Y1A1000,Saftgulasch,AT
+Y1A1000,Gulasch vom Rind,ALL
+Y891062,Palatschinken,AT
+Y891062,Pfannkuchen,DE
+Y891062,Eierkuchen,DE
+D7A6000,Berliner,DE
+D7A6000,Faschingskrapfen,AT
+D540400,Quarkstrudel,DE
+D461400,Napfkuchen,DE
+D461400,Gugelhopf,DE
+D461200,Käsekuchen,DE
+D461200,Quarkkuchen,DE
+D741400,Wuchteln,AT
+D741400,Rohrnudeln,DE
+X651823,Gröstl,AT
+X985162,Dampfnudel mit Füllung,DE
+X980112,Knödel,AT
+X980112,Semmelkloß,DE
+X981252,Tiroler Knödel,AT
+X986143,Sterz,AT
+N414000,Melange,AT
+N414000,Cappuccino,ALL
+N410100,Verlängerter,AT
+N410100,Filterkaffee,ALL
+N411100,Kleiner Schwarzer,AT
+N411100,Mokka,AT
+N418000,Latte macchiato,ALL
+P285000,G'spritzter,AT
+P285000,Gspritzter,AT
+P285000,Weinschorle,DE
+P192000,Alsterwasser,DE
+P161000,Märzen,AT
+P161000,Helles,DE
+N110000,Leitungswasser,AT
+N110000,Wasser,ALL
+N127000,Mineral,AT
+N127000,Sprudel,DE
+N127000,Sodawasser,AT
+P752100,Obstler,AT
+P752100,Schnaps,ALL
+P355000,Apfelmost,AT
+Y921162,Döner,ALL
+Y921162,Kebap,AT
+Y183013,Rindsuppe,AT
+Y183013,Rinderbrühe,DE
+Y183013,Fleischbrühe,DE
+X416243,Gemüsebrühe,DE
+X951113,Grießbrei,DE
+S241000,Eis,ALL
+S241000,Eiscreme,ALL
+S361000,Gummibärli,CH
+S530000,Schokolade,ALL
+S570000,Bitterschokolade,ALL
+K280100,Kartoffelchips,DE
+K280100,Erdäpfelchips,AT

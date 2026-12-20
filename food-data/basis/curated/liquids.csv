@@ -1,0 +1,21 @@
+# Getränke: Nährwerte je 100 ml (food.basis = 1) mit Dichte g/ml. Regel = regulärer Ausdruck auf „<BLS-Code> <BLS-Name>“, die erste passende gilt.
+# Pulver (Instantkaffee, Kaffeeersatz) bleiben je 100 g. Dichten sind eigene Näherungswerte (EatGood) aus üblichen Zucker- bzw. Alkoholgehalten; Öle bleiben je 100 g.
+pattern,density,note
+^N1\S*\s,1.00,Wasser
+^N4\S*\s(?:(?=.*Getränk)|(?!.*pulver)),1.00,Kaffee und Kaffeegetränke
+^N[67]\S*\s,1.00,Tee und Kräutertee
+^N\S* .*(Saft|saft|Nektar|nektar),1.05,Saft und Nektar (Getränkegruppe)
+^N\S*\s(?:(?=.*Getränk)|(?!.*pulver)),1.03,übrige alkoholfreie Getränke
+^P\S* .*(Likör|likör),1.10,Liköre
+^P[67]\S*\s,0.95,Spirituosen
+^P1\S*\s,1.01,Bier
+^P2\S*\s,0.99,Wein und Weinmischgetränke
+^P\S*\s,1.00,übrige alkoholische Getränke
+^F\S* [^ ]*(saft|nektar)(\W|$),1.04,Obstsäfte und Nektare
+^F\S* .*(Saft|Nektar)(\W|$),1.04,Obstsäfte und Nektare
+^G\S* Gemüsesaft,1.03,Gemüsesäfte
+^M1[1-4]\S*\s(Vollmilch|Milch|H-Milch|H-Vollmilch)\W,1.03,Milch
+^M\S*\s(Buttermilch|Kefir)(\W|$),1.03,Buttermilch und Kefir
+^M\S*\s(Milchmischgetränk|Milchshake|Molke)(\W|$),1.04,Milchmischgetränke
+^H84\S* Sojadrink,1.02,Sojadrink
+^C6\S*\s(Hafer|Reis|Dinkel|Mandel)?[a-z]*drink,1.03,Getreidedrinks

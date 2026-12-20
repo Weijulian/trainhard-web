@@ -1,0 +1,17 @@
+name = "Kürbiscremesuppe"
+id = "eg:kuerbiscremesuppe"
+rank = 40
+aliases = ["Kürbissuppe"]
+terms = ["suppe", "kürbis", "hokkaido"]
+servings = 4
+yield_g = 1300
+recipe_de = """Zwiebel in Rapsöl anschwitzen, gewürfelten Hokkaidokürbis mitdünsten, mit Gemüsesuppe aufgießen und weich kochen. Fein pürieren, Schlagobers einrühren, mit Salz, Pfeffer und Ingwer abschmecken; nach Belieben mit Kürbiskernöl beträufeln (nicht eingerechnet)."""
+portion = { label = "Teller", grams = 325 }
+ingredients = [
+  { food = "G581000", grams = 600, note = "Hokkaidokürbis" },
+  { food = "G480100", grams = 80, note = "Zwiebel" },
+  { food = "Q180000", grams = 20, note = "Rapsöl" },
+  { food = "X416243", grams = 600, note = "Gemüsesuppe (klare Brühe)" },
+  { food = "M173800", grams = 100, note = "Schlagobers" },
+  { food = "R114000", grams = 3, note = "Salz" },
+]

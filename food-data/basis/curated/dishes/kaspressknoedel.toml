@@ -1,0 +1,20 @@
+name = "Kaspressknödel"
+id = "eg:kaspressknoedel"
+rank = 35
+aliases = ["Kaspressknödel gebraten", "Käseknödel"]
+terms = ["knödel", "käse", "tirol"]
+servings = 4
+yield_g = 740
+recipe_de = """Altbackene Semmeln würfeln, mit warmer Milch und verquirlten Eiern übergießen. Würfelig geschnittenen Bergkäse, in Butter angeschwitzte Zwiebel, etwas Mehl, Salz und Petersilie untermischen. Acht flache Laibchen formen und in Öl auf beiden Seiten goldbraun braten; gebraten etwa 10 % Gewichtsverlust, aufgenommenes Öl rund 40 g."""
+portion = { label = "Portion (2 Stück)", grams = 185 }
+ingredients = [
+  { food = "B511000", grams = 250, note = "Semmeln (altbacken)" },
+  { food = "M302600", grams = 150, note = "Bergkäse" },
+  { food = "E111100", grams = 110, note = "2 Eier" },
+  { food = "M111300", grams = 125, note = "Vollmilch" },
+  { food = "G480100", grams = 60, note = "Zwiebel" },
+  { food = "Q630000", grams = 20, note = "Butter" },
+  { food = "C214100", grams = 20, note = "Mehl" },
+  { food = "Q180000", grams = 40, note = "Rapsöl (aufgenommen beim Braten)" },
+  { food = "R114000", grams = 4, note = "Salz" },
+]
