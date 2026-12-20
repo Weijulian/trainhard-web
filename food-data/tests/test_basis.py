@@ -243,7 +243,9 @@ def test_short_aliases():
     alias = {(r["id"], searchtext.norm(r["alias"])) for r in CUR.aliases}
     assert ("E111100", "ei") in alias and ("E111100", "eier") in alias
     assert any(a == "ol" for _, a in alias)
-    assert {"ei", "ol"} <= set(searchtext.load_heads(HEADS))
+    heads = searchtext.load_heads(HEADS)
+    assert "ol" in heads and "ei" not in heads          # „…frei“ must not become „ei“
+    assert "ei" not in searchtext.compose(["Joghurt laktosefrei"], heads).split()
 
 
 def test_synonym_groups_avoid_too_broad_terms():

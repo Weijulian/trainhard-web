@@ -7,6 +7,7 @@
 # Wort treffen. Längere Köpfe (die ≈ 300 Hauptwörter aus PLAN 5.x stammen aus der FTS-Zeit mit unicode61) würden
 # search_text nur verlängern: im off_at-Paket kostet jedes Byte unter dem 15-MB-Budget Produkte der Stufe 3.
 # Neue Köpfe nur mit Golden-Set-Beleg aufnehmen; falsche Köpfe vermeiden: „eis“ (reis), „wein“ (schwein), „apfel“ (erdapfel).
-# Bekannte Nebenwirkung von „ei“: „brei“, „bäckerei“ bekommen ebenfalls „ei“ (der Rang ordnet das echte Ei davor).
-ei
+# „ei“ ist bewusst KEIN Kopf: jedes „…frei“ (laktosefrei, glutenfrei, zuckerfrei, alkoholfrei), „brei“ und „bäckerei“
+# bekäme sonst das Wort „ei“ (Probelauf 2026-12-20: „Joghurt … laktosefrei“ → „… ei“). „Ei“/„Eier“ finden Eier über
+# Kurznamen und Aliase (Ei roh, Ei gekocht, Alias „Ei“); Komposita wie „Spiegelei“ über ihr ganzes Wort.
 ol

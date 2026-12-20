@@ -80,7 +80,11 @@ def licence_snippet(page: bytes) -> str:
     m = re.search(r"(?i)(cc[ -]?by|creative commons|namensnennung)", text)
     if not m:
         return ""
-    return text[max(0, m.start() - 240): m.end() + 240].strip()
+    start = max(0, m.start() - 240)
+    lead = text.rfind("Die Daten", start, m.start())   # the licence sentence of blsdb.de starts here
+    if lead >= 0:
+        start = lead
+    return text[start: m.end() + 240].strip()
 
 
 def page_summary(page: bytes) -> str:
