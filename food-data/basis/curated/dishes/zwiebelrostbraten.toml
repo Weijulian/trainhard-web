@@ -1,0 +1,17 @@
+name = "Zwiebelrostbraten"
+id = "eg:zwiebelrostbraten"
+rank = 35
+aliases = ["Wiener Zwiebelrostbraten"]
+terms = ["rostbraten", "rind", "zwiebel"]
+servings = 4
+yield_g = 960
+recipe_de = """Rostbratenscheiben klopfen, salzen, auf einer Seite in Mehl tauchen und in Öl scharf anbraten; mit Rindsuppe aufgießen und kurz dünsten. Dünne Zwiebelringe bemehlen und in Öl knusprig backen und auf das Fleisch häufen. Garverlust des Fleisches etwa 25 %, aufgenommenes Öl rund 60 g."""
+portion = { label = "Portion mit Saft", grams = 240 }
+ingredients = [
+  { food = "U175100", grams = 720, note = "Rostbraten (Rind) roh, 4 Scheiben" },
+  { food = "G480100", grams = 300, note = "Zwiebel" },
+  { food = "C214100", grams = 30, note = "Mehl" },
+  { food = "Q180000", grams = 60, note = "Rapsöl (aufgenommen)" },
+  { food = "Y183013", grams = 150, note = "Rindsuppe" },
+  { food = "R114000", grams = 6, note = "Salz" },
+]

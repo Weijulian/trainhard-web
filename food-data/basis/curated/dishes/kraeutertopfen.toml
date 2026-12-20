@@ -1,0 +1,16 @@
+name = "Kräutertopfen-Aufstrich"
+id = "eg:kraeutertopfen"
+rank = 35
+grp = "M"
+aliases = ["Topfenaufstrich mit Kräutern", "Schnittlauchtopfen"]
+terms = ["aufstrich", "topfen", "jause"]
+servings = 8
+yield_g = 315
+recipe_de = """Topfen (20 %) mit Sauerrahm glatt rühren, reichlich fein geschnittenen Schnittlauch und nach Geschmack andere Gartenkräuter untermischen, mit Salz und Pfeffer abschmecken. Als Brotaufstrich zur Jause."""
+portion = { label = "Portion fürs Brot", grams = 40 }
+ingredients = [
+  { food = "M713300", grams = 250, note = "Topfen 20 %" },
+  { food = "M172500", grams = 50, note = "Sauerrahm" },
+  { food = "G081100", grams = 12, note = "Schnittlauch" },
+  { food = "R114000", grams = 3, note = "Salz" },
+]

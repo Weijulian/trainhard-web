@@ -1,0 +1,15 @@
+name = "Mohnnudeln"
+id = "eg:mohnnudeln"
+rank = 30
+aliases = ["Erdäpfelnudeln mit Mohn", "Waldviertler Mohnnudeln"]
+terms = ["mohn", "nudeln", "mehlspeise"]
+servings = 3
+yield_g = 510
+recipe_de = """Erdäpfelnudeln (Schupfnudeln) in Salzwasser kurz kochen, abseihen und in zerlassener Butter schwenken. Mit gemahlenem Mohn und Staubzucker bestreuen und durchmischen; nach Belieben mit Zwetschkenröster servieren (nicht eingerechnet)."""
+portion = { label = "Portion", grams = 170 }
+ingredients = [
+  { food = "E605000", grams = 400, note = "Kartoffel-Schupfnudeln roh" },
+  { food = "Q630000", grams = 40, note = "Butter" },
+  { food = "H450100", grams = 50, note = "Mohn gemahlen" },
+  { food = "S111100", grams = 30, note = "Staubzucker" },
+]

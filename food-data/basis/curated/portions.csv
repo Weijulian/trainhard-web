@@ -309,3 +309,30 @@ N440900,tl,Teelöffel (2 g),2,1,eg
 N500900,tl,Teelöffel (2 g),2,1,eg
 N540900,tl,Teelöffel (2 g),2,1,eg
 N503900,portion,Portion für eine Tasse (15 g),15,1,eg
+B111200,scheibe,Scheibe (25 g),25,1,eg
+B314200,scheibe,Scheibe (28 g),28,1,eg
+B416000,stueck,Stück (70 g),70,1,eg
+B491300,stueck,Stück (70 g),70,1,eg
+M710100,becher,Becher (150 g),150,1,eg
+M114200,glas,Glas (250 ml),250,1,eg
+M501600,scheibe,Scheibe (20 g),20,1,eg
+S830000,stueck,Riegel (25 g),25,1,eg
+D130100,stueck,Stück (100 g),100,1,eg
+D461500,stueck,Stück (80 g),80,1,eg
+D7A5300,stueck,Stück (80 g),80,1,eg
+P151100,flasche,"Flasche (0,5 l)",500,1,eg
+P281000,haferl,Häferl (250 ml),250,1,eg
+F310600,glas,Glas (250 ml),250,1,eg
+G560600,glas,Glas (200 ml),200,1,eg
+W255372,stueck,Stück gegrillt (120 g),120,1,eg
+Y021312,stueck,Stück (110 g),110,1,eg
+V416172,stueck,Filet (120 g),120,1,eg
+T410082,stueck,Filet (110 g),110,1,eg
+T930182,stueck,Stück (28 g),28,1,eg
+X652912,portion,Portion (150 g),150,1,eg
+X612152,portion,Portion (200 g),200,1,eg
+C359032,portion,Portion gekocht (180 g),180,1,eg
+G312132,portion,Portion (200 g),200,1,eg
+X5A9000,portion,Portion (150 g),150,1,eg
+H154000,el,Esslöffel (15 g),15,1,eg
+Q550000,el,Esslöffel (10 g),10,1,eg

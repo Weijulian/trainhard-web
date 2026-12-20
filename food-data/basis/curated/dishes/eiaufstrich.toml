@@ -1,0 +1,17 @@
+name = "Eiaufstrich"
+id = "eg:eiaufstrich"
+rank = 30
+grp = "E"
+aliases = ["Eieraufstrich", "Eiersalat-Aufstrich"]
+terms = ["aufstrich", "ei", "eier", "jause"]
+servings = 6
+yield_g = 280
+recipe_de = """Vier hart gekochte Eier fein hacken oder mit der Gabel zerdrücken, mit Mayonnaise, etwas Senf, Schnittlauch, Salz und Pfeffer vermengen. Gekühlt als Brotaufstrich servieren."""
+portion = { label = "Portion fürs Brot", grams = 45 }
+ingredients = [
+  { food = "E111132", grams = 220, note = "4 Eier, hart gekocht" },
+  { food = "Q991000", grams = 40, note = "Mayonnaise" },
+  { food = "R132000", grams = 10, note = "Senf" },
+  { food = "G081100", grams = 6, note = "Schnittlauch" },
+  { food = "R114000", grams = 2, note = "Salz" },
+]

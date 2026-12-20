@@ -1,0 +1,18 @@
+name = "Grenadiermarsch"
+id = "eg:grenadiermarsch"
+rank = 25
+aliases = ["Fleckerl mit Erdäpfeln"]
+terms = ["fleckerl", "erdäpfel", "resteessen"]
+servings = 3
+yield_g = 900
+recipe_de = """Zwiebel und würfelig geschnittenen Speck in Öl anrösten, gekochte, in Scheiben geschnittene Erdäpfel mitbraten, gekochte Fleckerl untermischen und mit Salz, Pfeffer, Majoran und Paprikapulver würzen. Wiener Resteessen; dazu grüner Salat."""
+portion = { label = "Portion", grams = 300 }
+ingredients = [
+  { food = "E432000", grams = 150, note = "Fleckerl roh" },
+  { food = "N110000", grams = 200, note = "beim Kochen aufgenommenes Wasser" },
+  { food = "K110132", grams = 400, note = "Erdäpfel gekocht" },
+  { food = "G480100", grams = 100, note = "Zwiebel" },
+  { food = "W411300", grams = 60, note = "Bauchspeck" },
+  { food = "Q180000", grams = 25, note = "Rapsöl" },
+  { food = "R114000", grams = 5, note = "Salz" },
+]

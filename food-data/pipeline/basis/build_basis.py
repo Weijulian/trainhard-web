@@ -179,6 +179,12 @@ def assemble(foods: list[bls_reader.BlsFood], cur: curated_mod.Curated, heads: l
     alias_rows: dict[str, list[tuple[str, str]]] = {}
     for r in cur.aliases:
         alias_rows.setdefault(r["id"], []).append((r["alias"], r["region"]))
+    for dish in cur.dishes:   # aliases from the dish file count for every region
+        have = {searchtext.norm(a) for a, _ in alias_rows.get(dish.id, [])}
+        for a in dish.aliases:
+            if searchtext.norm(a) not in have:
+                alias_rows.setdefault(dish.id, []).append((a, "ALL"))
+                have.add(searchtext.norm(a))
     rows: list[FoodRow] = []
     tk_aliases: list[str] = []
     for code, f in by_code.items():
@@ -209,7 +215,7 @@ def assemble(foods: list[bls_reader.BlsFood], cur: curated_mod.Curated, heads: l
             nutrients=nutrients_of(dv.values), micro_json=micro_json(dv.values), rank=dish.rank, source_id="eg",
             order=(2, dish.id),
         ))
-        rows[-1].search_text = searchtext.compose([dish.name] + dish.aliases + [a for a, _ in alias_rows.get(dish.id, [])] + dish.terms, heads)
+        rows[-1].search_text = searchtext.compose([dish.name] + [a for a, _ in alias_rows.get(dish.id, [])] + dish.terms, heads)
         for code, g in dv.components:
             dish_components.append((dish.id, code, round(g, 2)))
         portions.append((dish.id, "portion", f"{dish.portion_label} ({dish.portion_g:g} g)", dish.portion_g, 1, "eg"))

@@ -1,0 +1,18 @@
+name = "Gebackene Champignons"
+id = "eg:gebackene-champignons"
+rank = 30
+grp = "K"
+aliases = ["Gebackene Pilze", "Panierte Champignons"]
+terms = ["champignon", "schwammerl", "paniert"]
+servings = 3
+yield_g = 700
+recipe_de = """Geputzte Champignons salzen, in Mehl, verquirltem Ei und Semmelbröseln panieren und in heißem Öl goldbraun backen. Auf Küchenpapier abtropfen lassen; dazu Sauce tartare (nicht eingerechnet). Wasserverlust der Pilze rund 25 %, aufgenommenes Öl etwa 70 g."""
+portion = { label = "Portion", grams = 230 }
+ingredients = [
+  { food = "K701100", grams = 500, note = "Champignons" },
+  { food = "C214100", grams = 40, note = "Mehl" },
+  { food = "E111100", grams = 110, note = "2 Eier" },
+  { food = "B821000", grams = 100, note = "Semmelbrösel" },
+  { food = "Q180000", grams = 70, note = "Rapsöl (aufgenommen)" },
+  { food = "R114000", grams = 4, note = "Salz" },
+]

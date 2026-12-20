@@ -1,0 +1,15 @@
+name = "Käsekrainer mit Semmel und Senf"
+id = "eg:kaesekrainer-semmel"
+rank = 40
+aliases = ["Eitrige", "Käsekrainer vom Würstelstand"]
+terms = ["krainer", "würstelstand", "semmel"]
+servings = 1
+yield_g = 195
+recipe_de = """Würstelstand-Portion: eine gegrillte Käsekrainer, in Stücke geschnitten, mit einer Semmel, einem Klecks süßem oder scharfem Senf und etwas frisch geriebenem Kren."""
+portion = { label = "Portion", grams = 195 }
+ingredients = [
+  { food = "W255372", grams = 120, note = "Käsekrainer gegrillt" },
+  { food = "B511000", grams = 55, note = "Semmel" },
+  { food = "R132000", grams = 15, note = "Senf" },
+  { food = "G630100", grams = 5, note = "Kren" },
+]

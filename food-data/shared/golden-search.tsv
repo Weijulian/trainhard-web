@@ -357,3 +357,17 @@ g350	holdout	off_at	mozartkugeln	off:9001508084722|off:4061458008488|off:4099200
 g351	dev	off_at	happy cow	off:9066085216485|off:9066085112305|off:9066085411408		Marke Käse
 g352	holdout	off_at	landliebe butter	off:4067517000349|off:42022244		Marke + Produkt
 g353	dev	off_at	pago	off:9002515601018|off:9002515600530|off:9002515600653		Marke Säfte
+g354	holdout	basis	fiakergulasch	basis:eg:fiakergulasch		Beislgericht
+g355	dev	basis	eitrige	basis:eg:kaesekrainer-semmel		Wiener Mundart für Käsekrainer
+g356	holdout	basis	mohnnudeln	basis:eg:mohnnudeln		Mehlspeise
+g357	dev	basis	zwiebelrostbraten	basis:eg:zwiebelrostbraten		Gericht
+g358	holdout	basis	erdäpfelsuppe	basis:eg:erdaepfelsuppe		Suppe
+g359	dev	basis	kartoffelsuppe	basis:eg:erdaepfelsuppe		deutsch
+g360	holdout	basis	grenadiermarsch	basis:eg:grenadiermarsch		Wiener Resteessen
+g361	dev	basis	skyr	basis:M710100		Milchprodukt
+g362	holdout	basis	weißbier	basis:P151100		Bier
+g363	dev	basis	glühwein	basis:P281000		Wintergetränk
+g364	holdout	basis	kroketten	basis:X652912		Beilage
+g365	dev	basis	gebackene champignons	basis:eg:gebackene-champignons		zwei Wörter
+g366	holdout	basis	eiaufstrich	basis:eg:eiaufstrich		Aufstrich
+g367	dev	basis	kräutertopfen	basis:eg:kraeutertopfen		Aufstrich

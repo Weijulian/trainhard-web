@@ -1,0 +1,15 @@
+name = "Fiakergulasch"
+id = "eg:fiakergulasch"
+rank = 35
+aliases = ["Gulasch mit Würstel und Spiegelei"]
+terms = ["gulasch", "rindsgulasch"]
+servings = 1
+yield_g = 450
+recipe_de = """Eine große Portion Rindsgulasch, garniert mit einem aufgefächerten, kurz angebratenen Frankfurter Würstel, einem Spiegelei und einem Essiggurkerl. Wiener Beislklassiker; dazu meist Semmel oder Knödel (nicht eingerechnet)."""
+portion = { label = "Teller", grams = 450 }
+ingredients = [
+  { food = "Y1A1000", grams = 300, note = "Rindsgulasch" },
+  { food = "W211200", grams = 55, note = "1 Frankfurter" },
+  { food = "Y710142", grams = 60, note = "Spiegelei" },
+  { food = "G520802", grams = 35, note = "Essiggurkerl" },
+]

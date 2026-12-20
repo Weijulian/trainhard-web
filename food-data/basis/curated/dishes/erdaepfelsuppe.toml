@@ -1,0 +1,19 @@
+name = "Erdäpfelsuppe"
+id = "eg:erdaepfelsuppe"
+rank = 35
+aliases = ["Kartoffelsuppe", "Wiener Erdäpfelsuppe"]
+terms = ["suppe", "erdäpfel", "kartoffel"]
+servings = 4
+yield_g = 1600
+recipe_de = """Zwiebel in Butter anschwitzen, mit Mehl stauben, gewürfelte Erdäpfel und Wurzelgemüse dazugeben, mit Gemüsesuppe aufgießen und mit Majoran, Kümmel und Lorbeer weich kochen. Mit Sauerrahm binden und nach Belieben Schwammerl einlegen (nicht eingerechnet)."""
+portion = { label = "Teller", grams = 400 }
+ingredients = [
+  { food = "K110100", grams = 500, note = "Erdäpfel roh, geschält" },
+  { food = "G620100", grams = 80, note = "Karotte" },
+  { food = "G660100", grams = 70, note = "Knollensellerie" },
+  { food = "G480100", grams = 60, note = "Zwiebel" },
+  { food = "Q630000", grams = 30, note = "Butter" },
+  { food = "C214100", grams = 20, note = "Mehl" },
+  { food = "X416243", grams = 900, note = "Gemüsesuppe (klare Brühe)" },
+  { food = "M172500", grams = 100, note = "Sauerrahm" },
+]
