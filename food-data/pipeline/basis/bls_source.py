@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import http.cookiejar
 import io
 import re
 import time
@@ -58,9 +59,13 @@ def pinned_sha256(source_md: Path) -> str:
     raise SourceError(f"{source_md}: keine gepinnte sha256")
 
 
+_OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+
 def _get(url: str, max_bytes: int, timeout: int = 120) -> tuple[bytes, str]:
+    """GET with one cookie jar for the whole download (the site keeps a session between page and file)."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*", "Accept-Language": "de,en;q=0.8"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 (fixed https hosts)
+    with _OPENER.open(req, timeout=timeout) as r:  # noqa: S310 (fixed https hosts)
         body = r.read(max_bytes + 1)
         if len(body) > max_bytes:
             raise SourceError(f"{url}: mehr als {max_bytes} Bytes")
@@ -76,6 +81,14 @@ def licence_snippet(page: bytes) -> str:
     if not m:
         return ""
     return text[max(0, m.start() - 240): m.end() + 240].strip()
+
+
+def page_summary(page: bytes) -> str:
+    """Short description of a page without the expected link (title, size, zip/upload links)."""
+    text = page.decode("utf-8", "replace")
+    title = re.search(r"<title[^>]*>(.*?)</title>", text, re.I | re.S)
+    hrefs = [h for h in re.findall(r"""(?:href|src|action)\s*=\s*["']([^"']+)["']""", text, re.I) if re.search(r"zip|upload|download|token", h, re.I)]
+    return f"{len(page)} Bytes, Titel {title.group(1).strip()[:60] if title else None!r}, Links {hrefs[:8]}"
 
 
 def token_links(page: bytes, base: str) -> list[str]:
@@ -118,10 +131,12 @@ def fetch(work: Path, expected_sha256: str, attempts: int = 3) -> BlsFiles:
     for attempt in range(1, attempts + 1):
         for page_url in DOWNLOAD_PAGES:
             try:
+                home = page_url.rsplit("/", 1)[0] + "/"
+                _get(home, 5 * 1024 * 1024)
                 page, final = _get(page_url, 5 * 1024 * 1024)
                 links = token_links(page, final)
                 if not links:
-                    errors.append(f"{page_url}: kein Link auf {ZIP_NAME}")
+                    errors.append(f"{page_url}: kein Link auf {ZIP_NAME} ({page_summary(page)})")
                     continue
                 body, got_url = _get(links[0], MAX_BYTES, timeout=300)
                 sha = hashlib.sha256(body).hexdigest()
