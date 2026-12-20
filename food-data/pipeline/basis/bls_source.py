@@ -91,6 +91,17 @@ def page_summary(page: bytes) -> str:
     return f"{len(page)} Bytes, Titel {title.group(1).strip()[:60] if title else None!r}, Links {hrefs[:8]}"
 
 
+def download_page_links(page: bytes, base: str) -> list[str]:
+    """Links to the site's own download page carrying the session token (`/download?token=…`)."""
+    out: list[str] = []
+    for h in re.findall(r"""href\s*=\s*["']([^"']+)["']""", page.decode("utf-8", "replace"), re.I):
+        u = urllib.parse.urljoin(base, html.unescape(h))
+        p = urllib.parse.urlparse(u)
+        if p.scheme == "https" and p.netloc == urllib.parse.urlparse(base).netloc and p.path.rstrip("/").endswith("/download") and "token=" in p.query and u not in out:
+            out.append(u)
+    return out
+
+
 def token_links(page: bytes, base: str) -> list[str]:
     out: list[str] = []
     for m in LINK_RE.finditer(page.decode("utf-8", "replace")):
@@ -135,6 +146,18 @@ def fetch(work: Path, expected_sha256: str, attempts: int = 3) -> BlsFiles:
                 _get(home, 5 * 1024 * 1024)
                 page, final = _get(page_url, 5 * 1024 * 1024)
                 links = token_links(page, final)
+                seen = {final}
+                # the site guards its pages with a per-session token (`/download?token=…`): the zip link
+                # appears on the tokenised download page of the same session
+                for _ in range(2):
+                    if links:
+                        break
+                    nxt = [u for u in download_page_links(page, final) if u not in seen]
+                    if not nxt:
+                        break
+                    seen.add(nxt[0])
+                    page, final = _get(nxt[0], 5 * 1024 * 1024)
+                    links = token_links(page, final)
                 if not links:
                     errors.append(f"{page_url}: kein Link auf {ZIP_NAME} ({page_summary(page)})")
                     continue
